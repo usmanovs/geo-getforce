@@ -537,6 +537,46 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 .demo .you-line{background:color-mix(in srgb,var(--cta) 18%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--cta);border-radius:8px;margin-left:40px;margin-top:12px}
 .c-box{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 10px 10px 18px;border-radius:99px;background:var(--surface-2);color:var(--muted);font-size:14.5px}
 .c-box i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+
+/* scan results: score ring, grouped checks, fix hints */
+.scan-summary{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--bg);border-radius:18px;padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.ring{position:relative;width:112px;height:112px;flex-shrink:0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .trk{stroke:var(--line)}
+.ring .val{transition:stroke-dashoffset 1s cubic-bezier(.22,.8,.3,1)}
+.ring.good .val{stroke:var(--good)}.ring.mid .val{stroke:var(--cta)}.ring.bad .val{stroke:var(--bad)}
+.rnum{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:34px;font-family:var(--display)}
+.rnum b{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.rnum span{font-size:15px;color:var(--muted);font-weight:700}
+.sum-text{flex:1;min-width:220px;text-align:left}
+.verdict{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.verdict.good{color:var(--good)}.verdict.mid{color:var(--warn)}.verdict.bad{color:var(--bad)}
+.sum-sub{font-weight:700;margin-top:2px}
+.sum-host{color:var(--muted);font-size:14px;margin-top:2px;word-break:break-all}
+.chips{display:flex;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+.chip.pass{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.chip.warn{background:color-mix(in srgb,var(--cta) 22%,transparent);color:var(--warn)}
+.chip.fail{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.scan-list{gap:20px}
+.scan-group{display:grid;gap:8px}
+.scan-group-h{display:flex;justify-content:space-between;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:0 4px}
+.scan-row{align-items:flex-start;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm),inset 4px 0 0 var(--line)}
+.scan-row.pass{box-shadow:var(--shadow-sm),inset 4px 0 0 var(--good)}
+.scan-row.warn{box-shadow:var(--shadow-sm),inset 4px 0 0 var(--cta)}
+.scan-row.fail{box-shadow:var(--shadow-sm),inset 4px 0 0 var(--bad)}
+.scan-row .ico{margin-top:1px}
+.scan-row .label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scan-row .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:99px}
+.scan-row.pass .tag{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.scan-row.warn .tag{background:color-mix(in srgb,var(--cta) 22%,transparent);color:var(--warn)}
+.scan-row.fail .tag{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.scan-row .detail{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:13px;margin-top:3px;word-break:break-word}
+.scan-row .fix{margin-top:8px;font-size:14px;line-height:1.5;color:var(--ink);background:color-mix(in srgb,var(--cta) 12%,transparent);border-radius:10px;padding:8px 12px}
+.scan-row.fail .fix{background:color-mix(in srgb,var(--bad) 9%,transparent)}
+@media (max-width:780px){.scan-summary{padding:18px}.ring{width:96px;height:96px}.rnum{padding-top:28px}.rnum b{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.ring .val{transition:none}}
 </style>
 </head>
 <body>
@@ -638,10 +678,7 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
       <p class="scan-loading" id="scan-loading" data-i18n="scan.loading">Проверяем...</p>
       <p class="scan-error" id="scan-error"></p>
       <div class="scan-results" id="scan-results">
-        <div class="scan-score">
-          <div class="num" id="scan-score-num">0/8</div>
-          <div class="lbl" data-i18n="scan.score_label">пройдено проверок</div>
-        </div>
+        <div class="scan-summary" id="scan-summary"></div>
         <div class="scan-list" id="scan-list"></div>
         <div class="scan-cta">
           <a class="btn primary" id="scan-cta-link" href="#" data-i18n="scan.cta" target="_blank" rel="noopener">Получить полный аудит и список исправлений — $299</a>
@@ -927,6 +964,23 @@ var I18N = {
     scan: {
       error_invalid: "Введите корректный адрес сайта.",
       error_fetch: "Не удалось открыть этот сайт. Проверьте адрес и попробуйте снова.",
+      verdict: { good: "Хорошая техническая база", mid: "Есть что исправить", bad: "Серьёзные пробелы" },
+      passed_of: "{n} из {t} проверок пройдено", checked: "Проверено: {host}",
+      tag: { pass: "в порядке", warn: "улучшить", fail: "критично" },
+      groups: { search: "Google и поиск", ai: "ИИ и GEO" },
+      fixlbl: "Как исправить:",
+      fix: {
+        title_warn: "Сократите title до 60 символов — иначе Google обрежет его в выдаче.",
+        title_fail: "Добавьте уникальный title с главным запросом страницы.",
+        description_warn: "Уложитесь в 160 символов, чтобы описание не обрезалось в выдаче.",
+        description_fail: "Добавьте meta description: коротко ответьте, что вы предлагаете и кому.",
+        canonical_warn: "Добавьте canonical, чтобы дубли страниц не конкурировали друг с другом.",
+        structured_data_fail: "Добавьте JSON-LD (Organization, FAQPage): ИИ точнее цитирует факты, записанные в разметке.",
+        robots_warn: "Создайте robots.txt и укажите в нём адрес sitemap.",
+        ai_crawlers_fail: "Откройте доступ ИИ-краулерам (GPTBot, ClaudeBot и др.): иначе ИИ не читает ваш сайт.",
+        sitemap_warn: "Создайте sitemap.xml и отправьте его в Google Search Console и Bing.",
+        lang_warn: "Добавьте атрибут lang в тег html — он помогает определить язык страницы."
+      },
       checks: {
         title: "Title тег",
         description: "Meta описание",
@@ -1041,6 +1095,23 @@ var I18N = {
       cta: "Get the full audit and fix list — $299",
       error_invalid: "Please enter a valid website address.",
       error_fetch: "Could not reach that site. Check the URL and try again.",
+      verdict: { good: "A solid technical base", mid: "Some things to fix", bad: "Serious gaps" },
+      passed_of: "{n} of {t} checks passed", checked: "Checked: {host}",
+      tag: { pass: "OK", warn: "improve", fail: "critical" },
+      groups: { search: "Google and search", ai: "AI and GEO" },
+      fixlbl: "How to fix:",
+      fix: {
+        title_warn: "Shorten the title to 60 characters, or Google will cut it off in results.",
+        title_fail: "Add a unique title that contains the page's main query.",
+        description_warn: "Keep it within 160 characters so it is not truncated in results.",
+        description_fail: "Add a meta description: say briefly what you offer and to whom.",
+        canonical_warn: "Add a canonical tag so duplicate pages do not compete with each other.",
+        structured_data_fail: "Add JSON-LD (Organization, FAQPage): AI quotes facts that are written in markup more accurately.",
+        robots_warn: "Create a robots.txt and list your sitemap in it.",
+        ai_crawlers_fail: "Allow AI crawlers (GPTBot, ClaudeBot and others), or AI cannot read your site.",
+        sitemap_warn: "Create a sitemap.xml and submit it to Google Search Console and Bing.",
+        lang_warn: "Add a lang attribute to the html tag; it helps identify the page language."
+      },
       checks: {
         title: "Title tag",
         description: "Meta description",
@@ -1177,6 +1248,23 @@ var I18N = {
       cta: "Толук аудит жана оңдоо тизмесин алуу — $299",
       error_invalid: "Сайттын туура дарегин жазыңыз.",
       error_fetch: "Бул сайтка жетүү мүмкүн болбоду. Даректи текшерип, кайра аракет кылыңыз.",
+      verdict: { good: "Жакшы техникалык негиз", mid: "Оңдой турган жерлер бар", bad: "Олуттуу боштуктар" },
+      passed_of: "{t} текшерүүнүн {n} өттү", checked: "Текшерилди: {host}",
+      tag: { pass: "жакшы", warn: "жакшыртуу", fail: "критикалык" },
+      groups: { search: "Google жана издөө", ai: "ИИ жана GEO" },
+      fixlbl: "Кантип оңдоо:",
+      fix: {
+        title_warn: "Title'ды 60 белгиге чейин кыскартыңыз, болбосо Google аны кесип салат.",
+        title_fail: "Баракчанын негизги суроосу бар уникалдуу title кошуңуз.",
+        description_warn: "Сыпаттама кесилбеши үчүн 160 белгиден ашпасын.",
+        description_fail: "Meta description кошуңуз: эмне жана кимге сунуштаарыңызды кыскача жазыңыз.",
+        canonical_warn: "Canonical кошуңуз, бетти кайталоолор бири-бири менен атаандашпасын.",
+        structured_data_fail: "JSON-LD (Organization, FAQPage) кошуңуз: ИИ белгилөөдөгү фактыларды так цитаталайт.",
+        robots_warn: "robots.txt түзүп, ага sitemap дарегин жазыңыз.",
+        ai_crawlers_fail: "ИИ-краулерлерге (GPTBot, ClaudeBot ж.б.) жол ачыңыз, болбосо ИИ сайтыңызды окуй албайт.",
+        sitemap_warn: "sitemap.xml түзүп, Google Search Console жана Bing'ге жөнөтүңүз.",
+        lang_warn: "html тегине lang атрибутун кошуңуз: ал барактын тилин аныктоого жардам берет."
+      },
       checks: {
         title: "Title теги",
         description: "Meta сыпаттама",
@@ -1312,7 +1400,6 @@ var I18N = {
   var loading = document.getElementById('scan-loading');
   var errorEl = document.getElementById('scan-error');
   var results = document.getElementById('scan-results');
-  var scoreNum = document.getElementById('scan-score-num');
   var list = document.getElementById('scan-list');
   var ctaLink = document.getElementById('scan-cta-link');
 
@@ -1320,37 +1407,64 @@ var I18N = {
     return tpl.replace(/\{(\w+)\}/g, function(_, k) { return vars[k] != null ? vars[k] : ''; });
   }
 
+  var GROUPS = { search: ['title','description','canonical','sitemap','robots','lang'], ai: ['structured_data','ai_crawlers'] };
+  var ORDER = { fail: 0, warn: 1, pass: 2 };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+
+  function detailFor(dict, c) {
+    switch (c.id) {
+      case 'title': return c.status === 'fail' ? dict.detail.title_missing : fmt(dict.detail.title_ok, { n: c.meta.length });
+      case 'description': return c.status === 'fail' ? dict.detail.desc_missing : fmt(dict.detail.desc_ok, { n: c.meta.length });
+      case 'canonical': return c.meta.present ? dict.detail.canonical_yes : dict.detail.canonical_no;
+      case 'structured_data': return c.meta.types && c.meta.types.length ? fmt(dict.detail.structured_yes, { types: c.meta.types.join(', ') }) : dict.detail.structured_no;
+      case 'robots': return c.meta.present ? dict.detail.robots_yes : dict.detail.robots_no;
+      case 'ai_crawlers': return c.meta.blocked && c.meta.blocked.length ? fmt(dict.detail.ai_blocked, { bots: c.meta.blocked.join(', ') }) : dict.detail.ai_ok;
+      case 'sitemap': return c.meta.present ? fmt(dict.detail.sitemap_yes, { n: c.meta.count }) : dict.detail.sitemap_no;
+      case 'lang': return c.meta.value ? fmt(dict.detail.lang_yes, { v: c.meta.value }) : dict.detail.lang_no;
+    }
+    return '';
+  }
+
   function renderCheck(dict, c) {
     var label = dict.checks[c.id] || c.id;
-    var detail = '';
-    switch (c.id) {
-      case 'title':
-        detail = c.status === 'fail' ? dict.detail.title_missing : fmt(dict.detail.title_ok, { n: c.meta.length });
-        break;
-      case 'description':
-        detail = c.status === 'fail' ? dict.detail.desc_missing : fmt(dict.detail.desc_ok, { n: c.meta.length });
-        break;
-      case 'canonical':
-        detail = c.meta.present ? dict.detail.canonical_yes : dict.detail.canonical_no;
-        break;
-      case 'structured_data':
-        detail = c.meta.types && c.meta.types.length ? fmt(dict.detail.structured_yes, { types: c.meta.types.join(', ') }) : dict.detail.structured_no;
-        break;
-      case 'robots':
-        detail = c.meta.present ? dict.detail.robots_yes : dict.detail.robots_no;
-        break;
-      case 'ai_crawlers':
-        detail = c.meta.blocked && c.meta.blocked.length ? fmt(dict.detail.ai_blocked, { bots: c.meta.blocked.join(', ') }) : dict.detail.ai_ok;
-        break;
-      case 'sitemap':
-        detail = c.meta.present ? fmt(dict.detail.sitemap_yes, { n: c.meta.count }) : dict.detail.sitemap_no;
-        break;
-      case 'lang':
-        detail = c.meta.value ? fmt(dict.detail.lang_yes, { v: c.meta.value }) : dict.detail.lang_no;
-        break;
-    }
     var icon = c.status === 'pass' ? '✓' : c.status === 'warn' ? '!' : '✕';
-    return '<div class="scan-row ' + c.status + '"><div class="ico">' + icon + '</div><div class="txt"><div class="label">' + label + '</div><div class="detail">' + detail + '</div></div></div>';
+    var hint = c.status !== 'pass' && dict.fix ? dict.fix[c.id + '_' + c.status] : '';
+    return '<div class="scan-row ' + c.status + '"><div class="ico">' + icon + '</div><div class="txt">' +
+      '<div class="label">' + esc(label) + '<span class="tag">' + esc(dict.tag[c.status]) + '</span></div>' +
+      '<div class="detail">' + esc(detailFor(dict, c)) + '</div>' +
+      (hint ? '<div class="fix"><b>' + esc(dict.fixlbl) + '</b> ' + esc(hint) + '</div>' : '') +
+      '</div></div>';
+  }
+
+  function renderResults(dict, data) {
+    var byId = {};
+    data.checks.forEach(function(c){ byId[c.id] = c; });
+    var counts = { pass: 0, warn: 0, fail: 0 };
+    data.checks.forEach(function(c){ counts[c.status]++; });
+    var tone = data.score >= 7 ? 'good' : data.score >= 4 ? 'mid' : 'bad';
+    var host = data.url; try { host = new URL(data.url).hostname; } catch (e) {}
+    var C = 2 * Math.PI * 44;
+    var summary =
+      '<div class="ring ' + tone + '"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" cx="50" cy="50" r="44" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + (C * (1 - data.score / data.total)).toFixed(1) + '"/></svg><div class="rnum"><b>' + data.score + '</b><span>/' + data.total + '</span></div></div>' +
+      '<div class="sum-text"><div class="verdict ' + tone + '">' + esc(dict.verdict[tone]) + '</div>' +
+      '<div class="sum-sub">' + esc(fmt(dict.passed_of, { n: data.score, t: data.total })) + '</div>' +
+      '<div class="sum-host">' + esc(fmt(dict.checked, { host: host })) + '</div>' +
+      '<div class="chips"><span class="chip pass">✓ ' + counts.pass + '</span><span class="chip warn">! ' + counts.warn + '</span><span class="chip fail">✕ ' + counts.fail + '</span></div></div>';
+    document.getElementById('scan-summary').innerHTML = summary;
+    var html = '';
+    Object.keys(GROUPS).forEach(function(g) {
+      var items = GROUPS[g].map(function(id){ return byId[id]; }).filter(Boolean)
+        .sort(function(a, b){ return ORDER[a.status] - ORDER[b.status]; });
+      if (!items.length) return;
+      var ok = items.filter(function(c){ return c.status === 'pass'; }).length;
+      html += '<div class="scan-group"><div class="scan-group-h"><span>' + esc(dict.groups[g]) + '</span><span class="gcount">' + ok + '/' + items.length + '</span></div>' +
+        items.map(function(c){ return renderCheck(dict, c); }).join('') + '</div>';
+    });
+    list.innerHTML = html;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      var v = document.querySelector('#scan-summary .val');
+      if (v) v.setAttribute('stroke-dashoffset', v.getAttribute('data-off'));
+    }); });
   }
 
   if (form) {
@@ -1374,8 +1488,7 @@ var I18N = {
           errorEl.textContent = dict.error_fetch;
           errorEl.classList.add('show');
         } else {
-          scoreNum.textContent = data.score + '/' + data.total;
-          list.innerHTML = data.checks.map(function(c) { return renderCheck(dict, c); }).join('');
+          renderResults(dict, data);
           var waText = encodeURIComponent('Hi! I just scanned ' + data.url + ' (scored ' + data.score + '/' + data.total + ') and want the full SEO/GEO audit.');
           ctaLink.href = 'https://wa.me/996700264555?text=' + waText;
           results.classList.add('show');
