@@ -95,7 +95,7 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'invalid_url' });
   }
 
-  let title = null, titleLen = 0, descLen = 0, hasCanonical = false, jsonLdTypes = [], htmlLang = null;
+  let title = null, titleLen = 0, descLen = 0, descText = '', hasCanonical = false, jsonLdTypes = [], htmlLang = null;
   let noindex = false, h1Count = 0, hasViewport = false, ogMissing = ['title', 'description', 'image'], finalProtocol = 'https:';
 
   try {
@@ -121,6 +121,7 @@ module.exports = async (req, res) => {
       html.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["']/i) ||
       html.match(/<meta[^>]+content=["']([^"']*)["'][^>]*name=["']description["']/i);
     descLen = descMatch ? descMatch[1].length : 0;
+    descText = descMatch ? descMatch[1] : '';
 
     hasCanonical = /<link[^>]+rel=["']canonical["']/i.test(html);
 
@@ -183,13 +184,13 @@ module.exports = async (req, res) => {
   }
 
   const checks = [
-    { id: 'title', status: !title ? 'fail' : titleLen > 60 ? 'warn' : 'pass', meta: { length: titleLen } },
-    { id: 'description', status: descLen === 0 ? 'fail' : descLen > 160 ? 'warn' : 'pass', meta: { length: descLen } },
+    { id: 'title', status: !title ? 'fail' : titleLen > 60 ? 'warn' : 'pass', meta: { length: titleLen, text: (title || '').slice(0, 200) } },
+    { id: 'description', status: descLen === 0 ? 'fail' : descLen > 160 ? 'warn' : 'pass', meta: { length: descLen, text: descText.slice(0, 300) } },
     { id: 'canonical', status: hasCanonical ? 'pass' : 'warn', meta: { present: hasCanonical } },
     { id: 'structured_data', status: jsonLdTypes.length ? 'pass' : 'fail', meta: { types: jsonLdTypes } },
-    { id: 'robots', status: robotsExists ? 'pass' : 'warn', meta: { present: robotsExists } },
-    { id: 'ai_crawlers', status: aiBlocked.length ? 'fail' : 'pass', meta: { blocked: aiBlocked } },
-    { id: 'sitemap', status: sitemapOk ? 'pass' : 'warn', meta: { present: sitemapOk, count: sitemapCount } },
+    { id: 'robots', status: robotsExists ? 'pass' : 'warn', meta: { present: robotsExists, sitemapDeclared: !!sitemapUrl } },
+    { id: 'ai_crawlers', status: aiBlocked.length ? 'fail' : 'pass', meta: { blocked: aiBlocked, checked: AI_BOTS } },
+    { id: 'sitemap', status: sitemapOk ? 'pass' : 'warn', meta: { present: sitemapOk, count: sitemapCount, url: sitemapUrl || null } },
     { id: 'lang', status: htmlLang ? 'pass' : 'warn', meta: { value: htmlLang } },
     { id: 'noindex', status: noindex ? 'fail' : 'pass', meta: { blocked: noindex } },
     { id: 'https', status: finalProtocol !== 'https:' ? 'fail' : httpRedirects ? 'pass' : 'warn', meta: { https: finalProtocol === 'https:', redirects: httpRedirects } },

@@ -33,6 +33,8 @@ const svcSlugs = PAGES.map((p) => p.slug);
 PAGES.forEach((p) => { p.related = svcSlugs.filter((x) => x !== p.slug); });
 PAGES.push({ slug: X.scan.slug, kind: 'scan', price: X.scan.price, related: X.scan.related, langs: { ru: X.scan.ru, ky: X.scan.ky, en: X.scan.en } });
 for (const [slug, g] of Object.entries(X.guides)) PAGES.push({ slug, kind: 'guide', price: null, related: g.related, langs: { ru: g.ru, en: g.en } });
+for (const tl of X.tools) PAGES.push({ slug: tl.slug, kind: 'tool', price: tl.price, related: tl.related, checks: tl.checks, langs: { ru: tl.ru, en: tl.en } });
+PAGES.push({ slug: X.toolsHub.slug, kind: 'hub', price: null, related: [], langs: { ru: X.toolsHub.ru, en: X.toolsHub.en } });
 PAGES.push({ slug: X.hub.slug, kind: 'hub', price: null, related: [], langs: { ru: X.hub.ru, en: X.hub.en } });
 PAGES.push({ slug: X.caseStudy.slug, kind: 'case', price: null, related: X.caseStudy.related, langs: { ru: X.caseStudy.ru, en: X.caseStudy.en } });
 const byslug = Object.fromEntries(PAGES.map((p) => [p.slug, p]));
@@ -86,6 +88,8 @@ const EXTRA_CSS = `
 .rel-card:hover{box-shadow:var(--shadow)}.rel-card b{display:block;font-size:18px;margin-bottom:4px}.rel-card span{color:var(--muted);font-size:15px}
 .faq-list{display:grid;gap:12px;max-width:860px}
 .pg-sec p + .related{margin-top:22px}
+pre.code{background:#0c1433;color:#e6ebff;border-radius:14px;padding:16px 20px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;max-width:46em;margin-top:14px}
+pre.code code{white-space:pre}
 main > section.scan{margin-block:8px 24px}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
 `;
@@ -149,6 +153,7 @@ function render(lang, page) {
   const sections = sectionList.map((s) => {
     let body = '';
     if (s.p) body += `<p>${esc(s.p)}</p>`;
+    if (s.code) body += `<pre class="code"><code>${esc(s.code)}</code></pre>`;
     if (s.note) body += `<p class="note">${esc(s.note)}</p>`;
     if (s.ul) body += `<ul>${s.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
     if (s.steps) body += `<div class="steps">${s.steps.map(([h, p]) => `<div class="step"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
@@ -161,20 +166,21 @@ function render(lang, page) {
   const faq = t.faq ? t.faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('') : '';
   const relSlugs = (page.related || []).filter((x) => has(x, lang));
   const related = relSlugs.map((s) => `<a class="rel-card" href="${u.prefix}/${s}/"><b>${esc(byslug[s].langs[lang].crumb)}</b><span>${esc(byslug[s].langs[lang].desc.split(/\.\s|:\s/)[0].replace(/\.$/, ''))}.</span></a>`).join('');
-  const hubCrumb = page.kind === 'guide' && has('guides', lang) ? byslug.guides.langs[lang].crumb : null;
-  const crumbs = [{ '@type': 'ListItem', position: 1, name: u.home, item: homeUrl(lang) }].concat(hubCrumb ? [{ '@type': 'ListItem', position: 2, name: hubCrumb, item: pageUrl(lang, 'guides') }, { '@type': 'ListItem', position: 3, name: t.crumb, item: url }] : [{ '@type': 'ListItem', position: 2, name: t.crumb, item: url }]);
+  const hubSlug = page.kind === 'guide' ? 'guides' : page.kind === 'tool' ? 'tools' : null;
+  const hubCrumb = hubSlug && has(hubSlug, lang) ? byslug[hubSlug].langs[lang].crumb : null;
+  const crumbs = [{ '@type': 'ListItem', position: 1, name: u.home, item: homeUrl(lang) }].concat(hubCrumb ? [{ '@type': 'ListItem', position: 2, name: hubCrumb, item: pageUrl(lang, hubSlug) }, { '@type': 'ListItem', position: 3, name: t.crumb, item: url }] : [{ '@type': 'ListItem', position: 2, name: t.crumb, item: url }]);
   const ldList = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }];
   if (page.kind === 'service') ldList.push({ '@context': 'https://schema.org', '@type': 'Service', name: t.crumb, description: t.desc, url, provider: { '@type': 'Organization', name: 'GetForce SEO', url: SITE + '/' }, areaServed: { '@type': 'Country', name: 'Kyrgyzstan' }, offers: { '@type': 'Offer', price: page.price.price, priceCurrency: 'USD', name: page.price.name } });
-  if (page.kind === 'scan') ldList.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, description: t.desc, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: lang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: { '@type': 'Organization', name: 'GetForce SEO', url: SITE + '/' } });
+  if (page.kind === 'scan' || page.kind === 'tool') ldList.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, description: t.desc, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: lang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: { '@type': 'Organization', name: 'GetForce SEO', url: SITE + '/' } });
   if (page.kind === 'guide' || page.kind === 'case') ldList.push({ '@context': 'https://schema.org', '@type': 'Article', headline: t.h1, description: t.desc, inLanguage: lang, mainEntityOfPage: url, datePublished: PUB, dateModified: PUB, author: { '@type': 'Organization', name: 'GetForce SEO' }, publisher: { '@type': 'Organization', name: 'GetForce', url: 'https://getforce.org/' } });
   if (page.kind === 'hub') ldList.push({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.h1, description: t.desc, url, inLanguage: lang, mainEntity: { '@type': 'ItemList', itemListElement: t.groups.flatMap((g) => g.items).filter((x, i, a) => a.indexOf(x) === i && has(x, lang)).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: pageUrl(lang, x), name: byslug[x].langs[lang].crumb })) } });
   if (t.faq) ldList.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const ld = ldList.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const allLinks = FOOTER_SLUGS.filter((s) => has(s, lang)).map((s) => `<a href="${u.prefix}/${s}/">${esc(byslug[s].langs[lang].crumb)}</a>`).join('');
-  const scanBlock = page.kind === 'scan' ? scanSection(lang, t) : '';
-  const scanScripts = page.kind === 'scan' ? `<script>window.__getScanDict=function(){return ${JSON.stringify((I18N[lang] || I18N.ru).scan)}};</script>\n<script>${scannerJs}</script>` : '';
-  const ctaPrimary = page.kind === 'scan' ? `<a class="btn primary" href="#scan">${esc(t.scanUi.button)} ↓</a>` : `<a class="btn primary" href="${wa(u.miniText)}">${esc(u.mini)}</a>`;
-  const ctaSecondary = page.kind === 'scan' ? `<a class="link-arrow" href="${wa(u.miniText)}">${esc(u.mini)} →</a>` : (page.slug === 'scan' ? '' : `<a class="link-arrow" href="${u.prefix}/scan/">${esc(u.scan)} →</a>`);
+  const scanBlock = page.kind === 'scan' || page.kind === 'tool' ? scanSection(lang, t) : '';
+  const scanScripts = page.kind === 'scan' || page.kind === 'tool' ? `${page.kind === 'tool' ? `<script>window.__scanOnly=${JSON.stringify(page.checks)};window.__scanCta='${u.prefix}/scan/';</script>\n` : ''}<script>window.__getScanDict=function(){return ${JSON.stringify((I18N[lang] || I18N.ru).scan)}};</script>\n<script>${scannerJs}</script>` : '';
+  const ctaPrimary = page.kind === 'scan' || page.kind === 'tool' ? `<a class="btn primary" href="#scan">${esc(t.scanUi.button)} ↓</a>` : `<a class="btn primary" href="${wa(u.miniText)}">${esc(u.mini)}</a>`;
+  const ctaSecondary = page.kind === 'tool' ? `<a class="link-arrow" href="${u.prefix}/scan/">${esc(t.scanUi.cta)} →</a>` : page.kind === 'scan' ? `<a class="link-arrow" href="${wa(u.miniText)}">${esc(u.mini)} →</a>` : (page.slug === 'scan' ? '' : `<a class="link-arrow" href="${u.prefix}/scan/">${esc(u.scan)} →</a>`);
   return `<!doctype html>
 <html lang="${u.lang}">
 <head>
@@ -210,7 +216,7 @@ ${themeInit}
 ${headerHtml(lang, slug)}
 <main>
   <section class="wrap" style="padding-block:40px 24px">
-    <nav class="pg-crumb" aria-label="Breadcrumb"><a href="${u.prefix}/">${esc(u.home)}</a> / ${hubCrumb ? `<a href="${u.prefix}/guides/">${esc(hubCrumb)}</a> / ` : ''}${esc(t.crumb)}</nav>
+    <nav class="pg-crumb" aria-label="Breadcrumb"><a href="${u.prefix}/">${esc(u.home)}</a> / ${hubCrumb ? `<a href="${u.prefix}/${hubSlug}/">${esc(hubCrumb)}</a> / ` : ''}${esc(t.crumb)}</nav>
     <div class="pg-hero${glance ? '' : ' single'}">
       <div>
         <span class="eyebrow">${esc(t.eyebrow)}</span>
@@ -251,7 +257,7 @@ ${scanScripts}
 }
 
 const CFG = JSON.parse(fs.readFileSync(path.join(root, 'seo.config.json'), 'utf8'));
-const FOOTER_SLUGS = ['scan', 'seo-bishkek', 'geo-chatgpt', 'site-audit', 'case-study', 'guides'].concat(PAGES.filter((p) => p.kind === 'guide').map((p) => p.slug));
+const FOOTER_SLUGS = ['scan', 'tools', 'seo-bishkek', 'geo-chatgpt', 'site-audit', 'case-study', 'guides'].concat(PAGES.filter((p) => p.kind === 'guide').map((p) => p.slug));
 
 for (const page of PAGES) for (const lang of LANGS) {
   if (!page.langs[lang]) continue;

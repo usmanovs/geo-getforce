@@ -747,6 +747,21 @@ main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
 .c-box .c-ph{flex:1}
 .c-box i{background:#0d0d0d;color:#fff}
 [data-theme="dark"] .c-box i{background:#ececec;color:#0d0d0d}
+
+/* single-check tool results */
+.tool-verdict{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow-sm);text-align:left}
+.tool-verdict b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tv-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none;color:#0c1433}
+.tool-verdict.good .tv-ico{background:#5fdcae}.tool-verdict.mid .tv-ico{background:#ffc861}.tool-verdict.bad .tv-ico{background:#ff8f8f}
+.tool-verdict.good b{color:var(--good)}.tool-verdict.mid b{color:var(--warn)}.tool-verdict.bad b{color:var(--bad)}
+.x-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:10px 0 6px}
+.x-bots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.x-bot{font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+.x-bot.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.x-bot.no{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.x-text{margin-top:10px;background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.5;word-break:break-word}
+.x-text small{display:block;color:var(--muted);margin-top:4px}
+.x-text a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1111,6 +1126,7 @@ main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
   </div>
   <div class="wrap foot-links">
     <a href="/en/scan/" data-slug="scan" data-i18n="footer.s0">Free website check</a>
+    <a href="/en/tools/" data-slug="tools" data-only="ru en" data-i18n="footer.t0">Free tools</a>
     <a href="/en/seo-bishkek/" data-slug="seo-bishkek" data-i18n="footer.s1">SEO in Bishkek</a>
     <a href="/en/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="footer.s2">GEO: getting into ChatGPT answers</a>
     <a href="/en/site-audit/" data-slug="site-audit" data-i18n="footer.s3">Website audit</a>
@@ -1390,7 +1406,7 @@ var I18N = {
       cap1: "Query “legal fee audit” — the site appears on page 1 twice",
       cap2: "A specific topic query — also page 1, next to state government sites"
     },
-    footer: { by: "GetForce SEO — a service by", g0: "All guides", s0: "Free website check", s4: "GetForce case study", g1: "Why a site is not indexed", g2: "How to check a site for GEO", g3: "SEO audit cost in Bishkek", g4: "SEO for small business", s1: "SEO in Bishkek", s2: "GEO: getting into ChatGPT answers", s3: "Website audit" },
+    footer: { by: "GetForce SEO — a service by", t0: "Free tools", g0: "All guides", s0: "Free website check", s4: "GetForce case study", g1: "Why a site is not indexed", g2: "How to check a site for GEO", g3: "SEO audit cost in Bishkek", g4: "SEO for small business", s1: "SEO in Bishkek", s2: "GEO: getting into ChatGPT answers", s3: "Website audit" },
     meta: {
       title: "SEO & GEO for Businesses: Site Audit and Check — GetForce SEO",
       desc: "Technical SEO and GEO for businesses in Kyrgyzstan: indexing in Google, Bing and Yandex, citations in ChatGPT and Claude. Free website check in 60 seconds.",
@@ -1768,7 +1784,42 @@ var I18N = {
       '</div></div>';
   }
 
+  /* single-check tool pages: show only the checks listed in window.__scanOnly */
+  var TOOLTXT = {
+    ru: { good: 'Всё в порядке', mid: 'Есть что улучшить', bad: 'Найдена проблема', host: 'Проверено: ', allowed: 'доступен', blocked: 'заблокирован', sm_yes: 'Sitemap указан в robots.txt', sm_no: 'В robots.txt не указан Sitemap', chars: 'символов', botsH: 'ИИ-краулеры в robots.txt', open: 'Открыть' },
+    en: { good: 'All good', mid: 'Room to improve', bad: 'Problem found', host: 'Checked: ', allowed: 'allowed', blocked: 'blocked', sm_yes: 'Sitemap is declared in robots.txt', sm_no: 'No Sitemap line in robots.txt', chars: 'characters', botsH: 'AI crawlers in robots.txt', open: 'Open' },
+    ky: { good: 'Баары жайында', mid: 'Жакшыртууга болот', bad: 'Маселе табылды', host: 'Текшерилди: ', allowed: 'уруксат', blocked: 'бөгөттөлгөн', sm_yes: 'Sitemap robots.txt’те көрсөтүлгөн', sm_no: 'robots.txt’те Sitemap жок', chars: 'белги', botsH: 'robots.txt’теги ИИ-краулерлер', open: 'Ачуу' }
+  };
+  function extraHtml(c, T) {
+    var m = c.meta || {};
+    if (c.id === 'ai_crawlers' && m.checked) {
+      return '<div class="x-bots"><div class="x-h">' + esc(T.botsH) + '</div>' + m.checked.map(function(b) {
+        var bl = (m.blocked || []).indexOf(b) !== -1;
+        return '<span class="x-bot ' + (bl ? 'no' : 'ok') + '">' + (bl ? '✕ ' : '✓ ') + esc(b) + ' · ' + esc(bl ? T.blocked : T.allowed) + '</span>';
+      }).join('') + '</div>';
+    }
+    if ((c.id === 'title' || c.id === 'description') && m.text) return '<div class="x-text">' + esc(m.text) + '<small>' + (m.length || 0) + ' ' + esc(T.chars) + '</small></div>';
+    if (c.id === 'robots' && m.present) return '<div class="x-bots"><span class="x-bot ' + (m.sitemapDeclared ? 'ok' : 'no') + '">' + (m.sitemapDeclared ? '✓ ' : '✕ ') + esc(m.sitemapDeclared ? T.sm_yes : T.sm_no) + '</span></div>';
+    if (c.id === 'sitemap' && m.url) return '<div class="x-text"><a href="' + esc(m.url) + '" target="_blank" rel="noopener nofollow">' + esc(m.url) + '</a></div>';
+    return '';
+  }
+  function renderTool(dict, data) {
+    var lang = document.documentElement.lang || 'ru', T = TOOLTXT[lang] || TOOLTXT.ru;
+    var only = window.__scanOnly;
+    var checks = data.checks.filter(function(c){ return only.indexOf(c.id) !== -1; })
+      .sort(function(a, b){ return ORDER[a.status] - ORDER[b.status]; });
+    var tone = checks.some(function(c){ return c.status === 'fail'; }) ? 'bad' : checks.some(function(c){ return c.status === 'warn'; }) ? 'mid' : 'good';
+    var icon = tone === 'good' ? '✓' : tone === 'mid' ? '!' : '✕';
+    var host = data.url; try { host = new URL(data.url).hostname; } catch (e) {}
+    document.getElementById('scan-summary').innerHTML = '<div class="tool-verdict ' + tone + '"><span class="tv-ico">' + icon + '</span><div><b>' + esc(T[tone]) + '</b><div class="sum-host">' + esc(T.host + host) + '</div></div></div>';
+    list.innerHTML = '<div class="scan-group">' + checks.map(function(c) {
+      var h = renderCheck(dict, c), x = extraHtml(c, T);
+      return x ? h.replace(/<\/div><\/div>$/, x + '</div></div>') : h;
+    }).join('') + '</div>';
+  }
+
   function renderResults(dict, data) {
+    if (window.__scanOnly) { renderTool(dict, data); return; }
     var byId = {};
     data.checks.forEach(function(c){ byId[c.id] = c; });
     var counts = { pass: 0, warn: 0, fail: 0 };
@@ -1828,7 +1879,8 @@ var I18N = {
           renderResults(dict, data);
           track('scan_complete', { score: typeof data.percent === 'number' ? data.percent : data.score });
           var waText = encodeURIComponent('Hi! I just scanned ' + data.url + ' (scored ' + (typeof data.percent === 'number' ? data.percent + '/100' : data.score + '/' + data.total) + ') and want the full SEO/GEO audit.');
-          ctaLink.href = 'https://wa.me/996700264555?text=' + waText;
+          ctaLink.href = window.__scanCta || ('https://wa.me/996700264555?text=' + waText);
+          if (window.__scanCta) { ctaLink.removeAttribute('target'); }
           results.classList.add('show');
         }
       } catch (e) {

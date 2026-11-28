@@ -63,7 +63,7 @@ module.exports = {
       sections: [
         { h2: 'Что проверяет сканер', ul: ['Title и meta description: есть ли они и не слишком ли длинные', 'Canonical: указан ли основной адрес страницы', 'Заголовок H1: есть ли он прямо в HTML', 'Не закрыта ли страница от индексации (noindex)', 'HTTPS и редирект с http на https', 'robots.txt и sitemap', 'Доступ для ИИ-краулеров: GPTBot, ClaudeBot и других', 'Структурированные данные (JSON-LD)', 'Мобильная версия (тег viewport)', 'Карточка ссылки для мессенджеров (Open Graph)', 'Язык страницы'] },
         { h2: 'Как читать результат', p: 'Оценка учитывает важность проверок: критичные (например, noindex или закрытый доступ для ИИ-краулеров) весят больше, мелкие — меньше. 80 и выше — хорошая техническая база, 50–79 — есть что исправить, ниже 50 — серьёзные пробелы. Сканер проверяет главную страницу: позиции в Google и упоминания в ИИ он не показывает.' },
-        { h2: 'Что делать после проверки', steps: [['Исправьте красные пункты', 'Начните с критичных проблем: это то, что мешает сайту попасть в поиск или в ответы ИИ.'], ['Затем жёлтые', 'Предупреждения улучшают отображение в выдаче, но не блокируют сайт.'], ['Проверьте ещё раз', 'После правок запустите проверку снова и сравните оценку.'], ['Попросите помощи', 'Закажите бесплатный мини-аудит или полный аудит: мы проверим весь сайт, позиции и ответы ИИ.']], links: [['Почему сайт не индексируется в Google', L('guides/site-not-indexed')], ['Как проверить сайт на GEO', L('guides/check-site-geo')], ['SEO/GEO-аудит сайта', L('site-audit')]] },
+        { h2: 'Что делать после проверки', steps: [['Исправьте красные пункты', 'Начните с критичных проблем: это то, что мешает сайту попасть в поиск или в ответы ИИ.'], ['Затем жёлтые', 'Предупреждения улучшают отображение в выдаче, но не блокируют сайт.'], ['Проверьте ещё раз', 'После правок запустите проверку снова и сравните оценку.'], ['Попросите помощи', 'Закажите бесплатный мини-аудит или полный аудит: мы проверим весь сайт, позиции и ответы ИИ.']], links: [['Отдельные бесплатные инструменты', L('tools')], ['Почему сайт не индексируется в Google', L('guides/site-not-indexed')], ['Как проверить сайт на GEO', L('guides/check-site-geo')], ['SEO/GEO-аудит сайта', L('site-audit')]] },
         { h2: 'Приватность', p: 'Сканер читает только общедоступные страницы сайта. Регистрация и доступ к вашему сайту не нужны. Адрес сайта передаётся на наш сервер только для проверки.' }
       ],
       faq: [['Что проверяет сканер?', '13 технических пунктов главной страницы: title и описание, canonical, H1, noindex, HTTPS, robots.txt, sitemap, доступ для ИИ-краулеров, структурированные данные, мобильный viewport, Open Graph и язык страницы.'], ['Нужна ли регистрация?', 'Нет. Введите адрес сайта и нажмите «Сканировать».'], ['Это действительно бесплатно?', 'Да, проверка бесплатная и без обязательств. Платные услуги — аудит ($299), внедрение ($1,200) и абонемент ($750 в месяц) — вы заказываете отдельно, и только если захотите.'], ['Что делать после сканирования?', 'Исправьте критичные пункты, затем предупреждения. Если нужна помощь, закажите бесплатный мини-аудит или полный аудит: мы проверим весь сайт, позиции в Google и ответы ИИ.'], ['Чем проверка отличается от аудита?', 'Проверка автоматическая и смотрит только главную страницу. Аудит — ручной разбор всего сайта с приоритетным списком исправлений.']]
@@ -78,7 +78,7 @@ module.exports = {
       sections: [
         { h2: 'What the scanner checks', ul: ['Title and meta description: whether they exist and are not too long', 'Canonical: whether the main address of the page is set', 'H1 heading: whether it is present in the HTML', 'Whether the page is blocked from indexing (noindex)', 'HTTPS and the redirect from http to https', 'robots.txt and the sitemap', 'AI-crawler access: GPTBot, ClaudeBot and others', 'Structured data (JSON-LD)', 'Mobile version (viewport tag)', 'Link preview card for messengers (Open Graph)', 'Page language'] },
         { h2: 'How to read the result', p: 'The score reflects how much each check matters: critical ones (such as noindex or blocked AI crawlers) weigh more, minor ones less. 80 or more is a good technical base, 50–79 means there is something to fix, below 50 means serious gaps. The scanner checks your home page: it does not show Google positions or AI mentions.' },
-        { h2: 'What to do after the check', steps: [['Fix the red items', 'Start with the critical problems: they keep the site out of search or out of AI answers.'], ['Then the yellow ones', 'Warnings improve how the site looks in results but do not block it.'], ['Check again', 'After the fixes, run the check again and compare the score.'], ['Ask for help', 'Order a free mini-audit or the full audit: we review the whole site, positions and AI answers.']], links: [['Why a site is not indexed by Google', L('guides/site-not-indexed')], ['How to check a site for GEO', L('guides/check-site-geo')], ['SEO/GEO website audit', L('site-audit')]] },
+        { h2: 'What to do after the check', steps: [['Fix the red items', 'Start with the critical problems: they keep the site out of search or out of AI answers.'], ['Then the yellow ones', 'Warnings improve how the site looks in results but do not block it.'], ['Check again', 'After the fixes, run the check again and compare the score.'], ['Ask for help', 'Order a free mini-audit or the full audit: we review the whole site, positions and AI answers.']], links: [['Separate free tools', L('tools')], ['Why a site is not indexed by Google', L('guides/site-not-indexed')], ['How to check a site for GEO', L('guides/check-site-geo')], ['SEO/GEO website audit', L('site-audit')]] },
         { h2: 'Privacy', p: 'The scanner reads only the publicly available pages of a site. No sign-up and no access to your site are needed. The site address is sent to our server only to run the check.' }
       ],
       faq: [['What does the scanner check?', '13 technical points of your home page: title and description, canonical, H1, noindex, HTTPS, robots.txt, sitemap, AI-crawler access, structured data, the mobile viewport, Open Graph and the page language.'], ['Do I need to register?', 'No. Enter the website address and press "Scan".'], ['Is it really free?', 'Yes, the check is free with no commitment. The paid services — the audit ($299), implementation ($1,200) and the retainer ($750 a month) — are ordered separately, and only if you want them.'], ['What should I do after the scan?', 'Fix the critical items, then the warnings. If you want help, order a free mini-audit or the full audit: we review the whole site, Google positions and AI answers.'], ['How is the check different from the audit?', 'The check is automatic and looks only at your home page. The audit is a manual review of the whole site with a prioritised fix list.']]
@@ -204,6 +204,156 @@ module.exports = {
           { h2: 'When you need a specialist', p: 'If your site is not indexed, you cannot fix the technical errors yourself or you want regular monitoring and reports, start with an audit or a mini-audit.', links: [['SEO in Bishkek', L('seo-bishkek')], ['Free website check', L('scan')], ['SEO/GEO website audit', L('site-audit')]] }
         ]
       }
+    }
+  },
+
+  tools: (() => {
+    const mk = (slug, checks, ru, en) => ({ slug: 'tools/' + slug, kind: 'tool', price: { price: '0', name: 'Free ' + slug }, checks, related: ['scan', 'site-audit', 'tools'], ru, en });
+    const ui = {
+      ru: (h2, sub, button) => ({ h2, sub, placeholder: 'example.com', button: button || 'Проверить', loading: 'Проверяем...', cta: 'Полная проверка сайта: 13 пунктов' }),
+      en: (h2, sub, button) => ({ h2, sub, placeholder: 'example.com', button: button || 'Check', loading: 'Checking...', cta: 'Full website check: 13 items' })
+    };
+    return [
+      mk('ai-crawler-checker', ['ai_crawlers', 'robots'],
+        { title: 'Проверка доступа ИИ-краулеров к сайту: GPTBot, ClaudeBot', desc: 'Бесплатно проверьте, не блокирует ли ваш сайт GPTBot, ClaudeBot, OAI-SearchBot и другие ИИ-краулеры. Результат за минуту, без регистрации.', crumb: 'Проверка ИИ-краулеров', eyebrow: 'Бесплатный инструмент', h1: 'Проверка доступа ИИ-краулеров к сайту',
+          lead: 'Введите адрес сайта: инструмент прочитает ваш robots.txt и покажет, закрыт ли доступ для GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Google-Extended, PerplexityBot и anthropic-ai. Если краулер заблокирован, соответствующий ассистент не сможет прочитать ваш сайт.',
+          scanUi: ui.ru('Проверить доступ ИИ-краулеров', 'Введите адрес сайта, например example.com.'),
+          sections: [
+            { h2: 'Что проверяет инструмент', p: 'Он читает файл robots.txt на вашем домене и ищет правило Disallow: / для каждого из семи ИИ-краулеров. Защитные настройки хостинга, например в Cloudflare, инструмент не видит: они могут блокировать ботов, даже если robots.txt открыт.' },
+            { h2: 'Как открыть доступ', p: 'Если нужный краулер заблокирован, уберите правило Disallow: / для него или добавьте явное разрешение в robots.txt:', code: 'User-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml' },
+            { h2: 'Нужно ли открывать доступ всем', p: 'Если вы хотите, чтобы ассистенты упоминали ваш бизнес, не блокируйте их. Если не хотите, чтобы содержимое использовалось ассистентами, можно закрыть отдельные краулеры, но тогда шансы на упоминание снижаются. Назначение каждого краулера описано в документации его владельца: проверяйте актуальные названия там.', links: [['Как проверить сайт на GEO', 'slug:guides/check-site-geo'], ['GEO: как попасть в ответы ChatGPT', 'slug:geo-chatgpt']] }
+          ],
+          faq: [['Если robots.txt открыт, значит ИИ видит мой сайт?', 'Не обязательно. Защитные настройки хостинга, CDN или фаервола могут блокировать ботов отдельно от robots.txt. Проверьте и их.'], ['Что будет, если файла robots.txt нет?', 'Краулерам разрешено читать сайт по умолчанию, но файл полезен: в нём указывают адрес sitemap.'], ['Какие краулеры проверяет инструмент?', 'GPTBot, ChatGPT-User, OAI-SearchBot, Google-Extended, PerplexityBot, ClaudeBot и anthropic-ai.']] },
+        { title: 'AI Crawler Access Checker: GPTBot, ClaudeBot and more', desc: 'Free check of whether your site blocks GPTBot, ClaudeBot, OAI-SearchBot and other AI crawlers. Shows each crawler as allowed or blocked. Result in a minute, no sign-up.', crumb: 'AI crawler checker', eyebrow: 'Free tool', h1: 'AI crawler access checker',
+          lead: 'Enter your website address: the tool reads your robots.txt and shows whether access is blocked for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Google-Extended, PerplexityBot and anthropic-ai. If a crawler is blocked, the matching assistant cannot read your site.',
+          scanUi: ui.en('Check AI crawler access', 'Enter the website address, for example example.com.'),
+          sections: [
+            { h2: 'What the tool checks', p: 'It reads the robots.txt file on your domain and looks for a Disallow: / rule for each of the seven AI crawlers. It cannot see your hosting\'s security settings, for example in Cloudflare: those can block bots even when robots.txt is open.' },
+            { h2: 'How to open access', p: 'If a crawler you want is blocked, remove its Disallow: / rule or add an explicit permission to robots.txt:', code: 'User-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml' },
+            { h2: 'Should you open access to everyone', p: 'If you want assistants to mention your business, do not block them. If you do not want your content used by assistants you can block individual crawlers, but your chances of being mentioned drop. Each crawler\'s purpose is described in its owner\'s documentation: check the current names there.', links: [['How to check a site for GEO', 'slug:guides/check-site-geo'], ['GEO: how to get into ChatGPT answers', 'slug:geo-chatgpt']] }
+          ],
+          faq: [['If robots.txt is open, does AI see my site?', 'Not necessarily. Security settings of your host, CDN or firewall can block bots separately from robots.txt. Check those too.'], ['What if there is no robots.txt file?', 'Crawlers are allowed to read the site by default, but the file is useful: it is where you declare the sitemap address.'], ['Which crawlers does the tool check?', 'GPTBot, ChatGPT-User, OAI-SearchBot, Google-Extended, PerplexityBot, ClaudeBot and anthropic-ai.']] }),
+      mk('robots-txt-checker', ['robots', 'ai_crawlers'],
+        { title: 'Проверка robots.txt онлайн: есть ли файл и что он закрывает', desc: 'Бесплатная проверка robots.txt: есть ли файл на сайте, указан ли в нём sitemap и не закрыты ли ИИ-краулеры. Результат за минуту, без регистрации.', crumb: 'Проверка robots.txt', eyebrow: 'Бесплатный инструмент', h1: 'Проверка robots.txt онлайн',
+          lead: 'Файл robots.txt подсказывает поисковым роботам, что можно читать на сайте. Введите адрес сайта, и инструмент проверит, что файл существует, указан ли в нём sitemap и не закрыт ли доступ для ИИ-краулеров.',
+          scanUi: ui.ru('Проверить robots.txt', 'Введите адрес сайта, например example.com.'),
+          sections: [
+            { h2: 'Типичные ошибки', ul: ['Disallow: / для всех роботов: сайт закрыт целиком', 'Закрыты папки со стилями и скриптами, нужные для отображения страниц', 'Нет строки Sitemap с адресом карты сайта', 'Файл отдаёт ошибку 404 или перенаправление', 'Закрыты ИИ-краулеры без решения об этом'] },
+            { h2: 'Пример правильного файла', code: 'User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml' },
+            { h2: 'Важно знать', p: 'robots.txt управляет сканированием, но не гарантирует, что страница не попадёт в индекс: адрес, на который ведут ссылки, может появиться в результатах без описания. Чтобы закрыть страницу от индексации, используйте тег noindex.', links: [['Проверка доступа ИИ-краулеров', 'slug:tools/ai-crawler-checker'], ['Проверка noindex и canonical', 'slug:tools/noindex-checker']] }
+          ],
+          faq: [['Где лежит robots.txt?', 'В корне сайта: адрес вида https://example.com/robots.txt.'], ['Закрывает ли robots.txt страницу от Google?', 'Он запрещает сканирование, но не всегда исключает адрес из результатов. Для исключения из индекса используйте noindex.'], ['Нужен ли robots.txt маленькому сайту?', 'Не обязателен, но полезен: в нём указывают sitemap и при необходимости закрывают служебные разделы.']] },
+        { title: 'robots.txt Checker Online: Is the File There and What It Blocks', desc: 'Free robots.txt check: whether the file exists, whether it declares a sitemap and whether AI crawlers are blocked. Result in a minute, no sign-up.', crumb: 'robots.txt checker', eyebrow: 'Free tool', h1: 'robots.txt checker online',
+          lead: 'The robots.txt file tells search robots what they may read on your site. Enter your website address and the tool checks that the file exists, whether it declares a sitemap and whether AI crawlers are blocked.',
+          scanUi: ui.en('Check robots.txt', 'Enter the website address, for example example.com.'),
+          sections: [
+            { h2: 'Common mistakes', ul: ['Disallow: / for all robots: the whole site is closed', 'Folders with styles and scripts needed to display pages are blocked', 'No Sitemap line with the address of the sitemap', 'The file returns a 404 or a redirect', 'AI crawlers are blocked without a decision to do so'] },
+            { h2: 'An example of a correct file', code: 'User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml' },
+            { h2: 'Good to know', p: 'robots.txt controls crawling, but it does not guarantee that a page stays out of the index: an address that other pages link to can appear in results without a description. To keep a page out of the index, use the noindex tag.', links: [['AI crawler access checker', 'slug:tools/ai-crawler-checker'], ['noindex and canonical checker', 'slug:tools/noindex-checker']] }
+          ],
+          faq: [['Where is robots.txt located?', 'At the root of the site: an address like https://example.com/robots.txt.'], ['Does robots.txt hide a page from Google?', 'It forbids crawling, but does not always remove the address from results. To remove a page from the index, use noindex.'], ['Does a small site need robots.txt?', 'It is not required but useful: it is where you declare the sitemap and, if needed, close service sections.']] }),
+      mk('sitemap-checker', ['sitemap', 'robots'],
+        { title: 'Проверка sitemap.xml онлайн: найден ли файл и сколько в нём URL', desc: 'Бесплатная проверка sitemap.xml: найден ли файл, указан ли он в robots.txt и сколько адресов в нём. Результат за минуту, без регистрации.', crumb: 'Проверка sitemap.xml', eyebrow: 'Бесплатный инструмент', h1: 'Проверка sitemap.xml онлайн',
+          lead: 'Карта сайта помогает поисковым системам быстрее находить страницы. Введите адрес сайта: инструмент найдёт sitemap.xml, покажет число адресов в нём и проверит, указан ли он в robots.txt.',
+          scanUi: ui.ru('Проверить sitemap.xml', 'Введите адрес сайта, например example.com.'),
+          sections: [
+            { h2: 'Что должно быть в sitemap', ul: ['Только адреса, которые отдают код 200 и разрешены к индексации', 'Один адрес для каждой страницы, с тем же протоколом и доменом, что указаны в canonical', 'Не больше 50 000 адресов и 50 МБ в одном файле: для больших сайтов делают несколько файлов', 'Для страниц на нескольких языках — метки hreflang'] },
+            { h2: 'Чего в нём быть не должно', ul: ['Страниц с редиректом или ошибкой 404', 'Страниц с тегом noindex', 'Дублей одной и той же страницы'] },
+            { h2: 'Как отправить sitemap', p: 'Добавьте адрес в Google Search Console (раздел «Sitemaps») и в Bing Webmaster Tools, а также укажите его строкой Sitemap в robots.txt.', links: [['Проверка robots.txt', 'slug:tools/robots-txt-checker'], ['Почему сайт не индексируется', 'slug:guides/site-not-indexed']] }
+          ],
+          faq: [['Где лежит sitemap?', 'Чаще всего по адресу /sitemap.xml в корне сайта. Если он в другом месте, укажите путь строкой Sitemap в robots.txt.'], ['Нужен ли sitemap маленькому сайту?', 'Для сайта из нескольких страниц не обязателен, но помогает поисковикам быстрее найти новые страницы.'], ['Гарантирует ли sitemap индексацию?', 'Нет. Он помогает найти страницы, но решение об индексации принимает поисковая система.']] },
+        { title: 'Sitemap.xml Checker Online: Is It Found and How Many URLs', desc: 'Free sitemap.xml check: whether the file is found, whether it is declared in robots.txt and how many URLs it holds. Result in a minute, no sign-up.', crumb: 'Sitemap checker', eyebrow: 'Free tool', h1: 'Sitemap.xml checker online',
+          lead: 'A sitemap helps search engines find your pages faster. Enter your website address: the tool finds sitemap.xml, shows how many URLs it holds and checks whether it is declared in robots.txt.',
+          scanUi: ui.en('Check sitemap.xml', 'Enter the website address, for example example.com.'),
+          sections: [
+            { h2: 'What belongs in a sitemap', ul: ['Only addresses that return 200 and are allowed to be indexed', 'One address per page, with the same protocol and domain as in the canonical tag', 'No more than 50,000 addresses and 50 MB in one file: large sites use several files', 'For pages in several languages, hreflang annotations'] },
+            { h2: 'What should not be in it', ul: ['Pages that redirect or return 404', 'Pages with a noindex tag', 'Duplicates of the same page'] },
+            { h2: 'How to submit a sitemap', p: 'Add the address in Google Search Console (the "Sitemaps" section) and in Bing Webmaster Tools, and declare it with a Sitemap line in robots.txt.', links: [['robots.txt checker', 'slug:tools/robots-txt-checker'], ['Why a site is not indexed', 'slug:guides/site-not-indexed']] }
+          ],
+          faq: [['Where is the sitemap located?', 'Most often at /sitemap.xml at the root of the site. If it is elsewhere, declare the path with a Sitemap line in robots.txt.'], ['Does a small site need a sitemap?', 'It is not required for a site of a few pages, but it helps search engines find new pages faster.'], ['Does a sitemap guarantee indexing?', 'No. It helps search engines find pages, but the search engine decides what to index.']] }),
+      mk('structured-data-checker', ['structured_data'],
+        { title: 'Проверка структурированных данных (JSON-LD) на сайте', desc: 'Бесплатно проверьте, есть ли на главной странице структурированные данные JSON-LD и какие типы разметки найдены. Результат за минуту, без регистрации.', crumb: 'Проверка JSON-LD', eyebrow: 'Бесплатный инструмент', h1: 'Проверка структурированных данных (JSON-LD)',
+          lead: 'Структурированные данные в формате JSON-LD помогают Google и ИИ-ассистентам точно понимать, кто вы и что предлагаете. Введите адрес сайта: инструмент найдёт разметку на главной странице и покажет типы, которые в ней есть.',
+          scanUi: ui.ru('Проверить JSON-LD', 'Введите адрес сайта, например example.com.'),
+          sections: [
+            { h2: 'Какая разметка нужна бизнесу', ul: ['Organization или LocalBusiness: название, адрес, контакты', 'Service или Product: что вы продаёте и по какой цене', 'FAQPage: только если вопросы и ответы видны на странице', 'Article для статей и BreadcrumbList для навигации'] },
+            { h2: 'Главное правило', p: 'Разметка должна совпадать с тем, что видит посетитель. Не добавляйте в неё отзывы, цены или вопросы, которых нет на странице: это нарушает правила поисковых систем.' },
+            { h2: 'Как проверить глубже', p: 'Инструмент показывает только типы разметки на главной странице. Корректность полей проверьте в тесте расширенных результатов Google (Rich Results Test) и в Schema Markup Validator.', links: [['Что проверяет сканер', 'slug:scan'], ['SEO/GEO-аудит сайта', 'slug:site-audit']] }
+          ],
+          faq: [['Что такое JSON-LD?', 'Это способ записать данные о странице в формате, понятном роботам, внутри тега script на странице.'], ['Даёт ли разметка более высокие позиции?', 'Не напрямую. Она помогает поисковикам и ассистентам понять страницу и может влиять на то, как она выглядит в результатах.'], ['Можно ли добавить FAQPage без видимых вопросов?', 'Нет. Разметка FAQPage должна соответствовать вопросам и ответам, которые видны на странице.']] },
+        { title: 'Structured Data (JSON-LD) Checker for Your Website', desc: 'Free check of whether your home page has JSON-LD structured data and which markup types were found. Result in a minute, no sign-up.', crumb: 'JSON-LD checker', eyebrow: 'Free tool', h1: 'Structured data (JSON-LD) checker',
+          lead: 'Structured data in JSON-LD format helps Google and AI assistants understand exactly who you are and what you offer. Enter your website address: the tool finds the markup on your home page and shows the types it contains.',
+          scanUi: ui.en('Check JSON-LD', 'Enter the website address, for example example.com.'),
+          sections: [
+            { h2: 'What markup a business needs', ul: ['Organization or LocalBusiness: name, address, contacts', 'Service or Product: what you sell and at what price', 'FAQPage: only if the questions and answers are visible on the page', 'Article for articles and BreadcrumbList for navigation'] },
+            { h2: 'The main rule', p: 'Markup must match what the visitor sees. Do not put reviews, prices or questions in it that are not on the page: that breaks search engine rules.' },
+            { h2: 'How to check deeper', p: 'The tool only shows markup types on the home page. Check the fields in Google\'s Rich Results Test and the Schema Markup Validator.', links: [['What the scanner checks', 'slug:scan'], ['SEO/GEO website audit', 'slug:site-audit']] }
+          ],
+          faq: [['What is JSON-LD?', 'It is a way of writing data about a page in a format robots understand, inside a script tag on the page.'], ['Does markup give higher positions?', 'Not directly. It helps search engines and assistants understand the page and can affect how it looks in results.'], ['Can I add FAQPage without visible questions?', 'No. FAQPage markup must match the questions and answers visible on the page.']] }),
+      mk('noindex-checker', ['noindex', 'canonical'],
+        { title: 'Проверка noindex и canonical: закрыт ли сайт от индексации', desc: 'Бесплатно проверьте, не закрыта ли главная страница от индексации тегом noindex и указан ли canonical. Результат за минуту, без регистрации.', crumb: 'Проверка noindex', eyebrow: 'Бесплатный инструмент', h1: 'Проверка noindex и canonical',
+          lead: 'Если на странице стоит noindex, в Google её не будет вообще. Введите адрес сайта: инструмент проверит тег meta robots, заголовок X-Robots-Tag и наличие тега canonical.',
+          scanUi: ui.ru('Проверить noindex и canonical', 'Введите адрес сайта, например example.com.'),
+          sections: [
+            { h2: 'Откуда берётся noindex', ul: ['Тег meta robots со значением noindex в коде страницы', 'Заголовок X-Robots-Tag: noindex, который отдаёт сервер', 'Настройка CMS вроде «не индексировать сайт», которую забыли выключить после разработки', 'Тестовая копия сайта, случайно ставшая основной'] },
+            { h2: 'Как исправить', ul: ['Удалите noindex из meta robots и из заголовков сервера', 'Выключите настройку «не индексировать» в панели CMS', 'После правки запросите индексацию в Search Console'] },
+            { h2: 'Для чего canonical', p: 'Тег canonical указывает основной адрес страницы. Он помогает, когда одна страница доступна по нескольким адресам: поисковик не делит их вес между собой. Canonical должен вести на ту же страницу, а не на другую.', links: [['Почему сайт не индексируется', 'slug:guides/site-not-indexed'], ['Проверка robots.txt', 'slug:tools/robots-txt-checker']] }
+          ],
+          faq: [['Чем noindex отличается от robots.txt?', 'robots.txt запрещает сканирование, noindex запрещает показ страницы в результатах. Чтобы страница не попала в индекс, используйте noindex, а не robots.txt.'], ['Как быстро исчезнет noindex из результатов?', 'После того как вы уберёте тег, поисковикам нужно заново просканировать страницу: обычно это занимает от нескольких дней до пары недель.'], ['Нужен ли canonical каждой странице?', 'Желательно: пусть каждая страница указывает на себя, если нет другого основного адреса.']] },
+        { title: 'noindex and Canonical Checker: Is Your Site Blocked?', desc: 'Free check of whether your home page is blocked from indexing by a noindex tag and whether a canonical is set. Result in a minute, no sign-up.', crumb: 'noindex checker', eyebrow: 'Free tool', h1: 'noindex and canonical checker',
+          lead: 'If a page has noindex, it will not appear on Google at all. Enter your website address: the tool checks the meta robots tag, the X-Robots-Tag header and the presence of a canonical tag.',
+          scanUi: ui.en('Check noindex and canonical', 'Enter the website address, for example example.com.'),
+          sections: [
+            { h2: 'Where noindex comes from', ul: ['A meta robots tag with noindex in the page code', 'An X-Robots-Tag: noindex header sent by the server', 'A CMS setting such as "discourage search engines" left on after development', 'A test copy of the site that accidentally became the main one'] },
+            { h2: 'How to fix it', ul: ['Remove noindex from meta robots and from server headers', 'Turn off the "do not index" setting in the CMS panel', 'After the fix, request indexing in Search Console'] },
+            { h2: 'What canonical is for', p: 'The canonical tag names the main address of a page. It helps when one page is reachable at several addresses: the search engine does not split their strength. The canonical should point to the same page, not to another one.', links: [['Why a site is not indexed', 'slug:guides/site-not-indexed'], ['robots.txt checker', 'slug:tools/robots-txt-checker']] }
+          ],
+          faq: [['How is noindex different from robots.txt?', 'robots.txt forbids crawling, noindex forbids showing the page in results. To keep a page out of the index, use noindex, not robots.txt.'], ['How fast does a page return after removing noindex?', 'After you remove the tag, search engines must crawl the page again: usually a few days to a couple of weeks.'], ['Does every page need a canonical?', 'Ideally yes: let each page point to itself unless there is a different main address.']] }),
+      mk('title-description-checker', ['title', 'description', 'h1'],
+        { title: 'Проверка title и meta description: длина и текст страницы', desc: 'Бесплатно проверьте title, meta description и заголовок H1 главной страницы: что в них написано, какой они длины и нет ли ошибок. Без регистрации.', crumb: 'Проверка title и description', eyebrow: 'Бесплатный инструмент', h1: 'Проверка title и meta description',
+          lead: 'Title и описание — это то, что клиент видит в результатах поиска. Введите адрес сайта: инструмент покажет их текст и длину и проверит, есть ли на странице заголовок H1.',
+          scanUi: ui.ru('Проверить title и description', 'Введите адрес сайта, например example.com.'),
+          sections: [
+            { h2: 'Ориентиры по длине', ul: ['Title: до 60 символов, чтобы поисковик не обрезал его в результатах', 'Description: примерно 150–160 символов', 'Заголовок H1: один на страницу, с главной темой страницы'] },
+            { h2: 'Как писать', ul: ['У каждой страницы свои title и описание, без повторов', 'Главный запрос ставьте ближе к началу title', 'В описании коротко ответьте, что предлагаете и кому', 'Не набивайте ключевыми словами: пишите для человека'] },
+            { h2: 'Важно знать', p: 'Длина — ориентир, а не жёсткое правило: Google обрезает текст по ширине в пикселях и иногда сам подставляет другой фрагмент вместо описания.', links: [['Что проверяет сканер', 'slug:scan'], ['SEO в Бишкеке', 'slug:seo-bishkek']] }
+          ],
+          faq: [['Сколько символов должно быть в title?', 'Ориентир — до 60 символов. Более длинный title поисковик может обрезать.'], ['Влияет ли description на позиции?', 'Напрямую нет, но хорошее описание повышает вероятность клика по результату.'], ['Нужен ли H1, если есть title?', 'Да: title виден в результатах поиска, H1 — на самой странице. Они могут совпадать по смыслу, но не обязаны быть одинаковыми.']] },
+        { title: 'Title and Meta Description Checker: Length and Text', desc: 'Free check of your home page title, meta description and H1: what they say, how long they are and whether there are errors. No sign-up.', crumb: 'Title and description checker', eyebrow: 'Free tool', h1: 'Title and meta description checker',
+          lead: 'The title and description are what a customer sees in search results. Enter your website address: the tool shows their text and length and checks whether the page has an H1 heading.',
+          scanUi: ui.en('Check title and description', 'Enter the website address, for example example.com.'),
+          sections: [
+            { h2: 'Length guidelines', ul: ['Title: up to 60 characters so the search engine does not cut it off', 'Description: about 150–160 characters', 'H1 heading: one per page, with the main topic of the page'] },
+            { h2: 'How to write them', ul: ['Every page has its own title and description, no repeats', 'Put the main query near the start of the title', 'In the description, say briefly what you offer and to whom', 'Do not stuff keywords: write for a person'] },
+            { h2: 'Good to know', p: 'Length is a guideline, not a hard rule: Google cuts text by width in pixels and sometimes shows a different snippet instead of the description.', links: [['What the scanner checks', 'slug:scan'], ['SEO in Bishkek', 'slug:seo-bishkek']] }
+          ],
+          faq: [['How many characters should a title have?', 'A guideline is up to 60 characters. A longer title may be cut off by the search engine.'], ['Does the description affect rankings?', 'Not directly, but a good description raises the chance of a click on the result.'], ['Do I need an H1 if I have a title?', 'Yes: the title shows in search results, the H1 on the page itself. They can match in meaning but need not be identical.']] })
+    ];
+  })(),
+
+  toolsHub: {
+    slug: 'tools', kind: 'hub', price: null, related: [],
+    ru: {
+      title: 'Бесплатные инструменты проверки сайта для SEO и GEO',
+      desc: 'Бесплатные инструменты: проверка robots.txt, sitemap, noindex, title и описания, структурированных данных и доступа ИИ-краулеров. Результат за минуту.',
+      crumb: 'Инструменты', eyebrow: 'Инструменты', h1: 'Бесплатные инструменты проверки сайта',
+      lead: 'Отдельные проверки для конкретных проблем: введите адрес сайта и за минуту получите ответ на один вопрос. Если нужна полная картина, запустите общую проверку из 13 пунктов.',
+      groups: [
+        { h2: 'Доступ для роботов', p: 'Видят ли сайт поисковики и ИИ-ассистенты.', items: ['tools/ai-crawler-checker', 'tools/robots-txt-checker', 'tools/sitemap-checker'] },
+        { h2: 'Индексация и страницы', p: 'Попадёт ли страница в поиск и как она выглядит в результатах.', items: ['tools/noindex-checker', 'tools/title-description-checker', 'tools/structured-data-checker'] },
+        { h2: 'Полная проверка', p: 'Все 13 пунктов сразу, с оценкой от 0 до 100.', items: ['scan', 'site-audit'] }
+      ]
+    },
+    en: {
+      title: 'Free Website Check Tools for SEO and GEO — GetForce',
+      desc: 'Free tools: check robots.txt, sitemap, noindex, title and description, structured data and AI-crawler access. Result in a minute, no sign-up.',
+      crumb: 'Tools', eyebrow: 'Tools', h1: 'Free website check tools',
+      lead: 'Separate checks for specific problems: enter your website address and get an answer to one question in a minute. If you want the full picture, run the general check of 13 items.',
+      groups: [
+        { h2: 'Access for robots', p: 'Whether search engines and AI assistants can see the site.', items: ['tools/ai-crawler-checker', 'tools/robots-txt-checker', 'tools/sitemap-checker'] },
+        { h2: 'Indexing and pages', p: 'Whether a page can reach search and how it looks in results.', items: ['tools/noindex-checker', 'tools/title-description-checker', 'tools/structured-data-checker'] },
+        { h2: 'Full check', p: 'All 13 items at once, with a score from 0 to 100.', items: ['scan', 'site-audit'] }
+      ]
     }
   },
 

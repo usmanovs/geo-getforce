@@ -685,6 +685,21 @@ main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
 .c-box i{background:#0d0d0d;color:#fff}
 [data-theme="dark"] .c-box i{background:#ececec;color:#0d0d0d}
 
+/* single-check tool results */
+.tool-verdict{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow-sm);text-align:left}
+.tool-verdict b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tv-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none;color:#0c1433}
+.tool-verdict.good .tv-ico{background:#5fdcae}.tool-verdict.mid .tv-ico{background:#ffc861}.tool-verdict.bad .tv-ico{background:#ff8f8f}
+.tool-verdict.good b{color:var(--good)}.tool-verdict.mid b{color:var(--warn)}.tool-verdict.bad b{color:var(--bad)}
+.x-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:10px 0 6px}
+.x-bots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.x-bot{font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+.x-bot.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.x-bot.no{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.x-text{margin-top:10px;background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.5;word-break:break-word}
+.x-text small{display:block;color:var(--muted);margin-top:4px}
+.x-text a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
 .pg-hero.single{grid-template-columns:1fr;max-width:860px}
@@ -712,6 +727,8 @@ main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
 .rel-card:hover{box-shadow:var(--shadow)}.rel-card b{display:block;font-size:18px;margin-bottom:4px}.rel-card span{color:var(--muted);font-size:15px}
 .faq-list{display:grid;gap:12px;max-width:860px}
 .pg-sec p + .related{margin-top:22px}
+pre.code{background:#0c1433;color:#e6ebff;border-radius:14px;padding:16px 20px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;max-width:46em;margin-top:14px}
+pre.code code{white-space:pre}
 main > section.scan{margin-block:8px 24px}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
 </style>

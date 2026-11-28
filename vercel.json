@@ -111,6 +111,76 @@
       "permanent": true
     },
     {
+      "source": "/tools/ai-crawler-checker",
+      "destination": "/tools/ai-crawler-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/ai-crawler-checker",
+      "destination": "/en/tools/ai-crawler-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/robots-txt-checker",
+      "destination": "/tools/robots-txt-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/robots-txt-checker",
+      "destination": "/en/tools/robots-txt-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sitemap-checker",
+      "destination": "/tools/sitemap-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/sitemap-checker",
+      "destination": "/en/tools/sitemap-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/structured-data-checker",
+      "destination": "/tools/structured-data-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/structured-data-checker",
+      "destination": "/en/tools/structured-data-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/noindex-checker",
+      "destination": "/tools/noindex-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/noindex-checker",
+      "destination": "/en/tools/noindex-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/title-description-checker",
+      "destination": "/tools/title-description-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/title-description-checker",
+      "destination": "/en/tools/title-description-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools",
+      "destination": "/en/tools/",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/guides/",
       "permanent": true
