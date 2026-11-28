@@ -592,6 +592,21 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 .trust-logo svg{width:44px;height:44px}
 .trust-text{font-weight:700;font-size:16px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
 @media (max-width:780px){.trust-row{gap:20px 28px}.trust-logo svg{width:36px;height:36px}.trust-text{font-size:14px}}
+
+/* testimonials */
+.testi h2{margin:14px 0 28px}
+.testi-card{margin:0;background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:34px 36px;display:grid;gap:20px;max-width:860px}
+.testi-who{display:flex;align-items:center;gap:16px}
+.testi-av{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.02em;flex-shrink:0}
+.testi-who b{display:block;font-size:19px}
+.testi-who span{display:block;color:var(--muted);font-size:14.5px}
+.testi-tag{display:inline-block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:800;background:var(--brand-soft);color:var(--brand);padding:3px 12px;border-radius:99px}
+.testi blockquote{margin:0;position:relative;padding-left:22px;border-left:4px solid var(--cta)}
+.testi blockquote p{font-size:clamp(18px,2vw,21px);line-height:1.6;font-weight:600;letter-spacing:-.005em}
+.testi-tr{color:var(--muted);font-size:15.5px;line-height:1.6}
+.testi-note{color:var(--muted);font-size:13px;order:5}
+:root[data-current-lang="en"] .testi-tr{display:none}
+@media (max-width:780px){.testi-card{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -761,6 +776,26 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
         </figure>
       </div>
     </div>
+  </section>
+
+  <section class="testi wrap reveal" id="testimonials">
+    <span class="eyebrow" data-i18n="testi.eyebrow">Отзывы</span>
+    <h2 data-i18n="testi.h2">Что говорят клиенты</h2>
+    <figure class="testi-card">
+      <div class="testi-who">
+        <div class="testi-av" aria-hidden="true">NL</div>
+        <div>
+          <b>Niakan Law</b>
+          <span data-i18n="testi.role">Юридическая фирма · Мэриленд, США</span>
+          <i class="testi-tag" data-i18n="testi.tag">Проект: Legal Fee Audit · SEO</i>
+        </div>
+      </div>
+      <blockquote lang="en">
+        <p>“Seyitbek helped improve the Google visibility of Legal Fee Audit. After we worked together, our website started showing up on the second or third page of Google for some relevant searches. It was great to see measurable progress and know that more people searching for our services could find us. I’d recommend Seyitbek to any business owner looking for hands-on help with SEO.”</p>
+      </blockquote>
+      <p class="testi-tr" data-i18n="testi.tr">«Сейитбек помог улучшить видимость Legal Fee Audit в Google. После нашей совместной работы наш сайт начал появляться на второй или третьей странице Google по некоторым релевантным запросам. Было здорово увидеть измеримый прогресс и понимать, что больше людей, которые ищут наши услуги, смогут нас найти. Рекомендую Сейитбека любому владельцу бизнеса, которому нужна практическая помощь с SEO.»</p>
+      <figcaption class="testi-note" data-i18n="testi.note">Отзыв написан клиентом на английском (оригинал выше); перевод приведён для удобства.</figcaption>
+    </figure>
   </section>
 
   <section class="services wrap">
@@ -1182,6 +1217,7 @@ var I18N = {
         lang_yes: "{v}", lang_no: "Missing"
       }
     },
+    testi: { eyebrow: "Reviews", h2: "What our clients say", role: "Law firm · Maryland, USA", tag: "Project: Legal Fee Audit · SEO", tr: "", note: "Review written by the client." },
     case2: {
       eyebrow: "A second, independent case",
       h2: "LegalFeeAudit: launched Monday — already on Google's first page",
@@ -1368,6 +1404,7 @@ var I18N = {
         lang_yes: "{v}", lang_no: "Жок"
       }
     },
+    testi: { eyebrow: "Пикирлер", h2: "Кардарлар эмне дейт", role: "Юридикалык фирма · Мэриленд, АКШ", tag: "Долбоор: Legal Fee Audit · SEO", tr: "«Сейитбек Legal Fee Audit’тин Google’дагы көрүнүүсүн жакшыртууга жардам берди. Биз чогуу иштегенден кийин сайтыбыз кээ бир тиешелүү издөөлөр боюнча Google’дун экинчи же үчүнчү барагында чыга баштады. Өлчөнүүчү жылыштарды көрүү жана биздин кызматтарды издеген көбүрөөк адамдар бизди таба аларын билүү сонун болду. Сейитбекти SEO боюнча практикалык жардам издеген ар бир бизнес ээсине сунуштайм.»", note: "Пикирди кардар англис тилинде жазган (түп нускасы жогоруда); котормо ыңгайлуулук үчүн берилди." },
     case2: {
       eyebrow: "Экинчи, көз карандысыз кейс",
       h2: "LegalFeeAudit: дүйшөмбүдө иштеп чыккан — Google'дун биринчи барагында эле",
