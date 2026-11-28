@@ -762,6 +762,44 @@ main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
 .x-text{margin-top:10px;background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.5;word-break:break-word}
 .x-text small{display:block;color:var(--muted);margin-top:4px}
 .x-text a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+
+/* gradient accent in headlines */
+h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10%,#7aa7ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+:root[data-theme="dark"] h1 .accent-line,:root[data-theme="dark"] h2 .accent-line{background:linear-gradient(90deg,#7ea2ff 10%,#c3d4ff 90%);-webkit-background-clip:text;background-clip:text}
+/* live demo */
+.live{padding-block:24px 8px}
+.live-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.live-text h2{margin:12px 0 12px}
+.live-text p{color:var(--muted);font-size:17px;margin-bottom:20px;max-width:30em}
+.live-win{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.live-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--surface-2)}
+.live-bar i{width:11px;height:11px;border-radius:50%;background:#ff6b6b}.live-bar i:nth-child(2){background:#ffc861}.live-bar i:nth-child(3){background:#5fdcae}
+.live-bar span{margin-left:10px;font:13px ui-monospace,Menlo,monospace;color:var(--muted)}
+.live-body{padding:18px 20px 20px}
+.live-status{font:13px ui-monospace,Menlo,monospace;color:var(--muted);margin-bottom:12px}
+.live-list{list-style:none;padding:0;display:grid;gap:7px}
+.live-list li{display:flex;align-items:center;gap:10px;font-size:14.5px;opacity:0;transform:translateX(-8px);transition:opacity .35s ease,transform .35s ease}
+.live-list li.in{opacity:1;transform:none}
+.live-list .ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#0c1433;flex:none}
+.live-list .pass .ic{background:#5fdcae}.live-list .warn .ic{background:#ffc861}.live-list .fail .ic{background:#ff8f8f}
+.live-list .t{margin-left:auto;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.live-score{display:flex;align-items:baseline;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-weight:700}
+.live-score b{font-family:var(--display);font-size:34px;color:var(--brand)}
+.live-score small{color:var(--muted);font-weight:600}
+@media (max-width:860px){.live-grid{grid-template-columns:1fr;gap:24px}}
+/* price comparison */
+.cmp{margin-top:32px;max-width:900px}
+.cmp h3{font-size:20px;margin-bottom:14px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp-card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow-sm);padding:20px 22px}
+.cmp-card span{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.cmp-card b{display:block;font-family:var(--display);font-size:32px;letter-spacing:-.02em}
+.cmp-card small{color:var(--muted);font-size:14px}
+.cmp-us{box-shadow:0 0 0 2px var(--cta),var(--shadow-sm)}
+.cmp-note{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.6}
+.cmp-src{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.cmp-src a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.cmp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -855,6 +893,25 @@ main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
       <span class="trust-logo" role="img" aria-label="Yandex" title="Yandex"><svg viewBox="0 0 24 24" fill="#fc3f1d" fill-rule="evenodd" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM15.3 5.5h-3.1c-2.4 0-4 1.6-4 3.9 0 1.8.8 2.9 2.4 3.9L7.9 18.5h2.3l2.9-4.6v4.6h2.2zM13.1 12.2h-.7c-1.2 0-2-.9-2-2.5 0-1.5.8-2.4 2-2.4h.7z"></path></svg></span>
     </div>
   </div>
+
+  <section class="live wrap reveal" id="live" aria-label="Live">
+    <div class="live-grid">
+      <div class="live-text">
+        <span class="eyebrow" data-i18n="live.eyebrow">Not a picture</span>
+        <h2 data-i18n="live.h2">The scanner is checking our site right now</h2>
+        <p data-i18n="live.p">These results come from a real request to the scanner at the moment you open the page. It will check your site the same way.</p>
+        <a class="btn primary" href="#scan" data-i18n="live.cta">Check my site</a>
+      </div>
+      <div class="live-win" id="live-win">
+        <div class="live-bar"><i></i><i></i><i></i><span id="live-url">seo.getforce.org</span></div>
+        <div class="live-body">
+          <div class="live-status" id="live-status" data-i18n="live.wait">Waiting for this block to appear on screen…</div>
+          <ul class="live-list" id="live-list"></ul>
+          <div class="live-score" id="live-score" hidden=""><span data-i18n="live.score">Score</span><b id="live-num">0</b><small>/100</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="scan wrap reveal" id="scan">
     <div class="scan-box">
@@ -1075,6 +1132,15 @@ main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
         <a class="btn ghost" data-i18n="pricing.p3.cta" href="https://wa.me/996700264555?text=Hi!%20I%27d%20like%20to%20talk%20about%20the%20Growth%20Retainer.">Talk to us</a>
       </div>
     </div>
+      <div class="cmp reveal">
+      <h3 data-i18n="cmp.h3">How this compares with agency prices</h3>
+      <div class="cmp-grid">
+        <div class="cmp-card cmp-us"><span data-i18n="cmp.us_l">GetForce Growth Retainer</span><b>$750</b><small data-i18n="cmp.us_s">per month: monitoring, reports, markup and listings upkeep</small></div>
+        <div class="cmp-card"><span data-i18n="cmp.eu_l">Typical agency retainer in Europe (small and mid-size business)</span><b>€1 000–3 000</b><small data-i18n="cmp.eu_s">per month, according to public price reviews</small></div>
+      </div>
+      <p class="cmp-note" data-i18n="cmp.note">This is a guideline, not the price list of a specific agency. Compare what is included: agencies often include content and links in the price, ours covers technical SEO and GEO, monitoring and reports.</p>
+      <p class="cmp-src"><span data-i18n="cmp.src">Sources:</span> <a href="https://delante.co/?p=144875" target="_blank" rel="noopener">Delante</a>, <a href="https://tech-now.io/en/blogs/seo-cost-in-germany/" target="_blank" rel="noopener">tech-now.io</a>, <a href="https://seybold.de/en/guide/how-much-does-seo-cost/" target="_blank" rel="noopener">Seybold</a>, <a href="https://whitehat-seo.co.uk/blog/seo-costs" target="_blank" rel="noopener">WhiteHat SEO</a>, <a href="https://www.rzlt.io/blog/what-an-seo-retainer-costs-in-2026" target="_blank" rel="noopener">RZLT</a></p>
+    </div>
   </section>
 
   <section class="faq wrap" id="faq-anchor">
@@ -1290,6 +1356,8 @@ var I18N = {
       ni1: "Paid ads", ni2: "Social media", ni3: "Photos & visuals", ni4: "Web development"
     },
     bar: { t: "Free website check in 60 seconds", d: "Meta tags, structured data, sitemap and AI-crawler access", cta: "Check my site" },
+    live: { eyebrow: "Not a picture", h2: "The scanner is checking our site right now", p: "These results come from a real request to the scanner at the moment you open the page. It will check your site the same way.", cta: "Check my site", wait: "Waiting for this block to appear on screen…", score: "Score" },
+    cmp: { h3: "How this compares with agency prices", us_l: "GetForce Growth Retainer", us_s: "per month: monitoring, reports, markup and listings upkeep", eu_l: "Typical agency retainer in Europe (small and mid-size business)", eu_s: "per month, according to public price reviews", note: "This is a guideline, not the price list of a specific agency. Compare what is included: agencies often include content and links in the price, ours covers technical SEO and GEO, monitoring and reports.", src: "Sources:" },
     pricing: {
       h2: "Pricing",
       sub: "Flat, scoped pricing — no vague monthly retainers with no deliverables. Final quote depends on site size and stack.",
@@ -1480,6 +1548,8 @@ var I18N = {
       ni1: "Акы төлөнүүчү жарнама", ni2: "Социалдык тармактар", ni3: "Сүрөт жана визуалдар", ni4: "Веб-иштеп чыгуу"
     },
     bar: { t: "Сайтты 60 секундда бекер текшерүү", d: "Мета-тегдер, структураланган маалымат, sitemap жана ИИ-краулерлерге жеткиликтүүлүк", cta: "Сайтты текшерүү" },
+    live: { eyebrow: "Бул сүрөт эмес", h2: "Сканер азыр биздин сайтты текшерип жатат", p: "Бул жыйынтыктар бет ачылган учурда сканерге жасалган чыныгы суроодон алынган. Сиздин сайтты да ушундай текшерет.", cta: "Сайтымды текшерүү", wait: "Блок экранда көрүнгөнчө күтөбүз…", score: "Баа" },
+    cmp: { h3: "Бул агенттиктердин баалары менен кантип салыштырылат", us_l: "GetForce өсүү абонементи", us_s: "айына: көзөмөл, отчёттор, белгилөө жана карточкаларды колдоо", eu_l: "Европадагы агенттиктин типтүү абонементи (чакан жана орто бизнес)", eu_s: "айына, ачык баа обзорлоруна ылайык", note: "Бул багыт, белгилүү агенттиктин прайсы эмес. Эмнелер кирерин салыштырыңыз: агенттиктерде баага көбүнчө контент жана шилтемелер кирет, бизде — техникалык SEO жана GEO, көзөмөл жана отчёттор.", src: "Булактар:" },
     pricing: {
       h2: "Баалар",
       sub: "Так жана белгилүү пакеттер — натыйжасыз бүдөмүк айлык абонемент жок. Акыркы баа сайттын көлөмүнө жана технологиясына жараша аныкталат.",
@@ -2049,6 +2119,41 @@ var I18N = {
     items.forEach(function(x) { x.a.classList.toggle('active', x === current); });
   }
   addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+})();
+</script>
+<script>
+/* Live demo: one real scanner request for this site, shown row by row when the block scrolls into view. */
+(function(){
+  var win = document.getElementById('live-win'); if (!win || window.__prerender) return;
+  var started = false;
+  function run() {
+    if (started) return; started = true;
+    var dict = (window.__getScanDict && window.__getScanDict()) || {};
+    var status = document.getElementById('live-status'), list = document.getElementById('live-list');
+    var lang = document.documentElement.lang || 'ru';
+    var wait = { ru: 'Запрашиваем сканер…', en: 'Asking the scanner…', ky: 'Сканерден суроо…' }[lang] || 'Запрашиваем сканер…';
+    status.textContent = wait;
+    fetch('/api/audit?url=seo.getforce.org').then(function(r){ return r.json(); }).then(function(data) {
+      if (!data || !data.checks) throw new Error('bad');
+      var labels = Object.assign({}, dict.checks || {}, dict.checks2 || {});
+      var tags = dict.tag || { pass: 'OK', warn: '!', fail: '✕' };
+      status.textContent = { ru: 'Готово: ', en: 'Done: ', ky: 'Бүттү: ' }[lang] + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var order = { fail: 0, warn: 1, pass: 2 };
+      data.checks.slice().sort(function(a, b){ return order[a.status] - order[b.status]; }).forEach(function(c, i) {
+        var li = document.createElement('li'); li.className = c.status;
+        li.innerHTML = '<span class="ic">' + (c.status === 'pass' ? '✓' : c.status === 'warn' ? '!' : '✕') + '</span><span>' + (labels[c.id] || c.id) + '</span><span class="t">' + (tags[c.status] || '') + '</span>';
+        list.appendChild(li); setTimeout(function(){ li.classList.add('in'); }, 120 + i * 180);
+      });
+      setTimeout(function() {
+        var sc = document.getElementById('live-score'); sc.hidden = false;
+        var n = document.getElementById('live-num'), target = typeof data.percent === 'number' ? data.percent : Math.round(100 * data.score / data.total), v = 0;
+        var t = setInterval(function(){ v += Math.ceil((target - v) / 6) || 1; if (v >= target) { v = target; clearInterval(t); } n.textContent = v; }, 40);
+      }, 200 + data.checks.length * 180);
+    }).catch(function() { var sec = document.getElementById('live'); if (sec) sec.style.display = 'none'; });
+  }
+  if (!('IntersectionObserver' in window)) { run(); return; }
+  var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.3 });
+  io.observe(win);
 })();
 </script>
 
