@@ -24,7 +24,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://seo.getforce.org/en/"},{"@type":"ListItem","position":2,"name":"SEO in Bishkek","item":"https://seo.getforce.org/en/seo-bishkek/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"SEO in Bishkek","description":"SEO for businesses in Bishkek: indexing audit, site fixes, Google Business Profile and pages in Russian and Kyrgyz. Start with a free mini-audit.","url":"https://seo.getforce.org/en/seo-bishkek/","provider":{"@type":"Organization","name":"GetForce SEO","url":"https://seo.getforce.org/"},"areaServed":{"@type":"Country","name":"Kyrgyzstan"},"offers":{"@type":"Offer","price":"750","priceCurrency":"USD","name":"Growth Retainer"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does SEO in Bishkek cost?","acceptedAnswer":{"@type":"Answer","text":"The audit is $299 one-time, implementation of the fixes is $1,200 one-time and the Growth Retainer is $750 a month. The final price depends on site size and technology. The mini-audit is free."}},{"@type":"Question","name":"How long until I see results?","acceptedAnswer":{"@type":"Answer","text":"Technical fixes — indexing, structured data, crawler access — usually show in Search Console and Webmaster Tools within days or weeks. Growth in rankings and traffic usually takes 2–3 months to show a clear trend."}},{"@type":"Question","name":"Do you guarantee first place on Google?","acceptedAnswer":{"@type":"Answer","text":"No. Nobody can guarantee a specific position, because search engines change their rules. We guarantee that technical blockers are removed, that the work is documented and that you get reports with before-and-after evidence."}},{"@type":"Question","name":"Can you promote a site in Kyrgyz?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build separate pages for Russian and Kyrgyz with hreflang tags so search engines show the right version."}},{"@type":"Question","name":"Do I need to rebuild my website?","acceptedAnswer":{"@type":"Answer","text":"Usually not. We work with your current site, on any platform. The audit shows what can be fixed right away and what needs a developer."}}]}</script>
@@ -650,6 +651,12 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .nav-links a.active{color:var(--ink)}
 .nav-links a.active::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-links a[aria-current="page"]{color:var(--ink)}
+
+/* comfortable tap targets on phones */
+@media (max-width:780px){
+  .foot-links a,.more-links a,.scan-more a,.pg-links a{display:inline-block;padding:9px 0}
+  .nav-links a{padding:10px 2px}
+}
 
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}

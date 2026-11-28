@@ -23,7 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://seo.getforce.org/en/"},{"@type":"ListItem","position":2,"name":"GetForce case study","item":"https://seo.getforce.org/en/case-study/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How we fixed the SEO of our own site: a GetForce case study","description":"GetForce case study: what we found and fixed on our own site getforce.org: a Bing indexing bug, duplicate descriptions, AI-crawler access and markup.","inLanguage":"en","mainEntityOfPage":"https://seo.getforce.org/en/case-study/","datePublished":"2026-11-28","dateModified":"2026-11-28","author":{"@type":"Organization","name":"GetForce SEO"},"publisher":{"@type":"Organization","name":"GetForce","url":"https://getforce.org/"}}</script>
 <script>(function(){var t;try{t=localStorage.getItem('seo_getforce_theme')}catch(e){}if(t!=='dark'&&t!=='light'){t='light'}document.documentElement.setAttribute('data-theme',t)})();document.documentElement.className+=' js';window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
@@ -648,6 +649,12 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .nav-links a.active{color:var(--ink)}
 .nav-links a.active::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-links a[aria-current="page"]{color:var(--ink)}
+
+/* comfortable tap targets on phones */
+@media (max-width:780px){
+  .foot-links a,.more-links a,.scan-more a,.pg-links a{display:inline-block;padding:9px 0}
+  .nav-links a{padding:10px 2px}
+}
 
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}

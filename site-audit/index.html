@@ -24,7 +24,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://seo.getforce.org/"},{"@type":"ListItem","position":2,"name":"Аудит сайта","item":"https://seo.getforce.org/site-audit/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Аудит сайта","description":"Письменный SEO/GEO-аудит: индексация, структурированные данные, доступ ИИ-краулеров, позиции в Google и тест ответов ИИ. $299, засчитывается в абонемент.","url":"https://seo.getforce.org/site-audit/","provider":{"@type":"Organization","name":"GetForce SEO","url":"https://seo.getforce.org/"},"areaServed":{"@type":"Country","name":"Kyrgyzstan"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","name":"SEO/GEO Audit"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит аудит?","acceptedAnswer":{"@type":"Answer","text":"$299 разово. Если вы подключаете абонемент в течение 14 дней, стоимость засчитывается в первый месяц."}},{"@type":"Question","name":"Чем аудит отличается от бесплатной проверки?","acceptedAnswer":{"@type":"Answer","text":"Бесплатная проверка автоматическая и смотрит только главную страницу. Аудит — ручной разбор: индексация, разметка, позиции в Google и ответы ИИ, с приоритетным списком исправлений."}},{"@type":"Question","name":"Нужен ли доступ к моему сайту?","acceptedAnswer":{"@type":"Answer","text":"Для аудита достаточно публичного сайта. Доступ к Search Console даёт точные данные об индексации и запросах и ускоряет работу; он остаётся вашим, и вы можете отозвать его в любой момент."}},{"@type":"Question","name":"Вы исправите найденные проблемы?","acceptedAnswer":{"@type":"Answer","text":"Это отдельный пакет «Запуск и автоматизация» за $1,200: мы сами вносим исправления. Можно также исправить самостоятельно или передать список вашему разработчику."}},{"@type":"Question","name":"Что, если на сайте всё в порядке?","acceptedAnswer":{"@type":"Answer","text":"Тогда в отчёте будет сказано именно это, а следующими шагами станут контент и упоминания на других сайтах. Мы не выдумываем проблемы."}}]}</script>
@@ -650,6 +651,12 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .nav-links a.active{color:var(--ink)}
 .nav-links a.active::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-links a[aria-current="page"]{color:var(--ink)}
+
+/* comfortable tap targets on phones */
+@media (max-width:780px){
+  .foot-links a,.more-links a,.scan-more a,.pg-links a{display:inline-block;padding:9px 0}
+  .nav-links a{padding:10px 2px}
+}
 
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}

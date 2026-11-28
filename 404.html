@@ -619,5 +619,11 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .nav-links a.active{color:var(--ink)}
 .nav-links a.active::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-links a[aria-current="page"]{color:var(--ink)}
+
+/* comfortable tap targets on phones */
+@media (max-width:780px){
+  .foot-links a,.more-links a,.scan-more a,.pg-links a{display:inline-block;padding:9px 0}
+  .nav-links a{padding:10px 2px}
+}
 </style></head>
 <body><main><section class="wrap" style="padding-block:96px"><span class="eyebrow">404</span><h1 style="margin:18px 0">Страница не найдена</h1><p class="lead" style="color:var(--muted);margin-bottom:24px">Такой страницы нет или она переехала. Перейдите на главную или проверьте свой сайт бесплатно.</p><a class="btn primary" href="/">На главную</a> <a class="link-arrow" style="margin-left:16px" href="/scan/">Бесплатная проверка сайта →</a></section></main></body></html>

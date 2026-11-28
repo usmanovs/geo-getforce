@@ -24,7 +24,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://seo.getforce.org/en/"},{"@type":"ListItem","position":2,"name":"Website audit","item":"https://seo.getforce.org/en/site-audit/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Website audit","description":"A written SEO/GEO audit: indexing, structured data, AI-crawler access, Google positions and an AI-answer test. $299, credited toward a retainer.","url":"https://seo.getforce.org/en/site-audit/","provider":{"@type":"Organization","name":"GetForce SEO","url":"https://seo.getforce.org/"},"areaServed":{"@type":"Country","name":"Kyrgyzstan"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","name":"SEO/GEO Audit"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does the audit cost?","acceptedAnswer":{"@type":"Answer","text":"$299 one-time. If you start a retainer within 14 days, the fee is credited to your first month."}},{"@type":"Question","name":"How is the audit different from the free check?","acceptedAnswer":{"@type":"Answer","text":"The free check is automatic and looks only at your home page. The audit is a manual review: indexing, markup, Google positions and AI answers, with a prioritised fix list."}},{"@type":"Question","name":"Do you need access to my website?","acceptedAnswer":{"@type":"Answer","text":"A public site is enough for the audit. Access to Search Console gives exact indexing and query data and speeds up the work; it stays yours and you can revoke it at any time."}},{"@type":"Question","name":"Will you fix what you find?","acceptedAnswer":{"@type":"Answer","text":"That is the separate Launch & Automate package at $1,200: we make the fixes ourselves. You can also fix them yourself or hand the list to your developer."}},{"@type":"Question","name":"What if my site is already in good shape?","acceptedAnswer":{"@type":"Answer","text":"Then the report will say so, and the next steps will be content and mentions on other sites. We do not invent problems."}}]}</script>
@@ -650,6 +651,12 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .nav-links a.active{color:var(--ink)}
 .nav-links a.active::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-links a[aria-current="page"]{color:var(--ink)}
+
+/* comfortable tap targets on phones */
+@media (max-width:780px){
+  .foot-links a,.more-links a,.scan-more a,.pg-links a{display:inline-block;padding:9px 0}
+  .nav-links a{padding:10px 2px}
+}
 
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}

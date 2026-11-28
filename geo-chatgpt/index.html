@@ -24,7 +24,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://seo.getforce.org/"},{"@type":"ListItem","position":2,"name":"GEO: продвижение в ChatGPT","item":"https://seo.getforce.org/geo-chatgpt/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"GEO: продвижение в ChatGPT","description":"GEO-оптимизация: как сделать, чтобы ChatGPT, Claude и Google AI Overviews находили и упоминали ваш бизнес. Доступ ИИ-краулеров, разметка, тест ответов ИИ.","url":"https://seo.getforce.org/geo-chatgpt/","provider":{"@type":"Organization","name":"GetForce SEO","url":"https://seo.getforce.org/"},"areaServed":{"@type":"Country","name":"Kyrgyzstan"},"offers":{"@type":"Offer","price":"750","priceCurrency":"USD","name":"Growth Retainer"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чем GEO отличается от SEO?","acceptedAnswer":{"@type":"Answer","text":"SEO помогает находить ваш сайт в Google и Bing. GEO помогает ИИ-ассистентам цитировать и рекомендовать ваш бизнес. Они пересекаются: доступные для роботов страницы и чистая разметка помогают обоим, но GEO добавляет доступ для ИИ-краулеров и формулировки, которые можно процитировать напрямую."}},{"@type":"Question","name":"Можно ли отправить сайт в ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Нет, такой формы не существует. Можно сделать сайт доступным для краулеров, попасть в индексы Google и Bing и добиться упоминаний на других сайтах."}},{"@type":"Question","name":"Когда будет результат?","acceptedAnswer":{"@type":"Answer","text":"Технические шаги видны быстро. Упоминания в ответах ИИ меняются непредсказуемо, поэтому мы измеряем их ежемесячно и показываем динамику."}},{"@type":"Question","name":"Вы гарантируете упоминание в ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Нет. Мы гарантируем проделанную работу, измерения и отчёты. Ответы ассистентов меняются, и никто не может пообещать конкретный ответ."}},{"@type":"Question","name":"Нужно ли блокировать или разрешать ИИ-краулеров?","acceptedAnswer":{"@type":"Answer","text":"Если вы хотите, чтобы ассистенты упоминали бизнес, не блокируйте их. Многие защитные настройки блокируют краулеров по умолчанию, и этого никто не замечает. Мы проверяем и то и другое."}}]}</script>
@@ -650,6 +651,12 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .nav-links a.active{color:var(--ink)}
 .nav-links a.active::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-links a[aria-current="page"]{color:var(--ink)}
+
+/* comfortable tap targets on phones */
+@media (max-width:780px){
+  .foot-links a,.more-links a,.scan-more a,.pg-links a{display:inline-block;padding:9px 0}
+  .nav-links a{padding:10px 2px}
+}
 
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
