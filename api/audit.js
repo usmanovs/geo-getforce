@@ -29,21 +29,34 @@ async function assertSafeHost(hostname) {
   }
 }
 
-async function safeFetch(url) {
-  const u = new URL(url);
-  if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('bad_protocol');
-  await assertSafeHost(u.hostname);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  try {
-    return await fetch(url, {
-      signal: controller.signal,
-      redirect: 'follow',
-      headers: { 'User-Agent': 'GetForceSEOAuditBot/1.0 (+https://seo.getforce.org)' },
-    });
-  } finally {
-    clearTimeout(timer);
+async function safeFetch(url, opts = {}) {
+  const follow = opts.follow !== false;
+  let current = url;
+  for (let hop = 0; hop < 6; hop++) {
+    const u = new URL(current);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('bad_protocol');
+    await assertSafeHost(u.hostname);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    let res;
+    try {
+      res = await fetch(current, {
+        signal: controller.signal,
+        redirect: 'manual',
+        headers: { 'User-Agent': 'GetForceSEOAuditBot/1.0 (+https://seo.getforce.org)' },
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    const loc = res.headers.get('location');
+    if (res.status >= 300 && res.status < 400 && loc && follow) {
+      current = new URL(loc, current).toString();
+      continue;
+    }
+    res.finalUrl = current;
+    return res;
   }
+  throw new Error('too_many_redirects');
 }
 
 async function readLimited(res, maxBytes) {
@@ -83,6 +96,7 @@ module.exports = async (req, res) => {
   }
 
   let title = null, titleLen = 0, descLen = 0, hasCanonical = false, jsonLdTypes = [], htmlLang = null;
+  let noindex = false, h1Count = 0, hasViewport = false, ogMissing = ['title', 'description', 'image'], finalProtocol = 'https:';
 
   try {
     const homeRes = await safeFetch(origin + '/');
@@ -90,6 +104,14 @@ module.exports = async (req, res) => {
       return res.status(200).json({ url: target, error: 'fetch_failed' });
     }
     const html = await readLimited(homeRes, 2_000_000);
+    try { finalProtocol = new URL(homeRes.finalUrl || origin).protocol; } catch {}
+    const xrobots = homeRes.headers.get('x-robots-tag') || '';
+    const robotsMeta = html.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']*)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']*)["'][^>]*name=["']robots["']/i);
+    noindex = /noindex/i.test(xrobots) || (robotsMeta ? /noindex/i.test(robotsMeta[1]) : false);
+    h1Count = (html.match(/<h1[\s>]/gi) || []).length;
+    hasViewport = /<meta[^>]+name=["']viewport["']/i.test(html);
+    ogMissing = ['title', 'description', 'image'].filter((k) => !new RegExp('<meta[^>]+property=["\']og:' + k + '["\']', 'i').test(html));
 
     const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
     title = titleMatch ? titleMatch[1].trim() : null;
@@ -148,6 +170,18 @@ module.exports = async (req, res) => {
     }
   } catch {}
 
+  // Does plain http:// send visitors to https://? (checked without following the redirect)
+  let httpRedirects = true;
+  if (finalProtocol === 'https:') {
+    try {
+      const host = new URL(origin).host;
+      const r = await safeFetch('http://' + host + '/', { follow: false });
+      const loc = r.headers.get('location') || '';
+      httpRedirects = r.status >= 300 && r.status < 400 && /^https:/i.test(new URL(loc, 'http://' + host + '/').toString());
+      if (r.status >= 400) httpRedirects = true;
+    } catch { httpRedirects = true; }
+  }
+
   const checks = [
     { id: 'title', status: !title ? 'fail' : titleLen > 60 ? 'warn' : 'pass', meta: { length: titleLen } },
     { id: 'description', status: descLen === 0 ? 'fail' : descLen > 160 ? 'warn' : 'pass', meta: { length: descLen } },
@@ -157,8 +191,18 @@ module.exports = async (req, res) => {
     { id: 'ai_crawlers', status: aiBlocked.length ? 'fail' : 'pass', meta: { blocked: aiBlocked } },
     { id: 'sitemap', status: sitemapOk ? 'pass' : 'warn', meta: { present: sitemapOk, count: sitemapCount } },
     { id: 'lang', status: htmlLang ? 'pass' : 'warn', meta: { value: htmlLang } },
+    { id: 'noindex', status: noindex ? 'fail' : 'pass', meta: { blocked: noindex } },
+    { id: 'https', status: finalProtocol !== 'https:' ? 'fail' : httpRedirects ? 'pass' : 'warn', meta: { https: finalProtocol === 'https:', redirects: httpRedirects } },
+    { id: 'h1', status: h1Count > 0 ? 'pass' : 'warn', meta: { count: h1Count } },
+    { id: 'viewport', status: hasViewport ? 'pass' : 'warn', meta: { present: hasViewport } },
+    { id: 'og', status: ogMissing.length ? 'warn' : 'pass', meta: { missing: ogMissing } },
   ];
 
+  // Weights add up to 100. A pass earns the full weight, a warning half, a failure nothing.
+  const WEIGHTS = { noindex: 15, ai_crawlers: 14, structured_data: 12, https: 10, title: 10, description: 8, canonical: 7, h1: 7, sitemap: 6, robots: 4, viewport: 4, og: 2, lang: 1 };
+  const earned = checks.reduce((sum, c) => sum + (WEIGHTS[c.id] || 0) * (c.status === 'pass' ? 1 : c.status === 'warn' ? 0.5 : 0), 0);
+  const percent = Math.round(earned);
+
   const score = checks.filter((c) => c.status === 'pass').length;
-  res.status(200).json({ url: target, score, total: checks.length, checks });
+  res.status(200).json({ url: target, score, total: checks.length, percent, checks });
 };

@@ -577,6 +577,12 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 .scan-row.fail .fix{background:color-mix(in srgb,var(--bad) 9%,transparent)}
 @media (max-width:780px){.scan-summary{padding:18px}.ring{width:96px;height:96px}.rnum{padding-top:28px}.rnum b{font-size:28px}}
 @media (prefers-reduced-motion:reduce){.ring .val{transition:none}}
+
+.scan-scope{flex-basis:100%;font-size:13px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;text-align:left}
+.scan-row .impact{margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.scan-row .impact b{color:var(--ink)}
+.rnum b{font-size:30px}
+.rnum span{font-size:12px;margin-left:1px}
 </style>
 </head>
 <body>
@@ -964,6 +970,39 @@ var I18N = {
     scan: {
       error_invalid: "Введите корректный адрес сайта.",
       error_fetch: "Не удалось открыть этот сайт. Проверьте адрес и попробуйте снова.",
+      scope: "Это техническая проверка главной страницы. Позиции в Google и упоминания в ИИ-ассистентах проверяются в мини-аудите и полном аудите.",
+      impactlbl: "Чем это грозит:",
+      impact: {
+        title: "Заголовок — первое, что клиент видит в выдаче: обрезанный или пустой снижает число кликов.",
+        description: "Без хорошего описания Google подставляет случайный фрагмент, и клики уходят конкурентам.",
+        canonical: "Дубли страниц делят вес между собой, и ни одна не поднимается выше.",
+        structured_data: "Без разметки ИИ и Google хуже понимают, кто вы и что предлагаете, и реже цитируют вас.",
+        robots: "Без robots.txt вы не управляете тем, что читают поисковые роботы.",
+        ai_crawlers: "ChatGPT и Claude не могут прочитать сайт, а значит, не могут вас рекомендовать.",
+        sitemap: "Без sitemap новые страницы находят и индексируют медленнее.",
+        lang: "Без языка поисковик может показать страницу не той аудитории.",
+        noindex: "Страница закрыта от индексации: в Google её не будет вообще.",
+        https: "Браузеры помечают HTTP-сайты как небезопасные, а Google ставит HTTPS выше.",
+        h1: "Без заголовка H1 в HTML роботам труднее понять тему страницы.",
+        viewport: "Без viewport страница плохо выглядит на телефоне, а Google опирается на мобильную версию.",
+        og: "В мессенджерах ссылка без красивой карточки: меньше переходов."
+      },
+      checks2: { noindex: "Закрыта от индексации (noindex)", https: "HTTPS", h1: "Заголовок H1", viewport: "Мобильная версия (viewport)", og: "Карточка ссылки (Open Graph)" },
+      detail2: {
+        noindex_yes: "Закрыта от индексации", noindex_no: "Не закрыта",
+        https_yes: "HTTPS, редирект с http настроен", https_noredirect: "HTTP не перенаправляется на HTTPS", https_fail: "Сайт открывается по HTTP",
+        h1_ok: "Найдено: {n}", h1_none: "Не найден в HTML",
+        viewport_yes: "Есть", viewport_no: "Отсутствует",
+        og_yes: "Есть title, description и image", og_no: "Не хватает: {m}"
+      },
+      fix2: {
+        noindex_fail: "Уберите noindex из meta robots и из заголовка X-Robots-Tag.",
+        https_fail: "Переведите сайт на HTTPS и подключите сертификат.",
+        https_warn: "Настройте редирект с http:// на https://.",
+        h1_warn: "Добавьте один заголовок H1 с главной темой страницы прямо в HTML.",
+        viewport_warn: "Добавьте тег meta viewport: width=device-width, initial-scale=1.",
+        og_warn: "Добавьте og:title, og:description и og:image для красивой ссылки в мессенджерах."
+      },
       verdict: { good: "Хорошая техническая база", mid: "Есть что исправить", bad: "Серьёзные пробелы" },
       passed_of: "{n} из {t} проверок пройдено", checked: "Проверено: {host}",
       tag: { pass: "в порядке", warn: "улучшить", fail: "критично" },
@@ -1095,6 +1134,39 @@ var I18N = {
       cta: "Get the full audit and fix list — $299",
       error_invalid: "Please enter a valid website address.",
       error_fetch: "Could not reach that site. Check the URL and try again.",
+      scope: "This is a technical check of your home page. Google positions and AI-assistant mentions are covered in the mini-audit and the full audit.",
+      impactlbl: "What it costs you:",
+      impact: {
+        title: "The title is the first thing a customer sees in results; a cut-off or empty one cuts clicks.",
+        description: "Without a good description Google picks a random snippet, and clicks go to competitors.",
+        canonical: "Duplicate pages split their strength, so none of them rises.",
+        structured_data: "Without markup, AI and Google understand less about who you are and quote you less often.",
+        robots: "Without robots.txt you do not control what search robots read.",
+        ai_crawlers: "ChatGPT and Claude cannot read the site, so they cannot recommend you.",
+        sitemap: "Without a sitemap, new pages are found and indexed more slowly.",
+        lang: "Without a language, a search engine may show the page to the wrong audience.",
+        noindex: "The page is closed to indexing: it will not appear in Google at all.",
+        https: "Browsers mark HTTP sites as not secure, and Google ranks HTTPS higher.",
+        h1: "Without an H1 in the HTML, robots find it harder to tell what the page is about.",
+        viewport: "Without a viewport tag the page looks poor on a phone, and Google relies on the mobile version.",
+        og: "In messengers the link has no preview card, so fewer people open it."
+      },
+      checks2: { noindex: "Blocked from indexing (noindex)", https: "HTTPS", h1: "H1 heading", viewport: "Mobile version (viewport)", og: "Link preview (Open Graph)" },
+      detail2: {
+        noindex_yes: "Blocked from indexing", noindex_no: "Not blocked",
+        https_yes: "HTTPS, redirect from http is set", https_noredirect: "HTTP does not redirect to HTTPS", https_fail: "The site opens over HTTP",
+        h1_ok: "Found: {n}", h1_none: "Not found in the HTML",
+        viewport_yes: "Present", viewport_no: "Missing",
+        og_yes: "title, description and image present", og_no: "Missing: {m}"
+      },
+      fix2: {
+        noindex_fail: "Remove noindex from the meta robots tag and from the X-Robots-Tag header.",
+        https_fail: "Move the site to HTTPS and install a certificate.",
+        https_warn: "Set up a redirect from http:// to https://.",
+        h1_warn: "Add one H1 with the page's main topic directly in the HTML.",
+        viewport_warn: "Add the meta viewport tag: width=device-width, initial-scale=1.",
+        og_warn: "Add og:title, og:description and og:image for a proper link preview in messengers."
+      },
       verdict: { good: "A solid technical base", mid: "Some things to fix", bad: "Serious gaps" },
       passed_of: "{n} of {t} checks passed", checked: "Checked: {host}",
       tag: { pass: "OK", warn: "improve", fail: "critical" },
@@ -1248,6 +1320,39 @@ var I18N = {
       cta: "Толук аудит жана оңдоо тизмесин алуу — $299",
       error_invalid: "Сайттын туура дарегин жазыңыз.",
       error_fetch: "Бул сайтка жетүү мүмкүн болбоду. Даректи текшерип, кайра аракет кылыңыз.",
+      scope: "Бул башкы беттин техникалык текшерүүсү. Google'дагы позициялар жана ИИ-жардамчылардагы эскерүүлөр мини-аудитте жана толук аудитте текшерилет.",
+      impactlbl: "Кандай зыяны бар:",
+      impact: {
+        title: "Title — кардар издөөдө биринчи көргөн нерсе: кесилген же бош болсо, басуулар азаят.",
+        description: "Жакшы сыпаттама жок болсо, Google кокус үзүндү коёт, басуулар атаандаштарга кетет.",
+        canonical: "Кайталанган беттер күчүн бөлүшөт, бири да жогору чыкпайт.",
+        structured_data: "Белгилөөсүз ИИ жана Google кимдигиңизди начар түшүнүп, сизди сейрек цитаталайт.",
+        robots: "robots.txt жок болсо, издөө роботтору эмнени окуйт — көзөмөлдөй албайсыз.",
+        ai_crawlers: "ChatGPT жана Claude сайтты окуй албайт, демек, сизди сунуштай албайт.",
+        sitemap: "Sitemap жок болсо, жаңы беттер жайыраак табылып, индекстелет.",
+        lang: "Тил көрсөтүлбөсө, издөө системасы бетти туура эмес аудиторияга көрсөтүшү мүмкүн.",
+        noindex: "Бет индекстөөдөн жабык: ал Google'да такыр көрүнбөйт.",
+        https: "Браузерлер HTTP сайттарын коопсуз эмес деп белгилейт, Google болсо HTTPS'ти жогору коёт.",
+        h1: "HTML'де H1 жок болсо, роботторго беттин темасын түшүнүү кыйыныраак.",
+        viewport: "Viewport жок болсо, бет телефондо начар көрүнөт, ал эми Google мобилдик версияга таянат.",
+        og: "Мессенджерлерде шилтеме кооз карточкасыз чыгат: аны азыраак ачышат."
+      },
+      checks2: { noindex: "Индекстөөдөн жабык (noindex)", https: "HTTPS", h1: "H1 башкы аталышы", viewport: "Мобилдик версия (viewport)", og: "Шилтеме карточкасы (Open Graph)" },
+      detail2: {
+        noindex_yes: "Индекстөөдөн жабык", noindex_no: "Жабык эмес",
+        https_yes: "HTTPS, http'ден багыттоо туура", https_noredirect: "HTTP, HTTPS'ке багытталбайт", https_fail: "Сайт HTTP аркылуу ачылат",
+        h1_ok: "Табылды: {n}", h1_none: "HTML'де табылган жок",
+        viewport_yes: "Бар", viewport_no: "Жок",
+        og_yes: "title, description жана image бар", og_no: "Жетишпейт: {m}"
+      },
+      fix2: {
+        noindex_fail: "noindex'ти meta robots тегинен жана X-Robots-Tag аталышынан алып салыңыз.",
+        https_fail: "Сайтты HTTPS'ке өткөрүп, сертификатты туташтырыңыз.",
+        https_warn: "http://'ден https://'ке багыттоону тууралаңыз.",
+        h1_warn: "Беттин башкы темасы менен бир H1'ди түз эле HTML'ге кошуңуз.",
+        viewport_warn: "meta viewport тегин кошуңуз: width=device-width, initial-scale=1.",
+        og_warn: "Мессенджерлерде кооз шилтеме үчүн og:title, og:description жана og:image кошуңуз."
+      },
       verdict: { good: "Жакшы техникалык негиз", mid: "Оңдой турган жерлер бар", bad: "Олуттуу боштуктар" },
       passed_of: "{t} текшерүүнүн {n} өттү", checked: "Текшерилди: {host}",
       tag: { pass: "жакшы", warn: "жакшыртуу", fail: "критикалык" },
@@ -1407,7 +1512,7 @@ var I18N = {
     return tpl.replace(/\{(\w+)\}/g, function(_, k) { return vars[k] != null ? vars[k] : ''; });
   }
 
-  var GROUPS = { search: ['title','description','canonical','sitemap','robots','lang'], ai: ['structured_data','ai_crawlers'] };
+  var GROUPS = { search: ['noindex','https','title','description','h1','canonical','sitemap','robots','viewport','og','lang'], ai: ['ai_crawlers','structured_data'] };
   var ORDER = { fail: 0, warn: 1, pass: 2 };
   function esc(t) { return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
 
@@ -1421,17 +1526,25 @@ var I18N = {
       case 'ai_crawlers': return c.meta.blocked && c.meta.blocked.length ? fmt(dict.detail.ai_blocked, { bots: c.meta.blocked.join(', ') }) : dict.detail.ai_ok;
       case 'sitemap': return c.meta.present ? fmt(dict.detail.sitemap_yes, { n: c.meta.count }) : dict.detail.sitemap_no;
       case 'lang': return c.meta.value ? fmt(dict.detail.lang_yes, { v: c.meta.value }) : dict.detail.lang_no;
+      case 'noindex': return c.meta.blocked ? dict.detail2.noindex_yes : dict.detail2.noindex_no;
+      case 'https': return !c.meta.https ? dict.detail2.https_fail : c.meta.redirects ? dict.detail2.https_yes : dict.detail2.https_noredirect;
+      case 'h1': return c.meta.count > 0 ? fmt(dict.detail2.h1_ok, { n: c.meta.count }) : dict.detail2.h1_none;
+      case 'viewport': return c.meta.present ? dict.detail2.viewport_yes : dict.detail2.viewport_no;
+      case 'og': return c.meta.missing && c.meta.missing.length ? fmt(dict.detail2.og_no, { m: c.meta.missing.join(', ') }) : dict.detail2.og_yes;
     }
     return '';
   }
 
   function renderCheck(dict, c) {
-    var label = dict.checks[c.id] || c.id;
+    var label = dict.checks[c.id] || (dict.checks2 && dict.checks2[c.id]) || c.id;
     var icon = c.status === 'pass' ? '✓' : c.status === 'warn' ? '!' : '✕';
-    var hint = c.status !== 'pass' && dict.fix ? dict.fix[c.id + '_' + c.status] : '';
+    var key = c.id + '_' + c.status;
+    var hint = c.status !== 'pass' ? ((dict.fix && dict.fix[key]) || (dict.fix2 && dict.fix2[key]) || '') : '';
+    var impact = c.status !== 'pass' && dict.impact ? (dict.impact[c.id] || '') : '';
     return '<div class="scan-row ' + c.status + '"><div class="ico">' + icon + '</div><div class="txt">' +
       '<div class="label">' + esc(label) + '<span class="tag">' + esc(dict.tag[c.status]) + '</span></div>' +
       '<div class="detail">' + esc(detailFor(dict, c)) + '</div>' +
+      (impact ? '<div class="impact"><b>' + esc(dict.impactlbl) + '</b> ' + esc(impact) + '</div>' : '') +
       (hint ? '<div class="fix"><b>' + esc(dict.fixlbl) + '</b> ' + esc(hint) + '</div>' : '') +
       '</div></div>';
   }
@@ -1441,15 +1554,17 @@ var I18N = {
     data.checks.forEach(function(c){ byId[c.id] = c; });
     var counts = { pass: 0, warn: 0, fail: 0 };
     data.checks.forEach(function(c){ counts[c.status]++; });
-    var tone = data.score >= 7 ? 'good' : data.score >= 4 ? 'mid' : 'bad';
+    var pct = typeof data.percent === 'number' ? data.percent : Math.round(100 * data.score / data.total);
+    var tone = pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'bad';
     var host = data.url; try { host = new URL(data.url).hostname; } catch (e) {}
     var C = 2 * Math.PI * 44;
     var summary =
-      '<div class="ring ' + tone + '"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" cx="50" cy="50" r="44" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + (C * (1 - data.score / data.total)).toFixed(1) + '"/></svg><div class="rnum"><b>' + data.score + '</b><span>/' + data.total + '</span></div></div>' +
+      '<div class="ring ' + tone + '"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" cx="50" cy="50" r="44" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg><div class="rnum"><b>' + pct + '</b><span>/100</span></div></div>' +
       '<div class="sum-text"><div class="verdict ' + tone + '">' + esc(dict.verdict[tone]) + '</div>' +
       '<div class="sum-sub">' + esc(fmt(dict.passed_of, { n: data.score, t: data.total })) + '</div>' +
       '<div class="sum-host">' + esc(fmt(dict.checked, { host: host })) + '</div>' +
       '<div class="chips"><span class="chip pass">✓ ' + counts.pass + '</span><span class="chip warn">! ' + counts.warn + '</span><span class="chip fail">✕ ' + counts.fail + '</span></div></div>';
+    summary += '<div class="scan-scope">ⓘ ' + esc(dict.scope) + '</div>';
     document.getElementById('scan-summary').innerHTML = summary;
     var html = '';
     Object.keys(GROUPS).forEach(function(g) {
@@ -1489,7 +1604,7 @@ var I18N = {
           errorEl.classList.add('show');
         } else {
           renderResults(dict, data);
-          var waText = encodeURIComponent('Hi! I just scanned ' + data.url + ' (scored ' + data.score + '/' + data.total + ') and want the full SEO/GEO audit.');
+          var waText = encodeURIComponent('Hi! I just scanned ' + data.url + ' (scored ' + (typeof data.percent === 'number' ? data.percent + '/100' : data.score + '/' + data.total) + ') and want the full SEO/GEO audit.');
           ctaLink.href = 'https://wa.me/996700264555?text=' + waText;
           results.classList.add('show');
         }
