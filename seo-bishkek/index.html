@@ -549,6 +549,56 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 @keyframes logoRise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.brand .dot,.trust-row .trust-logo{animation:none}.brand:hover .dot,.trust-row .trust-logo:hover,.trust-logo:hover svg{transform:none}}
 
+/* progress bars */
+.scan-loading{width:100%;max-width:560px;margin-inline:auto}
+.scan-prog-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-bottom:8px;text-align:left}
+.scan-prog-top #scan-pct{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.scan-bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.scan-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--cta));transition:width .3s ease}
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--brand),var(--cta));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scan-bar i{transition:none}}
+
+/* hero background motion */
+main > section.hero{isolation:isolate}
+main > section.hero::before{z-index:-1;animation:dotsMove 14s linear infinite}
+main > section.hero::after{content:"";position:absolute;inset:-25% -10%;z-index:-1;pointer-events:none;filter:blur(8px);
+  background:radial-gradient(38% 48% at 18% 30%,rgba(37,99,235,.26),transparent 70%),radial-gradient(34% 44% at 82% 22%,rgba(245,158,11,.26),transparent 70%),radial-gradient(40% 50% at 62% 92%,rgba(37,99,235,.16),transparent 70%);
+  animation:heroDrift 22s ease-in-out infinite alternate}
+@keyframes heroDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,4%,0) scale(1.08)}100%{transform:translate3d(-3%,-2%,0) scale(1.04)}}
+@keyframes dotsMove{to{background-position:24px 24px}}
+:root[data-theme="dark"] main > section.hero::after{opacity:.85}
+@media (prefers-reduced-motion:reduce){main > section.hero::before,main > section.hero::after{animation:none}}
+
+/* compact hero demo + soft glow edges */
+main > section.hero::after{-webkit-mask-image:radial-gradient(ellipse 44% 48% at 50% 45%,#000 15%,transparent 100%);mask-image:radial-gradient(ellipse 44% 48% at 50% 45%,#000 15%,transparent 100%)}
+.demo-tabs{padding:2px 5px}
+.demo-tabs button{padding:8px 10px;font-size:14px}
+.demo-tabs button[aria-selected="true"]{margin:4px 2px}
+.demo-panes{padding:12px 18px 4px}
+.demo-pane{align-self:start}
+.g-top{margin-bottom:6px}
+.demo-query{padding:7px 14px;font-size:14px}
+.g-tabs{margin-bottom:4px}
+.g-tabs span{padding:4px 0 6px}
+.serp-row{padding:5px 6px}
+.serp-row .pos{padding-top:22px}
+.serp-row b{font-size:17px}
+.serp-row .bars{margin-top:5px;height:6px}
+.serp-gap{margin:4px 0}
+.serp-row.you small{margin-top:2px;font-size:13px}
+.demo .bubble.user{padding:9px 14px;margin-bottom:10px;font-size:14.5px}
+.c-msg{font-size:14.5px;line-height:1.5}
+.c-msg ol{margin:4px 0 8px}
+.c-msg li{padding:1px 0}
+.demo .you-line{margin-top:8px;padding:8px 12px;font-size:14.5px}
+.c-box{margin-top:10px;padding:7px 8px 7px 16px;font-size:14px}
+.c-box i{width:26px;height:26px}
+.demo-cap{padding:0 20px 10px}
+
+.demo-pane[data-pane="chatgpt"]{align-self:stretch;display:flex;flex-direction:column}
+.demo-pane[data-pane="chatgpt"] .c-box{margin-top:auto}
+.demo-pane[data-pane="chatgpt"] .you-line{margin-bottom:10px}
+
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
 .pg-hero h1{font-size:clamp(28px,3.4vw,44px);margin:18px 0 18px}
@@ -578,6 +628,7 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 </style>
 </head>
 <body>
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
 <header class="site">
   <div class="wrap">
     <a href="/" class="brand"><span class="dot">G</span>GetForce <small>SEO</small></a>
@@ -638,6 +689,7 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
   </div>
   <div class="wrap foot-links"><a href="/seo-bishkek/">SEO в Бишкеке</a><a href="/geo-chatgpt/">GEO: продвижение в ChatGPT</a><a href="/site-audit/">Аудит сайта</a></div>
 </footer>
-<script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;function sync(){b.setAttribute('aria-pressed',document.documentElement.getAttribute('data-theme')==='dark')}sync();b.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('seo_getforce_theme',n)}catch(e){}sync()})})();</script>
+<script>(function(){var r=document.getElementById('read-progress');if(r){var u=function(){var h=document.documentElement.scrollHeight-innerHeight;r.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()}})();
+(function(){var b=document.getElementById('theme-toggle');if(!b)return;function sync(){b.setAttribute('aria-pressed',document.documentElement.getAttribute('data-theme')==='dark')}sync();b.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('seo_getforce_theme',n)}catch(e){}sync()})})();</script>
 </body>
 </html>

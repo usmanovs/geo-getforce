@@ -135,6 +135,7 @@ ${themeInit}
 <style>${css}${EXTRA_CSS}</style>
 </head>
 <body>
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
 ${headerHtml(lang, slug)}
 <main>
   <section class="wrap" style="padding-block:40px 24px">
@@ -168,7 +169,8 @@ ${headerHtml(lang, slug)}
   </div>
   <div class="wrap foot-links">${footerLinks}</div>
 </footer>
-<script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;function sync(){b.setAttribute('aria-pressed',document.documentElement.getAttribute('data-theme')==='dark')}sync();b.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('seo_getforce_theme',n)}catch(e){}sync()})})();</script>
+<script>(function(){var r=document.getElementById('read-progress');if(r){var u=function(){var h=document.documentElement.scrollHeight-innerHeight;r.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()}})();
+(function(){var b=document.getElementById('theme-toggle');if(!b)return;function sync(){b.setAttribute('aria-pressed',document.documentElement.getAttribute('data-theme')==='dark')}sync();b.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('seo_getforce_theme',n)}catch(e){}sync()})})();</script>
 </body>
 </html>
 `;

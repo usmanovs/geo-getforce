@@ -630,9 +630,60 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 .trust-logo:hover svg{transform:rotate(30deg) scale(1.08)}
 @keyframes logoRise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.brand .dot,.trust-row .trust-logo{animation:none}.brand:hover .dot,.trust-row .trust-logo:hover,.trust-logo:hover svg{transform:none}}
+
+/* progress bars */
+.scan-loading{width:100%;max-width:560px;margin-inline:auto}
+.scan-prog-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-bottom:8px;text-align:left}
+.scan-prog-top #scan-pct{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.scan-bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.scan-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--cta));transition:width .3s ease}
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--brand),var(--cta));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scan-bar i{transition:none}}
+
+/* hero background motion */
+main > section.hero{isolation:isolate}
+main > section.hero::before{z-index:-1;animation:dotsMove 14s linear infinite}
+main > section.hero::after{content:"";position:absolute;inset:-25% -10%;z-index:-1;pointer-events:none;filter:blur(8px);
+  background:radial-gradient(38% 48% at 18% 30%,rgba(37,99,235,.26),transparent 70%),radial-gradient(34% 44% at 82% 22%,rgba(245,158,11,.26),transparent 70%),radial-gradient(40% 50% at 62% 92%,rgba(37,99,235,.16),transparent 70%);
+  animation:heroDrift 22s ease-in-out infinite alternate}
+@keyframes heroDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,4%,0) scale(1.08)}100%{transform:translate3d(-3%,-2%,0) scale(1.04)}}
+@keyframes dotsMove{to{background-position:24px 24px}}
+:root[data-theme="dark"] main > section.hero::after{opacity:.85}
+@media (prefers-reduced-motion:reduce){main > section.hero::before,main > section.hero::after{animation:none}}
+
+/* compact hero demo + soft glow edges */
+main > section.hero::after{-webkit-mask-image:radial-gradient(ellipse 44% 48% at 50% 45%,#000 15%,transparent 100%);mask-image:radial-gradient(ellipse 44% 48% at 50% 45%,#000 15%,transparent 100%)}
+.demo-tabs{padding:2px 5px}
+.demo-tabs button{padding:8px 10px;font-size:14px}
+.demo-tabs button[aria-selected="true"]{margin:4px 2px}
+.demo-panes{padding:12px 18px 4px}
+.demo-pane{align-self:start}
+.g-top{margin-bottom:6px}
+.demo-query{padding:7px 14px;font-size:14px}
+.g-tabs{margin-bottom:4px}
+.g-tabs span{padding:4px 0 6px}
+.serp-row{padding:5px 6px}
+.serp-row .pos{padding-top:22px}
+.serp-row b{font-size:17px}
+.serp-row .bars{margin-top:5px;height:6px}
+.serp-gap{margin:4px 0}
+.serp-row.you small{margin-top:2px;font-size:13px}
+.demo .bubble.user{padding:9px 14px;margin-bottom:10px;font-size:14.5px}
+.c-msg{font-size:14.5px;line-height:1.5}
+.c-msg ol{margin:4px 0 8px}
+.c-msg li{padding:1px 0}
+.demo .you-line{margin-top:8px;padding:8px 12px;font-size:14.5px}
+.c-box{margin-top:10px;padding:7px 8px 7px 16px;font-size:14px}
+.c-box i{width:26px;height:26px}
+.demo-cap{padding:0 20px 10px}
+
+.demo-pane[data-pane="chatgpt"]{align-self:stretch;display:flex;flex-direction:column}
+.demo-pane[data-pane="chatgpt"] .c-box{margin-top:auto}
+.demo-pane[data-pane="chatgpt"] .you-line{margin-bottom:10px}
 </style>
 </head>
 <body>
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap">
@@ -685,14 +736,13 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
               <div class="demo-query"><span data-i18n="demo.query">лучшая стоматология в Бишкеке</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
             </div>
             <div class="g-tabs"><span class="on" data-i18n="demo.tab_all">Все</span><span data-i18n="demo.tab_maps">Карты</span><span data-i18n="demo.tab_img">Картинки</span><span data-i18n="demo.tab_news">Новости</span></div>
-            <div class="serp-row"><span class="pos">1</span><div class="res"><div class="site"><i class="fav"></i><span>competitor-a.kg</span></div><b data-i18n="demo.a">Конкурент А</b><span class="bars"></span><span class="bars short"></span></div></div>
-            <div class="serp-row"><span class="pos">2</span><div class="res"><div class="site"><i class="fav"></i><span>competitor-b.kg</span></div><b data-i18n="demo.b">Конкурент Б</b><span class="bars"></span><span class="bars short"></span></div></div>
-            <div class="serp-row"><span class="pos">3</span><div class="res"><div class="site"><i class="fav"></i><span>competitor-c.kg</span></div><b data-i18n="demo.c">Конкурент В</b><span class="bars"></span><span class="bars short"></span></div></div>
+            <div class="serp-row"><span class="pos">1</span><div class="res"><div class="site"><i class="fav"></i><span>competitor-a.kg</span></div><b data-i18n="demo.a">Конкурент А</b><span class="bars"></span></div></div>
+            <div class="serp-row"><span class="pos">2</span><div class="res"><div class="site"><i class="fav"></i><span>competitor-b.kg</span></div><b data-i18n="demo.b">Конкурент Б</b><span class="bars"></span></div></div>
+            <div class="serp-row"><span class="pos">3</span><div class="res"><div class="site"><i class="fav"></i><span>competitor-c.kg</span></div><b data-i18n="demo.c">Конкурент В</b><span class="bars"></span></div></div>
             <div class="serp-gap" data-i18n="demo.page2">Страница 2</div>
             <div class="serp-row you"><span class="pos">14</span><div class="res"><div class="site"><i class="fav"></i><span>your-site.kg</span></div><b data-i18n="demo.you_site">Ваш сайт</b><small data-i18n="demo.you_site_note">сюда почти никто не доходит</small></div></div>
           </div>
           <div class="demo-pane" data-pane="chatgpt" aria-hidden="true">
-            <div class="c-head"><span class="c-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><b>ChatGPT</b></div>
             <p class="bubble user" data-i18n="demo.ask">Посоветуй хорошую стоматологию в Бишкеке</p>
             <div class="c-ai"><span class="c-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span>
               <div class="c-msg">
@@ -730,7 +780,7 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
         <input type="text" id="scan-url" data-i18n-ph="scan.placeholder" placeholder="example.com" autocomplete="off" />
         <button type="submit" id="scan-btn" data-i18n="scan.button">Сканировать</button>
       </form>
-      <p class="scan-loading" id="scan-loading" data-i18n="scan.loading">Проверяем...</p>
+      <div class="scan-loading" id="scan-loading" role="status" aria-live="polite"><div class="scan-prog-top"><span id="scan-step" data-i18n="scan.loading">Проверяем...</span><span id="scan-pct">0%</span></div><div class="scan-bar"><i id="scan-fill"></i></div></div>
       <p class="scan-error" id="scan-error"></p>
       <div class="scan-results" id="scan-results">
         <div class="scan-summary" id="scan-summary"></div>
@@ -998,6 +1048,7 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 </div>
 <a class="wa-float" href="https://wa.me/996700264555?text=Hi!%20I%27d%20like%20to%20check%20my%20website%20for%20SEO%2FGEO." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.800 2.800 4.500 3.900 1.700.7 2.300.7 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.4-.3z"/></svg></a>
 <script>
+(function(){var r=document.getElementById('read-progress');if(r){var u=function(){var h=document.documentElement.scrollHeight-innerHeight;r.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()}})();
 (function(){var b=document.getElementById('conv-bar'),c=document.getElementById('cb-close');if(!b)return;var closed=false;try{closed=sessionStorage.getItem('cb_closed')==='1'}catch(e){}
 function upd(){var scan=document.getElementById('scan');var r=scan?scan.getBoundingClientRect():null;var inScan=r&&r.top<innerHeight&&r.bottom>0;b.classList.toggle('show',!closed&&scrollY>600&&!inScan)}
 c.addEventListener('click',function(){closed=true;try{sessionStorage.setItem('cb_closed','1')}catch(e){}upd()});
@@ -1043,6 +1094,7 @@ var I18N = {
         viewport_warn: "Добавьте тег meta viewport: width=device-width, initial-scale=1.",
         og_warn: "Добавьте og:title, og:description и og:image для красивой ссылки в мессенджерах."
       },
+      steps: ["Открываем сайт…", "Читаем title, описание и заголовки…", "Проверяем robots.txt и доступ для ИИ…", "Ищем структурированные данные и sitemap…", "Считаем результат…"],
       verdict: { good: "Хорошая техническая база", mid: "Есть что исправить", bad: "Серьёзные пробелы" },
       passed_of: "{n} из {t} проверок пройдено", checked: "Проверено: {host}",
       tag: { pass: "в порядке", warn: "улучшить", fail: "критично" },
@@ -1207,6 +1259,7 @@ var I18N = {
         viewport_warn: "Add the meta viewport tag: width=device-width, initial-scale=1.",
         og_warn: "Add og:title, og:description and og:image for a proper link preview in messengers."
       },
+      steps: ["Opening the site…", "Reading the title, description and headings…", "Checking robots.txt and AI access…", "Looking for structured data and a sitemap…", "Calculating the result…"],
       verdict: { good: "A solid technical base", mid: "Some things to fix", bad: "Serious gaps" },
       passed_of: "{n} of {t} checks passed", checked: "Checked: {host}",
       tag: { pass: "OK", warn: "improve", fail: "critical" },
@@ -1394,6 +1447,7 @@ var I18N = {
         viewport_warn: "meta viewport тегин кошуңуз: width=device-width, initial-scale=1.",
         og_warn: "Мессенджерлерде кооз шилтеме үчүн og:title, og:description жана og:image кошуңуз."
       },
+      steps: ["Сайтты ачып жатабыз…", "Title, сыпаттама жана аталыштарды окуп жатабыз…", "robots.txt жана ИИ үчүн жеткиликтүүлүктү текшеребиз…", "Структураланган маалымат жана sitemap издеп жатабыз…", "Жыйынтыкты эсептеп жатабыз…"],
       verdict: { good: "Жакшы техникалык негиз", mid: "Оңдой турган жерлер бар", bad: "Олуттуу боштуктар" },
       passed_of: "{t} текшерүүнүн {n} өттү", checked: "Текшерилди: {host}",
       tag: { pass: "жакшы", warn: "жакшыртуу", fail: "критикалык" },
@@ -1556,6 +1610,24 @@ var I18N = {
   var list = document.getElementById('scan-list');
   var ctaLink = document.getElementById('scan-cta-link');
 
+  var fill = document.getElementById('scan-fill');
+  var pctEl = document.getElementById('scan-pct');
+  var stepEl = document.getElementById('scan-step');
+  var progTimer = null;
+  function startProgress(dict) {
+    var p = 3, steps = (dict.steps && dict.steps.length) ? dict.steps : null;
+    function paint() {
+      fill.style.width = p + '%'; pctEl.textContent = Math.round(p) + '%';
+      if (steps) stepEl.textContent = steps[Math.min(steps.length - 1, Math.floor(p / (100 / steps.length)))];
+    }
+    paint();
+    clearInterval(progTimer);
+    progTimer = setInterval(function() { p += (92 - p) * 0.07; paint(); }, 250);
+  }
+  function finishProgress() {
+    clearInterval(progTimer);
+    fill.style.width = '100%'; pctEl.textContent = '100%';
+  }
   function fmt(tpl, vars) {
     return tpl.replace(/\{(\w+)\}/g, function(_, k) { return vars[k] != null ? vars[k] : ''; });
   }
@@ -1644,6 +1716,7 @@ var I18N = {
       }
       btn.disabled = true;
       loading.classList.add('show');
+      startProgress(dict);
       try {
         var res = await fetch('/api/audit?url=' + encodeURIComponent(url));
         var data = await res.json();
@@ -1661,7 +1734,8 @@ var I18N = {
         errorEl.classList.add('show');
       } finally {
         btn.disabled = false;
-        loading.classList.remove('show');
+        finishProgress();
+        setTimeout(function() { loading.classList.remove('show'); }, 350);
       }
     });
   }
