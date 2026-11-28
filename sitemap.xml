@@ -177,6 +177,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/guides/seo-small-business-kyrgyzstan/"/>
   </url>
   <url>
+    <loc>https://seo.getforce.org/guides/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/guides/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/en/guides/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/guides/"/>
+  </url>
+  <url>
     <loc>https://seo.getforce.org/case-study/</loc>
     <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/case-study/"/>

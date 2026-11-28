@@ -22,6 +22,34 @@ module.exports = {
     }
   },
 
+  hub: {
+    slug: 'guides', kind: 'hub', price: null, related: [],
+    ru: {
+      title: 'Гайды по SEO и GEO для бизнеса в Кыргызстане — GetForce',
+      desc: 'Практические гайды: почему сайт не индексируется, как проверить сайт на GEO, сколько стоит SEO-аудит в Бишкеке и с чего начать малому бизнесу.',
+      crumb: 'Гайды', eyebrow: 'Гайды', h1: 'Гайды по SEO и GEO для бизнеса',
+      lead: 'Короткие практические разборы без воды: что проверить, что исправить и в каком порядке. Каждый гайд ведёт к бесплатной проверке сайта, а для сложных случаев есть аудит.',
+      groups: [
+        { h2: 'Индексация и техническое SEO', p: 'Если сайт не виден в Google, начните здесь.', items: ['guides/site-not-indexed', 'scan'] },
+        { h2: 'GEO: видимость в ИИ-ассистентах', p: 'Как сделать так, чтобы ChatGPT и другие ассистенты находили и называли ваш бизнес.', items: ['guides/check-site-geo', 'geo-chatgpt'] },
+        { h2: 'Цены и выбор исполнителя', p: 'Сколько это стоит в Бишкеке и на что смотреть при выборе.', items: ['guides/seo-audit-cost-bishkek', 'site-audit'] },
+        { h2: 'Малый бизнес в Кыргызстане', p: 'Что можно сделать самим за пару недель и когда нужен специалист.', items: ['guides/seo-small-business-kyrgyzstan', 'seo-bishkek', 'case-study'] }
+      ]
+    },
+    en: {
+      title: 'SEO and GEO Guides for Businesses in Kyrgyzstan — GetForce',
+      desc: 'Practical guides: why a site is not indexed, how to check a site for GEO, how much an SEO audit costs in Bishkek and where a small business should start.',
+      crumb: 'Guides', eyebrow: 'Guides', h1: 'SEO and GEO guides for businesses',
+      lead: 'Short, practical walkthroughs with no filler: what to check, what to fix and in what order. Every guide leads to the free website check, and there is an audit for the harder cases.',
+      groups: [
+        { h2: 'Indexing and technical SEO', p: 'If your site does not show up on Google, start here.', items: ['guides/site-not-indexed', 'scan'] },
+        { h2: 'GEO: visibility in AI assistants', p: 'How to get ChatGPT and other assistants to find and name your business.', items: ['guides/check-site-geo', 'geo-chatgpt'] },
+        { h2: 'Prices and choosing a provider', p: 'What it costs in Bishkek and what to look for when choosing.', items: ['guides/seo-audit-cost-bishkek', 'site-audit'] },
+        { h2: 'Small business in Kyrgyzstan', p: 'What you can do yourself in a couple of weeks and when you need a specialist.', items: ['guides/seo-small-business-kyrgyzstan', 'seo-bishkek', 'case-study'] }
+      ]
+    }
+  },
+
   scan: {
     slug: 'scan', kind: 'scan', price: { price: '0', name: 'Free website check' },
     related: ['site-audit', 'seo-bishkek', 'geo-chatgpt', 'guides/site-not-indexed'],

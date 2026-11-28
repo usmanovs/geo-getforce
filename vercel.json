@@ -111,6 +111,16 @@
       "permanent": true
     },
     {
+      "source": "/guides",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/en/guides",
+      "destination": "/en/guides/",
+      "permanent": true
+    },
+    {
       "source": "/case-study",
       "destination": "/case-study/",
       "permanent": true
