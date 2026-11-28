@@ -30,6 +30,7 @@ let source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   }
   for (const lang of ['ky', 'en']) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.addInitScript(() => { window.__prerender = true; });
     await page.route('**/*', (route) => {
       const u = new URL(route.request().url());
       if (u.hostname === 'local.test' && u.pathname === '/' + lang + '/') {

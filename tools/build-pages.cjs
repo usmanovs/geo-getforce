@@ -55,7 +55,7 @@ function sliceObject(src, marker) {
 }
 const I18N = new Function('return ' + sliceObject(home, 'var I18N = '))();
 const scannerJs = home.match(/\/\*SCANNER:START\*\/([\s\S]*?)\/\*SCANNER:END\*\//)[1];
-const faqJs = home.match(/\/\* FAQ: smooth open and close[\s\S]*?\n  var els = document\.querySelectorAll/)[0].replace(/\n  var els = document\.querySelectorAll$/, '');
+const faqJs = home.match(/\/\* FAQ: smooth open and close[\s\S]*?(?=\n  \/\*FAQ:END\*\/)/)[0];
 
 const EXTRA_CSS = `
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}

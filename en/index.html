@@ -694,11 +694,16 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .faq-item.is-closing summary::after{transform:none;color:var(--brand);background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat,var(--brand-soft)}
 .faq-item p{margin:0;padding:0 24px 22px;color:var(--muted);font-size:16.5px;line-height:1.7;max-width:none}
 /* scroll reveal */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
+/* scroll motion: blur-in reveal with stagger, word-by-word titles, light parallax */
+.js .reveal{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity .7s ease var(--reveal-delay,0ms),transform .8s cubic-bezier(.2,.8,.2,1) var(--reveal-delay,0ms),filter .7s ease var(--reveal-delay,0ms)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.js .split-title .w{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(6px);transition:opacity .6s ease var(--wd,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--wd,0ms),filter .6s ease var(--wd,0ms)}
+.js .split-title.in .w{opacity:1;transform:none;filter:none}
+main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
+.hero .demo{translate:0 calc(var(--sy,0) * -.05px)}
 .js .svc-grid .svc-card.reveal:nth-child(2),.js .plans .plan.reveal:nth-child(2){transition-delay:.08s}
 .js .svc-grid .svc-card.reveal:nth-child(3),.js .plans .plan.reveal:nth-child(3){transition-delay:.16s}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.faq-item,.faq-item summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .split-title .w{opacity:1;transform:none;filter:none;transition:none}main > section.hero::after,.hero .demo{translate:none}.faq-item,.faq-item summary::after{transition:none}}
 
 /* tighter hero demo, no dead space */
 .serp-row .pos{padding-top:17px}
@@ -1938,13 +1943,44 @@ var I18N = {
       }
     });
   });
-  var els = document.querySelectorAll('.reveal');
+  /*FAQ:END*/
+  if (window.__prerender) return;
+  /* split section titles into words */
+  document.querySelectorAll('main h2').forEach(function(h) {
+    if (h.closest('.hero') || h.closest('.demo')) return;
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function(c) {
+        if (c.nodeType === 3) {
+          var parts = c.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function(p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = p; sp.style.setProperty('--wd', (n++ * 45) + 'ms'); frag.appendChild(sp);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    })(h);
+    h.classList.add('split-title');
+  });
+  var els = [].slice.call(document.querySelectorAll('.reveal, .split-title'));
+  /* stagger siblings */
+  document.querySelectorAll('.svc-grid, .plans, .g-grid, .proof-grid, .case2-shots').forEach(function(g) {
+    [].slice.call(g.children).forEach(function(c, i) { c.style.setProperty('--reveal-delay', Math.min(i, 6) * 80 + 'ms'); });
+  });
   if (!('IntersectionObserver' in window) || reduce) { els.forEach(function(el){ el.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function(entries) {
     entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   els.forEach(function(el) { io.observe(el); });
-  setTimeout(function() { els.forEach(function(el) { el.classList.add('in'); }); }, 4000);
+  setTimeout(function() { els.forEach(function(el) { el.classList.add('in'); }); }, 5000);
+  /* light parallax in the hero */
+  var ticking = false;
+  addEventListener('scroll', function() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function() { if (scrollY < 1200) document.documentElement.style.setProperty('--sy', scrollY); ticking = false; });
+  }, { passive: true });
 })();
 </script>
 <script>

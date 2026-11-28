@@ -599,11 +599,16 @@ img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;bac
 .faq-item.is-closing summary::after{transform:none;color:var(--brand);background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat,var(--brand-soft)}
 .faq-item p{margin:0;padding:0 24px 22px;color:var(--muted);font-size:16.5px;line-height:1.7;max-width:none}
 /* scroll reveal */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
+/* scroll motion: blur-in reveal with stagger, word-by-word titles, light parallax */
+.js .reveal{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity .7s ease var(--reveal-delay,0ms),transform .8s cubic-bezier(.2,.8,.2,1) var(--reveal-delay,0ms),filter .7s ease var(--reveal-delay,0ms)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.js .split-title .w{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(6px);transition:opacity .6s ease var(--wd,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--wd,0ms),filter .6s ease var(--wd,0ms)}
+.js .split-title.in .w{opacity:1;transform:none;filter:none}
+main > section.hero::after{translate:0 calc(var(--sy,0) * -.14px)}
+.hero .demo{translate:0 calc(var(--sy,0) * -.05px)}
 .js .svc-grid .svc-card.reveal:nth-child(2),.js .plans .plan.reveal:nth-child(2){transition-delay:.08s}
 .js .svc-grid .svc-card.reveal:nth-child(3),.js .plans .plan.reveal:nth-child(3){transition-delay:.16s}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.faq-item,.faq-item summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .split-title .w{opacity:1;transform:none;filter:none;transition:none}main > section.hero::after,.hero .demo{translate:none}.faq-item,.faq-item summary::after{transition:none}}
 
 /* tighter hero demo, no dead space */
 .serp-row .pos{padding-top:17px}
