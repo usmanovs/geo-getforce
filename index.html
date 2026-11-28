@@ -81,7 +81,7 @@
   "offers": [
     { "@type": "Offer", "name": "SEO/GEO аудит", "price": "299", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
     { "@type": "Offer", "name": "Запуск и автоматизация", "price": "1200", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-    { "@type": "Offer", "name": "Абонемент на рост", "price": "349", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+    { "@type": "Offer", "name": "Абонемент на рост", "price": "750", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
   ]
 }
 </script>
@@ -241,6 +241,9 @@ main > section.scan{background:var(--band);color:var(--band-ink);border-radius:2
 .scan-row .txt{flex:1}
 .scan-row .label{font-weight:600;font-size:15px}
 .scan-row .detail{color:var(--band-muted);font-size:14px}
+.free-offer{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:var(--surface,var(--bg));border:1.5px solid var(--mark);border-radius:16px;padding:20px 24px;margin:0 0 24px}
+.free-offer h3{margin:0 0 4px}
+.free-offer p{margin:0;max-width:60ch;color:var(--muted,inherit)}
 .scan-cta{margin-top:22px;text-align:center}
 .scan-cta .btn.primary{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
 .scan-error{color:#ff9d9d;margin-top:16px;font-size:15px;display:none}
@@ -644,6 +647,13 @@ footer a:hover{color:var(--brand)}
   <section class="pricing wrap" id="pricing">
     <h2 data-i18n="pricing.h2">Цены</h2>
     <p class="sub" data-i18n="pricing.sub">Фиксированные, понятные пакеты — без расплывчатых ежемесячных абонементов без результата. Итоговая цена зависит от размера сайта и стека.</p>
+    <div class="free-offer reveal">
+      <div>
+        <h3 data-i18n="pricing.free.h3">Бесплатный мини-аудит</h3>
+        <p data-i18n="pricing.free.d">Проверим 3 поисковых запроса и 3 вопроса к ИИ-ассистентам по вашему бизнесу и пришлём краткие выводы на одной странице. Без обязательств.</p>
+      </div>
+      <a class="btn primary" data-i18n="pricing.free.cta" href="https://wa.me/996700264555?text=Hi!%20I%27d%20like%20the%20free%20SEO%2FGEO%20mini-audit.">Получить мини-аудит</a>
+    </div>
     <div class="plans">
       <div class="plan reveal">
         <div class="badge" data-i18n="pricing.p1.badge">РАЗОВО</div>
@@ -654,6 +664,8 @@ footer a:hover{color:var(--brand)}
           <li data-i18n="pricing.p1.i2">Анализ пробелов в структурированных данных</li>
           <li data-i18n="pricing.p1.i3">Проверка robots.txt / доступа для ИИ</li>
           <li data-i18n="pricing.p1.i4">Приоритизированный список исправлений</li>
+          <li data-i18n="pricing.p1.i5">Позиции в Google и тест ответов ИИ по ключевым вопросам</li>
+          <li data-i18n="pricing.p1.i6">Стоимость засчитывается в первый месяц абонемента, если вы подписываете его в течение 14 дней</li>
         </ul>
         <a class="btn ghost" data-i18n="pricing.p1.cta" href="https://wa.me/996700264555?text=Hi!%20I%27d%20like%20the%20SEO%2FGEO%20Audit.">Начать с аудита</a>
       </div>
@@ -673,7 +685,7 @@ footer a:hover{color:var(--brand)}
       <div class="plan reveal">
         <div class="badge" data-i18n="pricing.p3.badge">ЕЖЕМЕСЯЧНО</div>
         <h3 data-i18n="pricing.p3.h3">Абонемент на рост</h3>
-        <div class="price">$349<span data-i18n="pricing.p3.suffix">/мес</span></div>
+        <div class="price">$750<span data-i18n="pricing.p3.suffix">/мес</span></div>
         <ul>
           <li data-i18n="pricing.p3.i1">Постоянный мониторинг индексации и позиций</li>
           <li data-i18n="pricing.p3.i2">Ежемесячные отчёты простым языком, без жаргона</li>
@@ -822,7 +834,8 @@ var I18N = {
     pricing: {
       h2: "Pricing",
       sub: "Flat, scoped pricing — no vague monthly retainers with no deliverables. Final quote depends on site size and stack.",
-      p1: { badge: "ONE-TIME", h3: "SEO/GEO Audit", i1: "Full crawlability & indexing review", i2: "Structured data gap analysis", i3: "robots.txt / AI-crawler check", i4: "Prioritized written fix list", cta: "Start with the audit" },
+      free: { h3: "Free mini-audit", d: "We check 3 searches and 3 AI-assistant questions for your business and send a one-page summary. No obligation.", cta: "Get my mini-audit" },
+      p1: { badge: "ONE-TIME", h3: "SEO/GEO Audit", i1: "Full crawlability & indexing review", i2: "Structured data gap analysis", i3: "robots.txt / AI-crawler check", i4: "Prioritized written fix list", i5: "Google positions and an AI-answer test for your key questions", i6: "The fee is credited to your first retainer month if you sign within 14 days", cta: "Start with the audit" },
       p2: { badge: "ONE-TIME · MOST POPULAR", h3: "Launch & Automate", i1: "Everything in the Audit", i2: "We implement every fix directly", i3: "Structured data & genuine FAQ schema", i4: "Google, Bing & Yandex verification", i5: "Search Console + IndexNow automation set up", cta: "Get started" },
       p3: { badge: "MONTHLY", h3: "Growth Retainer", suffix: "/mo", i1: "Ongoing indexing & ranking monitoring", i2: "Monthly reporting (plain-language, not jargon)", i3: "New FAQ/content additions as your business changes", i4: "Directory & local listing upkeep", cta: "Talk to us" }
     },
@@ -956,7 +969,8 @@ var I18N = {
     pricing: {
       h2: "Баалар",
       sub: "Так жана белгилүү пакеттер — натыйжасыз бүдөмүк айлык абонемент жок. Акыркы баа сайттын көлөмүнө жана технологиясына жараша аныкталат.",
-      p1: { badge: "БИР ЖОЛУ", h3: "SEO/GEO аудити", i1: "Краулинг жана индекстелүүнүн толук сереби", i2: "Структураланган маалыматтагы боштуктарды талдоо", i3: "robots.txt / ИИ-краулер текшерүүсү", i4: "Приоритеттештирилген жазуу түрүндөгү оңдоо тизмеси", cta: "Аудиттен баштоо" },
+      free: { h3: "Бекер мини-аудит", d: "Бизнесиңиз үчүн 3 издөө суроосун жана ИИ-жардамчыларга 3 суроону текшерип, бир барактык кыскача жыйынтык жөнөтөбүз. Милдеттенмесиз.", cta: "Мини-аудит алуу" },
+      p1: { badge: "БИР ЖОЛУ", h3: "SEO/GEO аудити", i1: "Краулинг жана индекстелүүнүн толук сереби", i2: "Структураланган маалыматтагы боштуктарды талдоо", i3: "robots.txt / ИИ-краулер текшерүүсү", i4: "Приоритеттештирилген жазуу түрүндөгү оңдоо тизмеси", i5: "Google'дагы позициялар жана негизги суроолор боюнча ИИ жооптору тести", i6: "14 күндүн ичинде абонементке кол койсоңуз, аудиттин баасы биринчи айга эсептелет", cta: "Аудиттен баштоо" },
       p2: { badge: "БИР ЖОЛУ · ЭҢ ПОПУЛЯРДУУ", h3: "Жөнгө салуу жана автоматташтыруу", i1: "Аудиттеги баары", i2: "Ар бир оңдоону өзүбүз жүзөгө ашырабыз", i3: "Структураланган маалымат жана чыныгы FAQ схемасы", i4: "Google, Bing жана Yandex'де текшерүү", i5: "Search Console + IndexNow автоматташтыруусун орнотуу", cta: "Баштоо" },
       p3: { badge: "АЙ САЙЫН", h3: "Өсүү абонементи", suffix: "/ай", i1: "Индекстелүү жана позицияларды үзгүлтүксүз көзөмөлдөө", i2: "Жаргонсуз, жөнөкөй тилде айлык отчёт", i3: "Бизнесиңиз өзгөргөн сайын FAQ'га жаңы суроолорду кошуу", i4: "Каталогдорду жана локалдык тизмелерди колдоо", cta: "Биз менен сүйлөшүңүз" }
     },
