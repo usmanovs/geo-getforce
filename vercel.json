@@ -1,0 +1,124 @@
+{
+  "redirects": [
+    {
+      "source": "/ky",
+      "destination": "/ky/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-bishkek",
+      "destination": "/seo-bishkek/",
+      "permanent": true
+    },
+    {
+      "source": "/ky/seo-bishkek",
+      "destination": "/ky/seo-bishkek/",
+      "permanent": true
+    },
+    {
+      "source": "/en/seo-bishkek",
+      "destination": "/en/seo-bishkek/",
+      "permanent": true
+    },
+    {
+      "source": "/geo-chatgpt",
+      "destination": "/geo-chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/ky/geo-chatgpt",
+      "destination": "/ky/geo-chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/en/geo-chatgpt",
+      "destination": "/en/geo-chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/site-audit",
+      "destination": "/site-audit/",
+      "permanent": true
+    },
+    {
+      "source": "/ky/site-audit",
+      "destination": "/ky/site-audit/",
+      "permanent": true
+    },
+    {
+      "source": "/en/site-audit",
+      "destination": "/en/site-audit/",
+      "permanent": true
+    },
+    {
+      "source": "/scan",
+      "destination": "/scan/",
+      "permanent": true
+    },
+    {
+      "source": "/ky/scan",
+      "destination": "/ky/scan/",
+      "permanent": true
+    },
+    {
+      "source": "/en/scan",
+      "destination": "/en/scan/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/site-not-indexed",
+      "destination": "/guides/site-not-indexed/",
+      "permanent": true
+    },
+    {
+      "source": "/en/guides/site-not-indexed",
+      "destination": "/en/guides/site-not-indexed/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/check-site-geo",
+      "destination": "/guides/check-site-geo/",
+      "permanent": true
+    },
+    {
+      "source": "/en/guides/check-site-geo",
+      "destination": "/en/guides/check-site-geo/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/seo-audit-cost-bishkek",
+      "destination": "/guides/seo-audit-cost-bishkek/",
+      "permanent": true
+    },
+    {
+      "source": "/en/guides/seo-audit-cost-bishkek",
+      "destination": "/en/guides/seo-audit-cost-bishkek/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/seo-small-business-kyrgyzstan",
+      "destination": "/guides/seo-small-business-kyrgyzstan/",
+      "permanent": true
+    },
+    {
+      "source": "/en/guides/seo-small-business-kyrgyzstan",
+      "destination": "/en/guides/seo-small-business-kyrgyzstan/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/en/case-study",
+      "destination": "/en/case-study/",
+      "permanent": true
+    }
+  ]
+}

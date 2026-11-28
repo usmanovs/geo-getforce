@@ -6,10 +6,28 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+let source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 (async () => {
   const browser = await chromium.launch();
+  // Keep the static Russian FAQ structured data identical to the FAQ visible on the page.
+  {
+    const page = await browser.newPage();
+    await page.route('**/*', (route) => {
+      const u = new URL(route.request().url());
+      if (u.hostname === 'local.test' && u.pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: source });
+      return route.abort();
+    });
+    await page.goto('http://local.test/', { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    const ld = await page.evaluate(() => document.getElementById('ld-faq').textContent);
+    const f = path.join(root, 'index.html');
+    let cur = fs.readFileSync(f, 'utf8');
+    cur = cur.replace(/(<script type="application\/ld\+json" id="ld-faq">)[\s\S]*?(<\/script>)/, (m, a, b) => a + '\n' + ld + '\n' + b);
+    fs.writeFileSync(f, cur);
+    source = cur;
+    await page.close();
+  }
   for (const lang of ['ky', 'en']) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.route('**/*', (route) => {
