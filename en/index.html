@@ -800,6 +800,29 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
 .cmp-src{margin-top:8px;font-size:13.5px;color:var(--muted)}
 .cmp-src a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.cmp-grid{grid-template-columns:1fr}}
+
+/* sections inspired by firstsearch */
+.how,.wai,.p30,.apr,.stp{padding-block:56px}
+.how h2,.wai h2,.p30 h2,.apr h2,.stp h2{margin:12px 0 28px}
+.wai h2,.p30 h2{margin-bottom:12px}
+.wai-lead{color:var(--muted);font-size:17px;max-width:44em;margin-bottom:24px}
+.steps3,.wai-grid,.stp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st3,.wai-card,.stp-card{position:relative;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:26px 26px 24px;display:flex;flex-direction:column;gap:8px}
+.st3-n,.wai-n{width:34px;height:34px;border-radius:50%;background:var(--cta);color:var(--on-cta);font-weight:800;display:grid;place-items:center;margin-bottom:4px}
+.st3 h3,.wai-card h3,.stp-card h3{font-size:20px}
+.st3 p,.wai-card p,.stp-card p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.st3 ul,.p30-col ul,.apr-col ul{list-style:none;padding:0;display:grid;gap:9px;margin-top:8px}
+.st3 li,.p30-col li,.apr-col li{display:flex;gap:9px;font-size:15px;line-height:1.45}
+.st3 li svg,.p30-col li svg,.apr-col li svg{width:17px;height:17px;color:var(--brand);flex:none;margin-top:3px}
+.stp-card .btn{margin-top:auto;align-self:flex-start}
+.p30-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.p30-col,.apr-col{background:var(--surface);border-radius:18px;box-shadow:var(--shadow-sm);padding:20px 22px}
+.p30-col b,.apr-col b{display:block;font-size:16px;margin-bottom:6px}
+.apr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.apr-us{box-shadow:0 0 0 2px var(--cta),var(--shadow-sm)}
+.apr-us li svg{color:var(--good)}
+@media (max-width:900px){.steps3,.wai-grid,.stp-grid,.apr-grid{grid-template-columns:1fr}.p30-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.p30-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -971,6 +994,16 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
     </div>
   </section>
 
+  <section class="how wrap reveal" id="how">
+    <span class="eyebrow" data-i18n="how.eye">How it works</span>
+    <h2 data-i18n="how.h2">Three steps from diagnosis to growth</h2>
+    <div class="steps3">
+      <article class="st3 reveal"><span class="st3-n">1</span><h3 data-i18n="how.s1_t">Diagnosis</h3><p data-i18n="how.s1_d">We check indexing, AI-crawler access, structured data and positions. You start with the free check and mini-audit.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s1_b1">Indexing and technical error check</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s1_b2">AI-crawler access and markup</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s1_b3">Google positions and AI-answer test</span></li></ul></article>
+      <article class="st3 reveal"><span class="st3-n">2</span><h3 data-i18n="how.s2_t">Fixes</h3><p data-i18n="how.s2_d">We make the fixes ourselves and build pages around real customer questions in an answer-first format.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s2_b1">Fixing site errors and duplicates</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s2_b2">Pages for customer questions</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s2_b3">Verification in Google, Bing and Yandex</span></li></ul></article>
+      <article class="st3 reveal"><span class="st3-n">3</span><h3 data-i18n="how.s3_t">Growth</h3><p data-i18n="how.s3_d">We monitor indexing and AI answers, send a plain-language report and work on mentions on other sites.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s3_b1">Monthly report without jargon</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s3_b2">Indexing and ranking monitoring</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="how.s3_b3">Listings, directories and links without tricks</span></li></ul></article>
+    </div>
+  </section>
+
   <section class="case2 wrap reveal">
     <div class="case2-box">
       <div class="case2-head">
@@ -1048,6 +1081,41 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
       <a href="/en/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="more.geo">GEO: how to get into ChatGPT answers →</a>
       <a href="/en/site-audit/" data-slug="site-audit" data-i18n="more.audit">SEO/GEO website audit for $299 →</a>
     </p>
+  </section>
+
+  <section class="wai wrap reveal" id="ai-factors">
+    <span class="eyebrow" data-i18n="wai.eye">GEO</span>
+    <h2 data-i18n="wai.h2">What AI assistants weigh when choosing sources</h2>
+    <p class="wai-lead" data-i18n="wai.lead">This is a working model we apply: assistants do not disclose exact rules, so it is a guideline, not a guarantee.</p>
+    <div class="wai-grid">
+      <div class="wai-card reveal"><span class="wai-n">1</span><h3 data-i18n="wai.c1_t">Consensus</h3><p data-i18n="wai.c1_d">Several independent sources write about you and describe you the same way: your site, listings, directories.</p></div>
+      <div class="wai-card reveal"><span class="wai-n">2</span><h3 data-i18n="wai.c2_t">Freshness</h3><p data-i18n="wai.c2_d">Pages are kept up to date and carry dates and current facts.</p></div>
+      <div class="wai-card reveal"><span class="wai-n">3</span><h3 data-i18n="wai.c3_t">Trust</h3><p data-i18n="wai.c3_d">Real people, sources and links from other sites: what normal SEO builds.</p></div>
+    </div>
+    <p class="more-links"><a href="/en/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="wai.l1">GEO: how to get into ChatGPT answers →</a><a href="/en/guides/check-site-geo/" data-slug="guides/check-site-geo" data-only="ru en" data-i18n="wai.l2">How to check a site for GEO →</a></p>
+  </section>
+
+  <section class="p30 wrap reveal" id="plan30">
+    <span class="eyebrow" data-i18n="p30.eye">Example</span>
+    <h2 data-i18n="p30.h2">What the first 30 days can look like</h2>
+    <p class="wai-lead" data-i18n="p30.lead">An example plan for a small site. Scope and timing depend on site size and the diagnosis results.</p>
+    <div class="p30-grid">
+      <div class="p30-col reveal"><b data-i18n="p30.w1">Week 1 · Diagnosis</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w1_1">Indexing and error check</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w1_2">AI-crawler access</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w1_3">Baseline: positions and AI answers</span></li></ul></div>
+      <div class="p30-col reveal"><b data-i18n="p30.w2">Week 2 · Foundation</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w2_1">Fixing errors and duplicates</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w2_2">Structured data</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w2_3">Verification in Google, Bing and Yandex</span></li></ul></div>
+      <div class="p30-col reveal"><b data-i18n="p30.w3">Week 3 · Pages</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w3_1">A map of customer questions</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w3_2">First answer-first pages</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w3_3">Internal links</span></li></ul></div>
+      <div class="p30-col reveal"><b data-i18n="p30.w4">Week 4 · Report</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w4_1">Map listing and directories</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w4_2">First plain-language report</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="p30.w4_3">Plan for the next month</span></li></ul></div>
+    </div>
+  </section>
+
+  <section class="apr wrap reveal" id="approaches">
+    <span class="eyebrow" data-i18n="apr.eye">Comparison</span>
+    <h2 data-i18n="apr.h2">Three ways to approach SEO</h2>
+    <div class="apr-grid">
+      <div class="apr-col reveal"><b data-i18n="apr.a_t">Do it yourself</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.a_1">You learn the tools and the terms</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.a_2">You make the fixes yourself</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.a_3">Cheaper in money, costlier in time</span></li></ul></div>
+      <div class="apr-col reveal"><b data-i18n="apr.b_t">A typical agency</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.b_1">A wider scope: often content and links</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.b_2">A higher price (see the comparison in the pricing section)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.b_3">Reports and timing depend on the agency</span></li></ul></div>
+      <div class="apr-col apr-us reveal"><b data-i18n="apr.c_t">GetForce</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.c_1">Technical SEO and GEO in one package</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.c_2">We make the fixes ourselves</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span data-i18n="apr.c_3">Fixed prices and plain-language reports</span></li></ul></div>
+    </div>
+    <p class="cmp-note" data-i18n="apr.note">Each way suits a different situation: if you have time and a developer, start with the free check and fix what it finds yourself.</p>
   </section>
 
   <section class="guarantee wrap">
@@ -1175,6 +1243,16 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
           <p data-i18n="faq.q6.a">No reputable SEO provider can guarantee a specific ranking position — search engines don't sell that. What we do guarantee is removing technical blockers (crawl errors, indexing bugs, missing schema) and setting up the monitoring to prove it, with documented before/after evidence like we show above.</p>
         </details>
       </div>
+    </div>
+  </section>
+
+  <section class="stp wrap reveal" id="steps">
+    <span class="eyebrow" data-i18n="stp.eye">Easy start</span>
+    <h2 data-i18n="stp.h2">Three steps to get started</h2>
+    <div class="stp-grid">
+      <div class="stp-card reveal"><span class="st3-n">1</span><h3 data-i18n="stp.s1_t">Check your site</h3><p data-i18n="stp.s1_d">The free scanner: 60 seconds, no sign-up.</p><a class="btn ghost" href="#scan" data-i18n="stp.s1_b">Run the check</a></div>
+      <div class="stp-card reveal"><span class="st3-n">2</span><h3 data-i18n="stp.s2_t">Get a mini-audit</h3><p data-i18n="stp.s2_d">Three searches and three AI-assistant questions, with a one-page summary. Free.</p><a class="btn ghost" href="https://wa.me/996700264555?text=Hi!%20I%27d%20like%20the%20free%20SEO%2FGEO%20mini-audit." data-i18n="stp.s2_b">Get my mini-audit</a></div>
+      <div class="stp-card reveal"><span class="st3-n">3</span><h3 data-i18n="stp.s3_t">Choose a package</h3><p data-i18n="stp.s3_d">An audit, implementation or a retainer: prices below.</p><a class="btn primary" href="#pricing" data-i18n="stp.s3_b">See prices</a></div>
     </div>
   </section>
 
@@ -1356,6 +1434,11 @@ var I18N = {
       ni1: "Paid ads", ni2: "Social media", ni3: "Photos & visuals", ni4: "Web development"
     },
     bar: { t: "Free website check in 60 seconds", d: "Meta tags, structured data, sitemap and AI-crawler access", cta: "Check my site" },
+    how: { eye: "How it works", h2: "Three steps from diagnosis to growth", s1_t: "Diagnosis", s1_d: "We check indexing, AI-crawler access, structured data and positions. You start with the free check and mini-audit.", s1_b1: "Indexing and technical error check", s1_b2: "AI-crawler access and markup", s1_b3: "Google positions and AI-answer test", s2_t: "Fixes", s2_d: "We make the fixes ourselves and build pages around real customer questions in an answer-first format.", s2_b1: "Fixing site errors and duplicates", s2_b2: "Pages for customer questions", s2_b3: "Verification in Google, Bing and Yandex", s3_t: "Growth", s3_d: "We monitor indexing and AI answers, send a plain-language report and work on mentions on other sites.", s3_b1: "Monthly report without jargon", s3_b2: "Indexing and ranking monitoring", s3_b3: "Listings, directories and links without tricks" },
+    wai: { eye: "GEO", h2: "What AI assistants weigh when choosing sources", lead: "This is a working model we apply: assistants do not disclose exact rules, so it is a guideline, not a guarantee.", c1_t: "Consensus", c1_d: "Several independent sources write about you and describe you the same way: your site, listings, directories.", c2_t: "Freshness", c2_d: "Pages are kept up to date and carry dates and current facts.", c3_t: "Trust", c3_d: "Real people, sources and links from other sites: what normal SEO builds.", l1: "GEO: how to get into ChatGPT answers →", l2: "How to check a site for GEO →" },
+    p30: { eye: "Example", h2: "What the first 30 days can look like", lead: "An example plan for a small site. Scope and timing depend on site size and the diagnosis results.", w1: "Week 1 · Diagnosis", w1_1: "Indexing and error check", w1_2: "AI-crawler access", w1_3: "Baseline: positions and AI answers", w2: "Week 2 · Foundation", w2_1: "Fixing errors and duplicates", w2_2: "Structured data", w2_3: "Verification in Google, Bing and Yandex", w3: "Week 3 · Pages", w3_1: "A map of customer questions", w3_2: "First answer-first pages", w3_3: "Internal links", w4: "Week 4 · Report", w4_1: "Map listing and directories", w4_2: "First plain-language report", w4_3: "Plan for the next month" },
+    apr: { eye: "Comparison", h2: "Three ways to approach SEO", a_t: "Do it yourself", a_1: "You learn the tools and the terms", a_2: "You make the fixes yourself", a_3: "Cheaper in money, costlier in time", b_t: "A typical agency", b_1: "A wider scope: often content and links", b_2: "A higher price (see the comparison in the pricing section)", b_3: "Reports and timing depend on the agency", c_t: "GetForce", c_1: "Technical SEO and GEO in one package", c_2: "We make the fixes ourselves", c_3: "Fixed prices and plain-language reports", note: "Each way suits a different situation: if you have time and a developer, start with the free check and fix what it finds yourself." },
+    stp: { eye: "Easy start", h2: "Three steps to get started", s1_t: "Check your site", s1_d: "The free scanner: 60 seconds, no sign-up.", s1_b: "Run the check", s2_t: "Get a mini-audit", s2_d: "Three searches and three AI-assistant questions, with a one-page summary. Free.", s2_b: "Get my mini-audit", s3_t: "Choose a package", s3_d: "An audit, implementation or a retainer: prices below.", s3_b: "See prices" },
     live: { eyebrow: "Not a picture", h2: "The scanner is checking our site right now", p: "These results come from a real request to the scanner at the moment you open the page. It will check your site the same way.", cta: "Check my site", wait: "Waiting for this block to appear on screen…", score: "Score" },
     cmp: { h3: "How this compares with agency prices", us_l: "GetForce Growth Retainer", us_s: "per month: monitoring, reports, markup and listings upkeep", eu_l: "Typical agency retainer in Europe (small and mid-size business)", eu_s: "per month, according to public price reviews", note: "This is a guideline, not the price list of a specific agency. Compare what is included: agencies often include content and links in the price, ours covers technical SEO and GEO, monitoring and reports.", src: "Sources:" },
     pricing: {
@@ -1548,6 +1631,11 @@ var I18N = {
       ni1: "Акы төлөнүүчү жарнама", ni2: "Социалдык тармактар", ni3: "Сүрөт жана визуалдар", ni4: "Веб-иштеп чыгуу"
     },
     bar: { t: "Сайтты 60 секундда бекер текшерүү", d: "Мета-тегдер, структураланган маалымат, sitemap жана ИИ-краулерлерге жеткиликтүүлүк", cta: "Сайтты текшерүү" },
+    how: { eye: "Кантип иштейт", h2: "Диагностикадан өсүүгө чейин үч кадам", s1_t: "Диагностика", s1_d: "Индекстөөнү, ИИ-краулерлерге жеткиликтүүлүктү, структураланган маалыматты жана позицияларды текшеребиз. Башы — бекер текшерүү жана мини-аудит.", s1_b1: "Индекстөөнү жана техникалык каталарды текшерүү", s1_b2: "ИИ-краулерлерге жеткиликтүүлүк жана белгилөө", s1_b3: "Google’дагы позициялар жана ИИ жооптору тести", s2_t: "Оңдоо", s2_d: "Оңдоолорду өзүбүз киргизебиз жана кардарлардын чыныгы суроолоруна «жооп биринчи» форматында беттерди жасайбыз.", s2_b1: "Сайттагы каталарды жана кайталоолорду оңдоо", s2_b2: "Кардарлардын суроолоруна беттер", s2_b3: "Google, Bing жана Яндексте ырастоо", s3_t: "Өсүү", s3_d: "Индекстөөнү жана ИИ жоопторун көзөмөлдөйбүз, жөнөкөй тилде отчёт жөнөтөбүз жана башка сайттардагы эскерүүлөр боюнча иштейбиз.", s3_b1: "Жаргонсуз ай сайынкы отчёт", s3_b2: "Индекстөөнү жана позицияларды көзөмөлдөө", s3_b3: "Карточкалар, каталогдор жана шилтемелер, алдамчылыксыз" },
+    wai: { eye: "GEO", h2: "ИИ-жардамчылар булактарды тандоодо эмнени эске алат", lead: "Бул биз колдонгон иштөөчү модель: жардамчылар так эрежелерин ачыкка чыгарышпайт, ошондуктан бул багыт, кепилдик эмес.", c1_t: "Макулдашуу", c1_d: "Өз алдынча бир нече булак сиз тууралуу бирдей жазат: сайт, карточкалар, каталогдор.", c2_t: "Жаңылык", c2_d: "Беттер жаңыртылып турат, даталар жана актуалдуу фактылар бар.", c3_t: "Ишеним", c3_d: "Чыныгы адамдар, булактар жана башка сайттардан шилтемелер: кадимки SEO курган нерсе.", l1: "GEO: ChatGPT’те алдыга чыгаруу →", l2: "" },
+    p30: { eye: "Мисал", h2: "Алгачкы 30 күн кандай болушу мүмкүн", lead: "Чакан сайт үчүн план мисалы. Курамы жана мөөнөттөрү сайттын көлөмүнө жана диагностиканын жыйынтыгына жараша.", w1: "1-жума · Диагностика", w1_1: "Индекстөөнү жана каталарды текшерүү", w1_2: "ИИ-краулерлерге жеткиликтүүлүк", w1_3: "Баштапкы өлчөөлөр: позициялар жана ИИ жооптору", w2: "2-жума · Негиз", w2_1: "Каталарды жана кайталоолорду оңдоо", w2_2: "Структураланган маалымат", w2_3: "Google, Bing жана Яндексте ырастоо", w3: "3-жума · Беттер", w3_1: "Кардарлардын суроолорунун картасы", w3_2: "Алгачкы «жооп биринчи» беттер", w3_3: "Ички шилтемелер", w4: "4-жума · Отчёт", w4_1: "Картадагы карточка жана каталогдор", w4_2: "Жөнөкөй тилде биринчи отчёт", w4_3: "Кийинки айга план" },
+    apr: { eye: "Салыштыруу", h2: "SEO менен алектенүүнүн үч жолу", a_t: "Өзүңүз", a_1: "Куралдарды жана терминдерди өзүңүз түшүнөсүз", a_2: "Оңдоолорду өзүңүз киргизесиз", a_3: "Акчага арзаныраак, убакытка кымбатыраак", b_t: "Типтүү агенттик", b_1: "Кеңири иштер: көбүнчө контент жана шилтемелер", b_2: "Баасы жогорураак (баа бөлүмүндөгү салыштырууну караңыз)", b_3: "Отчёттор жана мөөнөттөр агенттикке жараша", c_t: "GetForce", c_1: "Бир пакетте техникалык SEO жана GEO", c_2: "Оңдоолорду өзүбүз киргизебиз", c_3: "Туруктуу баалар жана жөнөкөй тилде отчёттор", note: "Ар бир жол өз кырдаалына ылайыктуу: убактыңыз жана иштеп чыгуучуңуз болсо, бекер текшерүүдөн баштап, табылганды өзүңүз оңдоңуз." },
+    stp: { eye: "Жөнөкөй башталыш", h2: "Баштоо үчүн үч кадам", s1_t: "Сайтты текшериңиз", s1_d: "Бекер сканер: 60 секунд, каттоосуз.", s1_b: "Текшерүүнү иштетүү", s2_t: "Мини-аудит алыңыз", s2_d: "3 издөө суроосу жана ИИ-жардамчыларга 3 суроо, бир барактык жыйынтык. Бекер.", s2_b: "Мини-аудит алуу", s3_t: "Пакетти тандаңыз", s3_d: "Аудит, ишке ашыруу же абонемент: баалар төмөндө.", s3_b: "Баалар" },
     live: { eyebrow: "Бул сүрөт эмес", h2: "Сканер азыр биздин сайтты текшерип жатат", p: "Бул жыйынтыктар бет ачылган учурда сканерге жасалган чыныгы суроодон алынган. Сиздин сайтты да ушундай текшерет.", cta: "Сайтымды текшерүү", wait: "Блок экранда көрүнгөнчө күтөбүз…", score: "Баа" },
     cmp: { h3: "Бул агенттиктердин баалары менен кантип салыштырылат", us_l: "GetForce өсүү абонементи", us_s: "айына: көзөмөл, отчёттор, белгилөө жана карточкаларды колдоо", eu_l: "Европадагы агенттиктин типтүү абонементи (чакан жана орто бизнес)", eu_s: "айына, ачык баа обзорлоруна ылайык", note: "Бул багыт, белгилүү агенттиктин прайсы эмес. Эмнелер кирерин салыштырыңыз: агенттиктерде баага көбүнчө контент жана шилтемелер кирет, бизде — техникалык SEO жана GEO, көзөмөл жана отчёттор.", src: "Булактар:" },
     pricing: {
