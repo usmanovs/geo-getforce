@@ -680,6 +680,9 @@ main > section.hero::after{-webkit-mask-image:radial-gradient(ellipse 44% 48% at
 .demo-pane[data-pane="chatgpt"]{align-self:stretch;display:flex;flex-direction:column}
 .demo-pane[data-pane="chatgpt"] .c-box{margin-top:auto}
 .demo-pane[data-pane="chatgpt"] .you-line{margin-bottom:10px}
+
+img.testi-av{width:64px;height:64px;object-fit:cover;object-position:50% 18%;background:var(--ink)}
+.testi-av{width:64px;height:64px}
 </style>
 </head>
 <body>
@@ -856,10 +859,10 @@ main > section.hero::after{-webkit-mask-image:radial-gradient(ellipse 44% 48% at
     <h2 data-i18n="testi.h2">Что говорят клиенты</h2>
     <figure class="testi-card">
       <div class="testi-who">
-        <div class="testi-av" aria-hidden="true">NL</div>
+        <img class="testi-av" src="/clients/cameron-niakan.jpg" width="64" height="64" alt="Cameron Niakan" loading="lazy" decoding="async">
         <div>
-          <b>Niakan Law</b>
-          <span data-i18n="testi.role">Юридическая фирма · Мэриленд, США</span>
+          <b>Cameron Niakan</b>
+          <span data-i18n="testi.role">Niakan Law · юридическая фирма, Мэриленд, США</span>
           <i class="testi-tag" data-i18n="testi.tag">Проект: Legal Fee Audit · SEO</i>
         </div>
       </div>
@@ -1298,7 +1301,7 @@ var I18N = {
         lang_yes: "{v}", lang_no: "Missing"
       }
     },
-    testi: { eyebrow: "Reviews", h2: "What our clients say", role: "Law firm · Maryland, USA", tag: "Project: Legal Fee Audit · SEO", tr: "", note: "Review written by the client." },
+    testi: { eyebrow: "Reviews", h2: "What our clients say", role: "Niakan Law · law firm, Maryland, USA", tag: "Project: Legal Fee Audit · SEO", tr: "", note: "Review written by the client." },
     case2: {
       eyebrow: "A second, independent case",
       h2: "LegalFeeAudit: launched Monday — already on Google's first page",
@@ -1486,7 +1489,7 @@ var I18N = {
         lang_yes: "{v}", lang_no: "Жок"
       }
     },
-    testi: { eyebrow: "Пикирлер", h2: "Кардарлар эмне дейт", role: "Юридикалык фирма · Мэриленд, АКШ", tag: "Долбоор: Legal Fee Audit · SEO", tr: "«Сейитбек Legal Fee Audit’тин Google’дагы көрүнүүсүн жакшыртууга жардам берди. Биз чогуу иштегенден кийин сайтыбыз кээ бир тиешелүү издөөлөр боюнча Google’дун экинчи же үчүнчү барагында чыга баштады. Өлчөнүүчү жылыштарды көрүү жана биздин кызматтарды издеген көбүрөөк адамдар бизди таба аларын билүү сонун болду. Сейитбекти SEO боюнча практикалык жардам издеген ар бир бизнес ээсине сунуштайм.»", note: "Пикирди кардар англис тилинде жазган (түп нускасы жогоруда); котормо ыңгайлуулук үчүн берилди." },
+    testi: { eyebrow: "Пикирлер", h2: "Кардарлар эмне дейт", role: "Niakan Law · юридикалык фирма, Мэриленд, АКШ", tag: "Долбоор: Legal Fee Audit · SEO", tr: "«Сейитбек Legal Fee Audit’тин Google’дагы көрүнүүсүн жакшыртууга жардам берди. Биз чогуу иштегенден кийин сайтыбыз кээ бир тиешелүү издөөлөр боюнча Google’дун экинчи же үчүнчү барагында чыга баштады. Өлчөнүүчү жылыштарды көрүү жана биздин кызматтарды издеген көбүрөөк адамдар бизди таба аларын билүү сонун болду. Сейитбекти SEO боюнча практикалык жардам издеген ар бир бизнес ээсине сунуштайм.»", note: "Пикирди кардар англис тилинде жазган (түп нускасы жогоруда); котормо ыңгайлуулук үчүн берилди." },
     case2: {
       eyebrow: "Экинчи, көз карандысыз кейс",
       h2: "LegalFeeAudit: дүйшөмбүдө иштеп чыккан — Google'дун биринчи барагында эле",
