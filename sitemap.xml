@@ -1,7 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://seo.getforce.org/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/ky/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/en/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/seo-bishkek/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/seo-bishkek/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/ky/seo-bishkek/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/seo-bishkek/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/en/seo-bishkek/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/seo-bishkek/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/seo-bishkek/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/geo-chatgpt/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/geo-chatgpt/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/ky/geo-chatgpt/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/geo-chatgpt/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/en/geo-chatgpt/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/geo-chatgpt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/geo-chatgpt/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/site-audit/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/site-audit/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/ky/site-audit/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/site-audit/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/en/site-audit/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/site-audit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/site-audit/"/>
   </url>
 </urlset>

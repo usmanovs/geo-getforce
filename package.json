@@ -1,4 +1,9 @@
 {
   "name": "geo-getforce",
-  "private": true
+  "private": true,
+  "scripts": {
+    "build:lang": "node tools/build-lang.cjs",
+    "build:pages": "node tools/build-pages.cjs",
+    "build": "node tools/build-lang.cjs && node tools/build-pages.cjs"
+  }
 }

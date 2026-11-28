@@ -6,12 +6,16 @@
 <title id="t-title">GetForce SEO — SEO и GEO для бизнеса</title>
 <meta id="m-desc" name="description" content="Техническое SEO и GEO для бизнеса: индексация в Google, Bing, Yandex и цитирование в ChatGPT и Claude. Проверено на своём сайте.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://seo.getforce.org/">
+<link rel="canonical" href="https://seo.getforce.org/" id="canon">
+<link rel="alternate" hreflang="ru" href="https://seo.getforce.org/">
+<link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/">
+<link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/">
 
 <meta id="og-title" property="og:title" content="GetForce SEO — Чтобы вас нашли в Google. И в ChatGPT.">
 <meta id="og-desc" property="og:description" content="Техническое SEO и GEO для бизнеса. Сначала мы проверили всё на себе — вот реальные результаты.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://seo.getforce.org/">
+<meta property="og:url" content="https://seo.getforce.org/" id="og-url">
 <meta property="og:image" content="https://getforce.org/og-image.png">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -148,9 +152,10 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .nav-links{display:flex;gap:26px;font-weight:500;font-size:15px;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
 .header-right{display:flex;align-items:center;gap:10px}
+.langs a{display:block;text-decoration:none;line-height:1.2}
 .langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--surface)}
-.langs button{background:transparent;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:13px;padding:5px 10px;border-radius:99px;cursor:pointer}
-.langs button.active{background:var(--ink);color:var(--bg)}
+.langs button,.langs a{background:transparent;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:13px;padding:5px 10px;border-radius:99px;cursor:pointer}
+.langs button.active,.langs a.active{background:var(--ink);color:var(--bg)}
 .theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
 .theme-toggle svg{width:18px;height:18px}
@@ -419,8 +424,8 @@ header.site .wrap{padding-block:18px;max-width:1240px}
 .brand small{color:var(--brand);font-weight:800;font-size:18px;margin-left:0}
 .nav-links a{font-weight:600}
 .langs{border:0;background:var(--surface-2);border-radius:10px;padding:4px}
-.langs button{border-radius:8px;font-weight:700}
-.langs button.active{background:var(--ink);color:var(--bg);box-shadow:0 1px 3px rgba(12,20,51,.2)}
+.langs button,.langs a{border-radius:8px;font-weight:700}
+.langs button.active,.langs a.active{background:var(--ink);color:var(--bg);box-shadow:0 1px 3px rgba(12,20,51,.2)}
 .theme-toggle,.admin-link{border:0;background:var(--surface-2);box-shadow:none}
 
 /* buttons: amber is the primary action */
@@ -607,6 +612,10 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 .testi-note{color:var(--muted);font-size:13px;order:5}
 :root[data-current-lang="en"] .testi-tr{display:none}
 @media (max-width:780px){.testi-card{padding:24px 20px}}
+
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:15px}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--brand)}
 </style>
 </head>
 <body>
@@ -621,9 +630,9 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
     </nav>
     <div class="header-right">
       <div class="langs" role="group" aria-label="Language">
-        <button type="button" data-lang="ru" class="active">RU</button>
-        <button type="button" data-lang="ky">KY</button>
-        <button type="button" data-lang="en">EN</button>
+        <a href="/" data-lang="ru" hreflang="ru" class="active">RU</a>
+        <a href="/ky/" data-lang="ky" hreflang="ky">KY</a>
+        <a href="/en/" data-lang="en" hreflang="en">EN</a>
       </div>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false" title="Light / dark">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
@@ -962,6 +971,11 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
     <div><span data-i18n="footer.by">GetForce SEO — услуга от</span> <a href="https://getforce.org/">GetForce</a></div>
     <div><a href="mailto:info@getforce.org">info@getforce.org</a> · <a href="https://wa.me/996700264555">WhatsApp</a></div>
   </div>
+  <div class="wrap foot-links">
+    <a href="/seo-bishkek/" data-slug="seo-bishkek" data-i18n="footer.s1">SEO в Бишкеке</a>
+    <a href="/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="footer.s2">GEO: продвижение в ChatGPT</a>
+    <a href="/site-audit/" data-slug="site-audit" data-i18n="footer.s3">Аудит сайта</a>
+  </div>
 </footer>
 <div class="conv-bar" id="conv-bar" role="complementary">
   <div class="cb-text"><b data-i18n="bar.t">Бесплатная проверка сайта за 60 секунд</b><span data-i18n="bar.d">Мета-теги, разметка, sitemap и доступ для ИИ-краулеров</span></div>
@@ -1225,7 +1239,7 @@ var I18N = {
       cap1: "Query “legal fee audit” — the site appears on page 1 twice",
       cap2: "A specific topic query — also page 1, next to state government sites"
     },
-    footer: { by: "GetForce SEO — a service by" },
+    footer: { by: "GetForce SEO — a service by", s1: "SEO in Bishkek", s2: "GEO: getting into ChatGPT answers", s3: "Website audit" },
     meta: {
       title: "GetForce SEO — SEO & GEO for Businesses",
       desc: "Technical SEO & GEO for businesses: indexed by Google, Bing, Yandex, cited by ChatGPT. Proven on our own site first.",
@@ -1412,7 +1426,7 @@ var I18N = {
       cap1: "«legal fee audit» суроосу — сайт биринчи баракта эки жолу көрүнөт",
       cap2: "Так теманы боюнча суроо — ал да биринчи барак, штаттын мамлекеттик сайттарынын жанында"
     },
-    footer: { by: "GetForce SEO — GetForce'тун кызматы" },
+    footer: { by: "GetForce SEO — GetForce'тун кызматы", s1: "SEO Бишкекте", s2: "GEO: ChatGPT’те алдыга чыгаруу", s3: "Сайтты аудит кылуу" },
     meta: {
       title: "GetForce SEO — Бизнес үчүн SEO жана GEO",
       desc: "Бизнес үчүн техникалык SEO жана GEO: Google, Bing, Yandex индекстелүү, ChatGPT цитата. Өз сайтта текшерилген.",
@@ -1442,7 +1456,7 @@ var I18N = {
   }
 
   function applyLang(lang) {
-    document.querySelectorAll('.langs button').forEach(function(b) {
+    document.querySelectorAll('.langs a').forEach(function(b) {
       b.classList.toggle('active', b.getAttribute('data-lang') === lang);
     });
 
@@ -1467,6 +1481,9 @@ var I18N = {
         var v = getDeep(dict, el.getAttribute('data-i18n-ph'));
         if (v != null) el.setAttribute('placeholder', v);
       });
+      var canonUrl = 'https://seo.getforce.org' + (lang === 'ky' ? '/ky/' : '/en/');
+      document.getElementById('canon').setAttribute('href', canonUrl);
+      document.getElementById('og-url').setAttribute('content', canonUrl);
       document.getElementById('t-title').textContent = dict.meta.title;
       document.getElementById('m-desc').setAttribute('content', dict.meta.desc);
       document.getElementById('og-title').setAttribute('content', dict.meta.ogTitle);
@@ -1481,17 +1498,20 @@ var I18N = {
     }
 
     document.documentElement.setAttribute('data-current-lang', lang);
-    try { localStorage.setItem('seo_getforce_lang', lang); } catch (e) {}
   }
 
-  document.querySelectorAll('.langs button').forEach(function(b) {
-    b.addEventListener('click', function() { applyLang(b.getAttribute('data-lang')); });
-  });
-
-  var saved = null;
-  try { saved = localStorage.getItem('seo_getforce_lang'); } catch (e) {}
-  if (saved && saved !== 'ru') applyLang(saved);
+  /* The URL decides the language: / is Russian, /ky/ Kyrgyz, /en/ English. */
+  var pathLang = /^\/ky(\/|$)/.test(location.pathname) ? 'ky' : /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'ru';
+  var PREFIX = { ru: '', ky: '/ky', en: '/en' }[pathLang];
+  if (pathLang !== 'ru') applyLang(pathLang);
   else document.documentElement.setAttribute('data-current-lang', 'ru');
+  document.querySelectorAll('.langs a').forEach(function(a) {
+    a.classList.toggle('active', a.getAttribute('data-lang') === pathLang);
+  });
+  document.querySelectorAll('a[data-slug]').forEach(function(a) {
+    a.setAttribute('href', PREFIX + '/' + a.getAttribute('data-slug') + '/');
+  });
+  var brand = document.querySelector('a.brand'); if (brand) brand.setAttribute('href', PREFIX + '/');
 
   window.__getScanDict = function() {
     var lang = document.documentElement.getAttribute('data-current-lang') || 'ru';
