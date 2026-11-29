@@ -66,10 +66,25 @@ header.top h1{font-size:15px;flex:1;min-width:160px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 
 /* Client picker */
-.client-bar{padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.client-bar label{font-size:13px;color:var(--muted);font-weight:700}
-.client-bar select{flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card2)}
-.client-bar .site{color:var(--accent);font-size:13px;font-weight:600}
+.client-bar{padding:18px;margin-bottom:18px}
+.client-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.client-head h2{font-size:14px;letter-spacing:.02em}
+.client-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.client-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);cursor:pointer;text-align:left;transition:border-color .15s,transform .15s,box-shadow .15s}
+.client-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.client-card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+.client-card .av{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--display);font-weight:700;font-size:16px}
+.client-card .nm{font-weight:700;line-height:1.25;display:block}
+.client-card .sub{font-size:12.5px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.client-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.client-actions .site{color:var(--accent);font-size:13px;font-weight:600;margin-right:auto}
+.client-actions .cur{font-weight:700}
+dialog.cdlg{border:1px solid var(--line2);border-radius:18px;background:var(--card);color:var(--text);padding:24px;width:min(420px,92vw);box-shadow:var(--shadow)}
+dialog.cdlg::backdrop{background:rgba(9,14,36,.55);backdrop-filter:blur(3px)}
+dialog.cdlg h3{font-size:16px;margin-bottom:16px}
+dialog.cdlg label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+dialog.cdlg input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card2)}
+dialog.cdlg .row{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 
 /* Section tabs */
 .tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px}
@@ -215,12 +230,24 @@ body{transition:background-color .2s,color .2s}
 
   <div class="page wrap">
     <div class="panel client-bar">
-      <label for="client-select">Client</label>
-      <select id="client-select"></select>
-      <a class="site hide" id="client-site" target="_blank" rel="noopener noreferrer"></a>
-      <button class="btn small" id="add-client-btn">+ Add client</button>
-      <button class="btn small danger" id="delete-client-btn">Delete client</button>
+      <div class="client-head"><h2>Clients</h2><button class="btn small primary" id="add-client-btn">+ Add client</button></div>
+      <div class="client-list" id="client-list"></div>
+      <div class="client-actions hide" id="client-actions">
+        <span class="cur" id="client-cur"></span>
+        <a class="site hide" id="client-site" target="_blank" rel="noopener noreferrer"></a>
+        <button class="btn small danger" id="delete-client-btn">Delete client</button>
+      </div>
     </div>
+    <dialog class="cdlg" id="client-dlg">
+      <form method="dialog" id="client-form">
+        <h3>New client</h3>
+        <label for="cd-name">Client name</label>
+        <input id="cd-name" required maxlength="80" autocomplete="off" placeholder="e.g. Jannat Hotel">
+        <label for="cd-url">Website (optional)</label>
+        <input id="cd-url" type="url" placeholder="https://">
+        <div class="row"><button type="button" class="btn" id="cd-cancel">Cancel</button><button class="btn primary" type="submit">Add client</button></div>
+      </form>
+    </dialog>
 
     <div class="empty hide" id="no-client">
       <p>No clients yet. Add the first client to build their plan.</p>
@@ -338,21 +365,26 @@ $('signout-btn').addEventListener('click', async () => {
 const currentClient = () => state.clients.find((c) => c.id === state.clientId) || null;
 
 function renderClients() {
-  const select = $('client-select');
-  select.innerHTML = state.clients.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
-  select.value = state.clientId ?? '';
-  select.disabled = state.clients.length === 0;
-  $('delete-client-btn').disabled = !state.clientId;
+  const list = $('client-list');
+  list.innerHTML = state.clients.map((c) => {
+    const host = c.website_url ? c.website_url.replace(/^https?:\/\//i, '').replace(/\/$/, '') : 'No website yet';
+    return `<button type="button" class="client-card" data-id="${c.id}" aria-pressed="${c.id === state.clientId}"><span class="av">${escapeHtml((c.name.trim()[0] || '?').toUpperCase())}</span><span><span class="nm">${escapeHtml(c.name)}</span><span class="sub">${escapeHtml(host)}</span></span></button>`;
+  }).join('');
   const client = currentClient();
+  show($('client-actions'), !!client);
+  $('client-cur').textContent = client ? `Plan for ${client.name}` : '';
+  $('delete-client-btn').disabled = !state.clientId;
   const site = $('client-site');
   const url = client?.website_url && /^https?:\/\//i.test(client.website_url) ? client.website_url : null;
   show(site, !!url);
   if (url) { site.href = url; site.textContent = url.replace(/^https?:\/\//i, '').replace(/\/$/, ''); }
 }
 
-$('client-select').addEventListener('change', async (e) => {
+$('client-list').addEventListener('click', async (e) => {
+  const card = e.target.closest('.client-card');
+  if (!card || card.dataset.id === state.clientId) return;
   await flushSaves();
-  state.clientId = e.target.value;
+  state.clientId = card.dataset.id;
   state.categoryId = null;
   state.openTaskId = null;
   try { localStorage.setItem(LAST_CLIENT_KEY, state.clientId); } catch (err) {}
@@ -360,11 +392,19 @@ $('client-select').addEventListener('change', async (e) => {
   await loadPlan();
 });
 
-async function addClient() {
-  const name = prompt('Client name');
-  if (!name?.trim()) return;
-  let website_url = prompt('Client website (optional)', 'https://')?.trim() || null;
-  if (website_url === 'https://') website_url = null;
+function addClient() {
+  $('client-form').reset();
+  $('client-dlg').showModal();
+  $('cd-name').focus();
+}
+$('cd-cancel').addEventListener('click', () => $('client-dlg').close());
+$('client-form').addEventListener('submit', (e) => { e.preventDefault(); $('client-dlg').close(); saveClient($('cd-name').value, $('cd-url').value); });
+
+async function saveClient(rawName, rawUrl) {
+  const name = rawName.trim();
+  if (!name) return;
+  let website_url = rawUrl.trim() || null;
+  if (website_url && !/^https?:\/\//i.test(website_url)) website_url = 'https://' + website_url;
   const { data, error } = await supabase.from('seo_clients').insert({ name: name.trim(), website_url, order_index: state.clients.length }).select().single();
   if (error) return fail(error);
   log('create', 'seo_client', data.id, data.name);
