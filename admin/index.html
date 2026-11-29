@@ -212,6 +212,31 @@ header.admin-top .btn{padding:7px 14px;font-size:13px}
 .rich code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
 .rich pre code{border:0;padding:0;background:none}
 .rich .empty-note{color:var(--muted)}
+/* Visual blocks */
+.rich .callout{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 16px;margin:16px 0;border:1px solid transparent;background:var(--accent-soft)}
+.rich .callout .ci{font-size:20px;line-height:1.4;flex-shrink:0}
+.rich .callout > div{flex:1;min-width:0}
+.rich .c-tip{background:var(--warn-bg)}
+.rich .c-warn,.rich .c-bad{background:var(--bad-bg)}
+.rich .c-good{background:var(--good-bg);border-color:var(--good-line)}
+.rich .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}
+.rich .fs{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--accent);border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px;line-height:1.35}
+.rich .fs b{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;display:flex;align-items:center;justify-content:center}
+.rich .fa{color:var(--accent);font-weight:700;font-size:18px}
+.rich .serp{background:#fff;color:#202124;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0;font-family:Arial,Helvetica,sans-serif;max-width:600px}
+.rich .serp .su{font-size:13px;color:#4d5156;margin-bottom:2px}
+.rich .serp .st{font-size:20px;line-height:1.3;color:#1a0dab;margin-bottom:3px}
+.rich .serp .sd{font-size:14px;line-height:1.58;color:#4d5156}
+.rich .serp::before{content:"What the customer sees in Google";display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#80868b;margin-bottom:8px}
+.rich .blk-plain{background:var(--accent-soft);border-color:transparent}
+.rich .blk-words{background:var(--card2)}
+.rich .blk-plain > h2::before{content:"💬 "}
+.rich .blk-words > h2::before{content:"📖 "}
+.rich .blk-key > h2::before{content:"🔑 "}
+.rich .blk-do > h2::before{content:"🛠️ "}
+.rich .blk-avoid > h2::before{content:"🚫 "}
+.rich .blk-done > h2::before{content:"✅ "}
+
 .lesson-preview.rich{border:0;padding:4px 2px 12px;min-height:360px}
 @media (max-width:860px){
   .material{grid-template-columns:1fr}
@@ -735,6 +760,9 @@ function htmlToMarkdown(root) {
       if (c.nodeType === 3) { const t = c.textContent.replace(/\u00a0/g, ' ').trim(); if (t) out.push(t); return; }
       if (c.nodeType !== 1) return;
       const tag = c.tagName.toLowerCase();
+      if (c.classList && c.classList.contains('callout')) { const ic = (c.querySelector('.ci') || {}).textContent || '💡'; out.push('> ' + ic + ' ' + inline(c.querySelector(':scope > div')).replace(/\n/g, ' ').trim()); return; }
+      if (c.classList && c.classList.contains('flow')) { out.push('flow: ' + Array.from(c.querySelectorAll('.ft')).map((s) => inline(s).trim()).join(' → ')); return; }
+      if (c.classList && c.classList.contains('serp')) { const g = (q) => ((c.querySelector(q) || {}).textContent || '').trim(); out.push('serp: ' + g('.st') + ' | ' + g('.su') + ' | ' + g('.sd')); return; }
       if (/^h[1-6]$/.test(tag)) {
         const level = Math.min(3, Number(tag[1]));
         const t = inline(c).replace(/\n/g, ' ').trim();
@@ -932,7 +960,7 @@ function renderMarkdown(source) {
   };
   const closeBlock = () => { if (block) { out.push('</div>'); block = false; } };
   // Level-2 headings with these names open a coloured box that runs to the next heading.
-  const BLOCKS = [[/^(done when|check yourself)/i, 'done'], [/^avoid/i, 'avoid'], [/^(key points|the rule|rules)\b/i, 'key'], [/^(do|steps|exercises?)\b/i, 'do']];
+  const BLOCKS = [[/^(done when|check yourself)/i, 'done'], [/^avoid/i, 'avoid'], [/^in plain words/i, 'plain'], [/^(words you need|good to know|remember|what the columns mean)/i, 'words'], [/^(key points|the rule|rules)\b/i, 'key'], [/^(do|steps|exercises?)\b/i, 'do']];
   const cells = (row) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
   for (let n = 0; n < lines.length; n++) {
     const line = lines[n].trimEnd();
@@ -952,6 +980,28 @@ function renderMarkdown(source) {
       for (n += 2; n < lines.length && lines[n].trim().startsWith('|'); n++) rows.push(cells(lines[n]));
       n--;
       out.push(`<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${renderInline(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${head.map((_, i) => `<td>${renderInline(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    // Visual blocks: callout (> 💡 text), flow (flow: A → B → C) and a mock Google result (serp: title | url | description)
+    const call = line.match(/^>\s*(💡|⚠️|📌|🔎|✅|❌)\s*(.*)$/u);
+    if (call) {
+      closePara(); closeList();
+      const k = { '💡': 'tip', '⚠️': 'warn', '📌': 'note', '🔎': 'ex', '✅': 'good', '❌': 'bad' }[call[1]];
+      out.push(`<div class="callout c-${k}"><span class="ci" aria-hidden="true">${call[1]}</span><div>${renderInline(call[2])}</div></div>`);
+      continue;
+    }
+    const fl = line.match(/^flow:\s*(.+)$/i);
+    if (fl) {
+      closePara(); closeList();
+      const steps = fl[1].split(/\s*(?:→|->)\s*/).filter(Boolean);
+      out.push(`<div class="flow">${steps.map((s, i) => `<span class="fs"><b>${i + 1}</b><span class="ft">${renderInline(s)}</span></span>`).join('<span class="fa" aria-hidden="true">→</span>')}</div>`);
+      continue;
+    }
+    const sp = line.match(/^serp:\s*(.+)$/i);
+    if (sp) {
+      closePara(); closeList();
+      const [t, u, d] = sp[1].split(/\s+\|\s+/);
+      out.push(`<div class="serp"><div class="su">${escapeHtml(u || '')}</div><div class="st">${escapeHtml(t || '')}</div><div class="sd">${escapeHtml(d || '')}</div></div>`);
       continue;
     }
     const heading = line.match(/^(#{1,3})\s+(.*)$/);
