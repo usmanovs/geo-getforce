@@ -181,6 +181,16 @@
       "permanent": true
     },
     {
+      "source": "/course",
+      "destination": "/course/",
+      "permanent": true
+    },
+    {
+      "source": "/en/course",
+      "destination": "/en/course/",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/guides/",
       "permanent": true

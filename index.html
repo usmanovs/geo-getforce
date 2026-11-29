@@ -827,6 +827,18 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
 .apr-us li svg{color:var(--good)}
 @media (max-width:900px){.steps3,.wai-grid,.stp-grid,.apr-grid{grid-template-columns:1fr}.p30-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.p30-grid{grid-template-columns:1fr}}
+
+.promo{padding-block:24px 8px}
+.promo-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 30px;background:linear-gradient(135deg,#0c1433,#1d4ed8 70%);color:#fff;border-radius:24px;padding:30px 34px}
+.promo-box h2{color:#fff;font-size:clamp(22px,2.6vw,30px);margin:10px 0 8px;max-width:22em}
+.promo-box p{color:#cfd8ff;max-width:34em}
+.promo-box .eyebrow{background:rgba(255,255,255,.14);color:#fff}
+
+/* header: never wrap, drop the least important links on narrower screens */
+.nav-links{gap:clamp(12px,1.5vw,24px)}
+.nav-links a,header.site .btn,.brand{white-space:nowrap}
+@media (max-width:1300px){.nav-links a[href*="#proof"],.nav-links a[href*="#faq"]{display:none}}
+@media (max-width:1080px){.nav-links a[href*="#pricing"]{display:none}}
 </style>
 </head>
 <body>
@@ -841,6 +853,7 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
       <a href="#pricing" data-i18n="nav.pricing">Цены</a>
       <a href="#faq-anchor" data-i18n="nav.faq">Вопросы</a>
       <a href="/guides/" data-slug="guides" data-only="ru en" data-i18n="nav.guides">Гайды</a>
+      <a href="/course/" data-slug="course" data-only="ru en" data-i18n="nav.course">Курс</a>
     </nav>
     <div class="header-right">
       <div class="langs" role="group" aria-label="Language">
@@ -1250,6 +1263,13 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
     </div>
   </section>
 
+  <section class="promo wrap reveal" id="course-promo" data-only="ru en">
+    <div class="promo-box">
+      <div><span class="eyebrow" data-i18n="promo.eye">Курс</span><h2 data-i18n="promo.h2">Хотите делать это сами? Курс по SEO, AEO и GEO</h2><p data-i18n="promo.p">9 модулей и 49 коротких уроков: от технической настройки и Google Карт до видимости в ChatGPT.</p></div>
+      <a class="btn primary" href="/course/" data-slug="course" data-i18n="promo.cta">Смотреть программу</a>
+    </div>
+  </section>
+
   <section class="stp wrap reveal" id="steps">
     <span class="eyebrow" data-i18n="stp.eye">Начать просто</span>
     <h2 data-i18n="stp.h2">Три шага, чтобы начать</h2>
@@ -1274,6 +1294,7 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
   </div>
   <div class="wrap foot-links">
     <a href="/scan/" data-slug="scan" data-i18n="footer.s0">Бесплатная проверка сайта</a>
+    <a href="/course/" data-slug="course" data-only="ru en" data-i18n="footer.c0">Курс по SEO, AEO и GEO</a>
     <a href="/tools/" data-slug="tools" data-only="ru en" data-i18n="footer.t0">Бесплатные инструменты</a>
     <a href="/seo-bishkek/" data-slug="seo-bishkek" data-i18n="footer.s1">SEO в Бишкеке</a>
     <a href="/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="footer.s2">GEO: продвижение в ChatGPT</a>
@@ -1382,7 +1403,7 @@ var I18N = {
   },
   en: {
     demo: { query: "best dentist in Bishkek", tab_all: "All", tab_maps: "Maps", tab_img: "Images", tab_news: "News", sources: "Sources", composer: "Ask anything", a: "Competitor A", b: "Competitor B", c: "Competitor C", page2: "Page 2", you_site: "Your site", you_site_note: "almost nobody scrolls this far", ask: "Recommend a good dentist in Bishkek", answer_intro: "These three are recommended most often:", you_brand: "Your brand", you_brand_note: "not mentioned" },
-    nav: { cta: "Get an Audit", guides: "Guides", scan: "Free site check", proof: "Proof", pricing: "Pricing", faq: "FAQ" },
+    nav: { cta: "Get an Audit", course: "Course", guides: "Guides", scan: "Free site check", proof: "Proof", pricing: "Pricing", faq: "FAQ" },
     hero: {
       eyebrow: "SEO + GEO for businesses",
       h1: 'Your competitors are on page one of Google.<span class="accent-line">Are you?</span>',
@@ -1443,6 +1464,7 @@ var I18N = {
     p30: { eye: "Example", h2: "What the first 30 days can look like", lead: "An example plan for a small site. Scope and timing depend on site size and the diagnosis results.", w1: "Week 1 · Diagnosis", w1_1: "Indexing and error check", w1_2: "AI-crawler access", w1_3: "Baseline: positions and AI answers", w2: "Week 2 · Foundation", w2_1: "Fixing errors and duplicates", w2_2: "Structured data", w2_3: "Verification in Google, Bing and Yandex", w3: "Week 3 · Pages", w3_1: "A map of customer questions", w3_2: "First answer-first pages", w3_3: "Internal links", w4: "Week 4 · Report", w4_1: "Map listing and directories", w4_2: "First plain-language report", w4_3: "Plan for the next month" },
     apr: { eye: "Comparison", h2: "Three ways to approach SEO", a_t: "Do it yourself", a_1: "You learn the tools and the terms", a_2: "You make the fixes yourself", a_3: "Cheaper in money, costlier in time", b_t: "A typical agency", b_1: "A wider scope: often content and links", b_2: "A higher price (see the comparison in the pricing section)", b_3: "Reports and timing depend on the agency", c_t: "GetForce", c_1: "Technical SEO and GEO in one package", c_2: "We make the fixes ourselves", c_3: "Fixed prices and plain-language reports", note: "Each way suits a different situation: if you have time and a developer, start with the free check and fix what it finds yourself." },
     stp: { eye: "Easy start", h2: "Three steps to get started", s1_t: "Check your site", s1_d: "The free scanner: 60 seconds, no sign-up.", s1_b: "Run the check", s2_t: "Get a mini-audit", s2_d: "Three searches and three AI-assistant questions, with a one-page summary. Free.", s2_b: "Get my mini-audit", s3_t: "Choose a package", s3_d: "An audit, implementation or a retainer: prices below.", s3_b: "See prices" },
+    promo: { eye: "Course", h2: "Want to do this yourself? The SEO, AEO and GEO course", p: "9 modules and 49 short lessons: from technical setup and Google Maps to visibility in ChatGPT.", cta: "See the programme" },
     live: { eyebrow: "Not a picture", h2: "The scanner is checking our site right now", p: "These results come from a real request to the scanner at the moment you open the page. It will check your site the same way.", cta: "Check my site", wait: "Waiting for this block to appear on screen…", score: "Score" },
     cmp: { h3: "How this compares with agency prices", us_l: "GetForce Growth Retainer", us_s: "per month: monitoring, reports, markup and listings upkeep", eu_l: "Typical agency retainer in Europe (small and mid-size business)", eu_s: "per month, according to public price reviews", note: "This is a guideline, not the price list of a specific agency. Compare what is included: agencies often include content and links in the price, ours covers technical SEO and GEO, monitoring and reports.", src: "Sources:" },
     pricing: {
@@ -1561,7 +1583,7 @@ var I18N = {
       cap1: "Query “legal fee audit” — the site appears on page 1 twice",
       cap2: "A specific topic query — also page 1, next to state government sites"
     },
-    footer: { by: "GetForce SEO — a service by", t0: "Free tools", g0: "All guides", s0: "Free website check", s4: "GetForce case study", g1: "Why a site is not indexed", g2: "How to check a site for GEO", g3: "SEO audit cost in Bishkek", g4: "SEO for small business", s1: "SEO in Bishkek", s2: "GEO: getting into ChatGPT answers", s3: "Website audit" },
+    footer: { by: "GetForce SEO — a service by", c0: "SEO, AEO and GEO course", t0: "Free tools", g0: "All guides", s0: "Free website check", s4: "GetForce case study", g1: "Why a site is not indexed", g2: "How to check a site for GEO", g3: "SEO audit cost in Bishkek", g4: "SEO for small business", s1: "SEO in Bishkek", s2: "GEO: getting into ChatGPT answers", s3: "Website audit" },
     meta: {
       title: "SEO & GEO for Businesses: Site Audit and Check — GetForce SEO",
       desc: "Technical SEO and GEO for businesses in Kyrgyzstan: indexing in Google, Bing and Yandex, citations in ChatGPT and Claude. Free website check in 60 seconds.",
@@ -1579,7 +1601,7 @@ var I18N = {
   },
   ky: {
     demo: { query: "Бишкектеги мыкты стоматология", tab_all: "Баары", tab_maps: "Карталар", tab_img: "Сүрөттөр", tab_news: "Жаңылыктар", sources: "Булактар", composer: "Каалаганыңызды сураңыз", a: "Атаандаш А", b: "Атаандаш Б", c: "Атаандаш В", page2: "2-бет", you_site: "Сиздин сайт", you_site_note: "бул жерге дээрлик эч ким жетпейт", ask: "Бишкекте жакшы стоматология сунуштачы", answer_intro: "Көбүнчө ушул үчөө сунушталат:", you_brand: "Сиздин бренд", you_brand_note: "аталган жок" },
-    nav: { cta: "Аудит алуу", guides: "", scan: "Сайтты текшерүү", proof: "Далилдер", pricing: "Баалар", faq: "Суроолор" },
+    nav: { cta: "Аудит алуу", course: "", guides: "", scan: "Сайтты текшерүү", proof: "Далилдер", pricing: "Баалар", faq: "Суроолор" },
     hero: {
       eyebrow: "Бизнес үчүн SEO жана GEO",
       h1: 'Атаандаштарыңыз Google’дун биринчи бетинде.<span class="accent-line">Сизчи?</span>',
@@ -1640,6 +1662,7 @@ var I18N = {
     p30: { eye: "Мисал", h2: "Алгачкы 30 күн кандай болушу мүмкүн", lead: "Чакан сайт үчүн план мисалы. Курамы жана мөөнөттөрү сайттын көлөмүнө жана диагностиканын жыйынтыгына жараша.", w1: "1-жума · Диагностика", w1_1: "Индекстөөнү жана каталарды текшерүү", w1_2: "ИИ-краулерлерге жеткиликтүүлүк", w1_3: "Баштапкы өлчөөлөр: позициялар жана ИИ жооптору", w2: "2-жума · Негиз", w2_1: "Каталарды жана кайталоолорду оңдоо", w2_2: "Структураланган маалымат", w2_3: "Google, Bing жана Яндексте ырастоо", w3: "3-жума · Беттер", w3_1: "Кардарлардын суроолорунун картасы", w3_2: "Алгачкы «жооп биринчи» беттер", w3_3: "Ички шилтемелер", w4: "4-жума · Отчёт", w4_1: "Картадагы карточка жана каталогдор", w4_2: "Жөнөкөй тилде биринчи отчёт", w4_3: "Кийинки айга план" },
     apr: { eye: "Салыштыруу", h2: "SEO менен алектенүүнүн үч жолу", a_t: "Өзүңүз", a_1: "Куралдарды жана терминдерди өзүңүз түшүнөсүз", a_2: "Оңдоолорду өзүңүз киргизесиз", a_3: "Акчага арзаныраак, убакытка кымбатыраак", b_t: "Типтүү агенттик", b_1: "Кеңири иштер: көбүнчө контент жана шилтемелер", b_2: "Баасы жогорураак (баа бөлүмүндөгү салыштырууну караңыз)", b_3: "Отчёттор жана мөөнөттөр агенттикке жараша", c_t: "GetForce", c_1: "Бир пакетте техникалык SEO жана GEO", c_2: "Оңдоолорду өзүбүз киргизебиз", c_3: "Туруктуу баалар жана жөнөкөй тилде отчёттор", note: "Ар бир жол өз кырдаалына ылайыктуу: убактыңыз жана иштеп чыгуучуңуз болсо, бекер текшерүүдөн баштап, табылганды өзүңүз оңдоңуз." },
     stp: { eye: "Жөнөкөй башталыш", h2: "Баштоо үчүн үч кадам", s1_t: "Сайтты текшериңиз", s1_d: "Бекер сканер: 60 секунд, каттоосуз.", s1_b: "Текшерүүнү иштетүү", s2_t: "Мини-аудит алыңыз", s2_d: "3 издөө суроосу жана ИИ-жардамчыларга 3 суроо, бир барактык жыйынтык. Бекер.", s2_b: "Мини-аудит алуу", s3_t: "Пакетти тандаңыз", s3_d: "Аудит, ишке ашыруу же абонемент: баалар төмөндө.", s3_b: "Баалар" },
+    promo: { eye: "", h2: "", p: "", cta: "" },
     live: { eyebrow: "Бул сүрөт эмес", h2: "Сканер азыр биздин сайтты текшерип жатат", p: "Бул жыйынтыктар бет ачылган учурда сканерге жасалган чыныгы суроодон алынган. Сиздин сайтты да ушундай текшерет.", cta: "Сайтымды текшерүү", wait: "Блок экранда көрүнгөнчө күтөбүз…", score: "Баа" },
     cmp: { h3: "Бул агенттиктердин баалары менен кантип салыштырылат", us_l: "GetForce өсүү абонементи", us_s: "айына: көзөмөл, отчёттор, белгилөө жана карточкаларды колдоо", eu_l: "Европадагы агенттиктин типтүү абонементи (чакан жана орто бизнес)", eu_s: "айына, ачык баа обзорлоруна ылайык", note: "Бул багыт, белгилүү агенттиктин прайсы эмес. Эмнелер кирерин салыштырыңыз: агенттиктерде баага көбүнчө контент жана шилтемелер кирет, бизде — техникалык SEO жана GEO, көзөмөл жана отчёттор.", src: "Булактар:" },
     pricing: {

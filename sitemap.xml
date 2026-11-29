@@ -275,6 +275,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/tools/"/>
   </url>
   <url>
+    <loc>https://seo.getforce.org/course/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/course/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/course/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/course/"/>
+  </url>
+  <url>
+    <loc>https://seo.getforce.org/en/course/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/course/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/course/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/course/"/>
+  </url>
+  <url>
     <loc>https://seo.getforce.org/guides/</loc>
     <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://seo.getforce.org/guides/"/>

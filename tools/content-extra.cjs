@@ -357,6 +357,64 @@ module.exports = {
     }
   },
 
+  course: {
+    slug: 'course', kind: 'course', price: null, related: ['scan', 'site-audit', 'guides', 'tools'],
+    ru: {
+      title: 'Курс по SEO, AEO и GEO: Google, карты и ИИ-поиск — GetForce',
+      desc: 'Практический курс по SEO, AEO и GEO: 49 уроков от технической настройки до Google Карт, ссылок и видимости в ChatGPT. Программа, формат и запись в WhatsApp.',
+      crumb: 'Курс по SEO, AEO и GEO', eyebrow: 'Курс', h1: 'Курс по SEO, AEO и GEO: как вас находят в Google и ИИ-поиске',
+      lead: 'Практический курс для тех, кто хочет сам продвигать сайт или продавать эту услугу: 9 модулей и 49 коротких уроков по методу, который мы применяем на своих проектах. От технической настройки и вопросов клиентов до Google Карт, ссылок и того, чтобы ChatGPT и другие ИИ-ассистенты называли вашу компанию. Цену и ближайшие даты сообщим в WhatsApp.',
+      cta: { label: 'Узнать цену и даты в WhatsApp', wa: 'Здравствуйте! Хочу узнать про курс по SEO, AEO и GEO: цену и ближайшие даты.' },
+      final: { h: 'Хотите научиться делать это сами?', p: 'Напишите нам в WhatsApp: расскажем про программу, формат, ближайшие даты и стоимость.', btn: 'Написать в WhatsApp' },
+      glance: [['Для кого', 'Владельцы бизнеса и сайтов, маркетологи, фрилансеры и небольшие агентства'], ['Программа', '9 модулей · 49 уроков'], ['Темы', 'SEO, AEO (ответы ИИ), GEO, локальный поиск, ссылки, отчёты'], ['Преподаватель', 'Сейитбек Усманов'], ['Цена и даты', 'Сообщим в WhatsApp'], ['Чего не обещаем', 'Гарантированных позиций или дохода']],
+      sections: [
+        { h2: 'Чему вы научитесь', ul: ['Находить и исправлять технические причины, из-за которых сайт плохо виден в поиске', 'Составлять карту вопросов клиентов и писать страницы в формате «ответ сначала»', 'Настраивать Google Search Console, Bing, Яндекс Вебмастер и Google Analytics', 'Работать с Google Картами и локальным поиском', 'Получать честные упоминания и ссылки с других сайтов', 'Проверять, называют ли вашу компанию ChatGPT и другие ассистенты, и улучшать это', 'Готовить для клиента отчёт простым языком'] },
+        { h2: 'Для кого этот курс', ul: ['Владельцам бизнеса и сайтов, которые хотят понимать, что происходит с поиском, и делать основное сами', 'Маркетологам и специалистам по SEO, которые хотят добавить GEO и AEO', 'Фрилансерам и небольшим агентствам, которые продают SEO-услуги и ищут повторяемый метод'], note: 'Для практики нужен сайт, с которым можно работать: ваш собственный или клиента.' },
+        { h2: 'Программа', modulesIntro: 'Девять модулей, 49 уроков. Каждый урок короткий: цель, шаги, что делать и чего избегать, критерий готовности.', modules: [
+          ['1. Основы: термины и метод', ['Как пользоваться курсом', 'Метод в восьми правилах', '15 главных терминов SEO', 'Восемь фаз на одной странице', 'Фаза 7: авторитет', 'Правила принятия решений']],
+          ['2. Старт: знакомство с клиентом и исходные замеры', ['Вопросы для знакомства с клиентом', 'Какие доступы запросить', 'Исходные замеры: на какой странице Google вы сейчас']],
+          ['3. Вопросы клиентов и страницы', ['Карта вопросов', 'Страницы по городам, хабы и согласование', 'Устройство страницы', 'Правила письма', 'Структурированные данные', 'Чек-лист перед публикацией']],
+          ['4. Технический запуск и аналитика', ['Адреса и sitemap', 'Сообщаем поисковым системам', 'Настройка Google Analytics', 'Скорость и сигналы контента', 'Доверие и проверка перед запуском']],
+          ['5. Автоматизация и еженедельная работа', ['Набор инструментов', 'Автоматические проверки через GitHub и Google', 'Настройка и безопасность', 'Еженедельный ритм', 'От находок к действиям', 'Анализ Google Analytics: три вывода']],
+          ['6. Google Карты и локальный поиск', ['Как работает ранжирование в Google Картах', 'Заявить права, подтвердить и заполнить профиль', 'Отзывы и известность', 'Сайт и каталоги', 'Измерения, поддержка и безопасность']],
+          ['7. Авторитет: упоминания на других сайтах', ['Лучшие способы улучшить SEO, по порядку', 'Что такое хорошая ссылка', 'Кто уже знает ваш бизнес', 'Как просить партнёров и клиентов', 'Контент и PR, которые приносят ссылки', 'Измерения и безопасность']],
+          ['8. GEO и AEO: видимость в ИИ-ассистентах', ['Как строятся ответы ИИ: расщепление запроса и три сигнала', 'Как попросить Claude проверить и улучшить сайт', 'Второе мнение от ChatGPT, Grok и DeepSeek', 'Сайт нельзя «отправить» ИИ-ассистенту', 'Составляем запросы для проверки', 'YouTube для поиска']],
+          ['9. Практика: отчёты, особые ниши, кейс', ['Правила для регулируемых ниш', 'Процесс, деньги, данные и тревожные признаки', 'Ежемесячный отчёт', 'План воркшопа', 'Упражнения и частые ошибки', 'Кейс: Legal Fee Audit']]
+        ] },
+        { h2: 'Что вы получите', ul: ['49 коротких уроков по единому формату: цель, шаги, чек-лист', 'Шаблоны и таблицы: карта вопросов, исходные замеры, ежемесячный отчёт', 'Метод, который мы применили на собственном сайте getforce.org и в кейсе Legal Fee Audit'], links: [['Как мы исправили SEO собственного сайта', 'slug:case-study'], ['Бесплатная проверка сайта', 'slug:scan']] },
+        { h2: 'Преподаватель', p: 'Курс ведёт Сейитбек Усманов, основатель GetForce. Здесь программа основана на реальной работе: мы сначала проверили метод на своём сайте и на проекте Legal Fee Audit.', links: [['О преподавателе на getforce.org', 'https://getforce.org/instructor/seyitbek-usmanov']] }
+      ],
+      faq: [['Нужен ли опыт в SEO?', 'Нет. Курс начинается с основных терминов и метода. Для практики нужен сайт, с которым можно работать: ваш собственный или клиента.'], ['Сколько стоит курс и когда старт?', 'Цену, формат и ближайшие даты мы сообщаем в WhatsApp: напишите нам, и мы ответим.'], ['Гарантируете ли вы позиции в Google или доход?', 'Нет. Никто не может гарантировать позиции или упоминания в ответах ИИ. Курс учит методу, измерениям и честной работе.'], ['Чем курс отличается от ваших услуг?', 'В услугах мы делаем работу за вас: аудит, внедрение, абонемент. В курсе вы учитесь делать это сами.'], ['Что такое AEO и GEO?', 'AEO и GEO — работа над тем, чтобы ИИ-ассистенты, такие как ChatGPT, Claude, Gemini и Google AI Overviews, находили, понимали и упоминали ваш бизнес. На курсе этому посвящён отдельный модуль.']]
+    },
+    en: {
+      title: 'SEO, AEO and GEO Course: Google, Maps and AI Search — GetForce',
+      desc: 'A practical SEO, AEO and GEO course: 49 lessons from technical setup to Google Maps, links and visibility in ChatGPT. Programme, format and sign-up on WhatsApp.',
+      crumb: 'SEO, AEO and GEO course', eyebrow: 'Course', h1: 'SEO, AEO and GEO course: get found on Google and in AI search',
+      lead: 'A practical course for people who want to promote a website themselves or sell this service: 9 modules and 49 short lessons on the method we apply on our own projects. From technical setup and customer questions to Google Maps, links and getting ChatGPT and other AI assistants to name your company. We share the price and the next dates on WhatsApp.',
+      cta: { label: 'Ask for price and dates on WhatsApp', wa: 'Hello! I would like to know about the SEO, AEO and GEO course: the price and the next dates.' },
+      final: { h: 'Want to learn to do this yourself?', p: 'Message us on WhatsApp: we will tell you about the programme, format, next dates and price.', btn: 'Message us on WhatsApp' },
+      glance: [['Who it is for', 'Business and site owners, marketers, freelancers and small agencies'], ['Programme', '9 modules · 49 lessons'], ['Topics', 'SEO, AEO (AI answers), GEO, local search, links, reports'], ['Instructor', 'Seyitbek Usmanov'], ['Price and dates', 'Shared on WhatsApp'], ['What we do not promise', 'Guaranteed rankings or income']],
+      sections: [
+        { h2: 'What you will learn', ul: ['Find and fix the technical reasons a site is poorly visible in search', 'Build a map of customer questions and write pages in an answer-first format', 'Set up Google Search Console, Bing, Yandex Webmaster and Google Analytics', 'Work with Google Maps and local search', 'Earn honest mentions and links from other sites', 'Check whether ChatGPT and other assistants name your company, and improve it', 'Prepare a plain-language report for a client'] },
+        { h2: 'Who this course is for', ul: ['Business and site owners who want to understand what happens with search and do the basics themselves', 'Marketers and SEO specialists who want to add GEO and AEO', 'Freelancers and small agencies that sell SEO and want a repeatable method'], note: 'For practice you need a site to work on: your own or a client\'s.' },
+        { h2: 'Programme', modulesIntro: 'Nine modules, 49 lessons. Each lesson is short: a goal, steps, what to do and what to avoid, and a done-when check.', modules: [
+          ['1. Foundations: terms and method', ['How to use the playbook', 'The method in eight rules', '15 essential SEO terms', 'The eight phases at a glance', 'Phase 7. Authority', 'Decision rules']],
+          ['2. Start: client intake and baseline', ['Intake questions', 'Access to request', 'Benchmark the starting position']],
+          ['3. Customer questions and pages', ['Build the question map', 'Location pages, hubs and approval', 'Page anatomy', 'Writing rules', 'Structured data', 'Pre-publish checklist']],
+          ['4. Technical launch and analytics', ['Addresses and sitemap', 'Tell the search engines', 'Set up Google Analytics', 'Speed and content signals', 'Trust and launch test']],
+          ['5. Automation and weekly operations', ['The toolkit', 'Automate the weekly checks with GitHub and Google', 'Set it up and stay safe', 'The weekly routine', 'Findings to actions', 'Analyze Google Analytics: three takeaways']],
+          ['6. Google Maps and local search', ['How Google Maps ranking works', 'Claim, verify and fill the profile', 'Reviews and prominence', 'Your website and listings elsewhere', 'Measure, maintain and stay safe']],
+          ['7. Authority: getting other sites to reference you', ['The best ways to improve SEO, in order', 'What a good reference is', 'Map who already knows the business', 'Ask partners and customers', 'Content and PR that earn references', 'Measure references and stay safe']],
+          ['8. GEO and AEO: visibility in AI assistants', ['How AI answers are built: fan-out and three signals', 'Ask Claude to audit and improve the site', 'Get a second opinion from ChatGPT, Grok and DeepSeek', 'You cannot submit a site to an AI assistant', 'Write the prompts to test', 'YouTube for search']],
+          ['9. Practice: reports, regulated fields, case study', ['Rules for regulated fields', 'Process, money, data and red flags', 'The monthly report', 'Workshop plan', 'Exercises and common mistakes', 'Case study: Legal Fee Audit']]
+        ] },
+        { h2: 'What you get', ul: ['49 short lessons in one format: goal, steps, checklist', 'Templates and tables: question map, baseline, monthly report', 'A method we applied on our own site getforce.org and in the Legal Fee Audit case'], links: [['How we fixed the SEO of our own site', 'slug:case-study'], ['Free website check', 'slug:scan']] },
+        { h2: 'Instructor', p: 'The course is taught by Seyitbek Usmanov, founder of GetForce. The programme is based on real work: we tested the method first on our own site and on the Legal Fee Audit project.', links: [['About the instructor on getforce.org', 'https://getforce.org/instructor/seyitbek-usmanov']] }
+      ],
+      faq: [['Do I need SEO experience?', 'No. The course starts with the basic terms and the method. For practice you need a site to work on: your own or a client\'s.'], ['How much is the course and when does it start?', 'We share the price, format and next dates on WhatsApp: message us and we will answer.'], ['Do you guarantee Google rankings or income?', 'No. Nobody can guarantee rankings or mentions in AI answers. The course teaches a method, measurement and honest work.'], ['How is the course different from your services?', 'In the services we do the work for you: audit, implementation, retainer. In the course you learn to do it yourself.'], ['What are AEO and GEO?', 'AEO and GEO are the work of getting AI assistants such as ChatGPT, Claude, Gemini and Google AI Overviews to find, understand and mention your business. The course has a separate module on it.']]
+    }
+  },
+
   caseStudy: {
     slug: 'case-study', kind: 'case', price: null, related: ['scan', 'site-audit', 'seo-bishkek'],
     ru: {

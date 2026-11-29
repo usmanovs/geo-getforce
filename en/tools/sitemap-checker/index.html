@@ -760,6 +760,18 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
 @media (max-width:900px){.steps3,.wai-grid,.stp-grid,.apr-grid{grid-template-columns:1fr}.p30-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.p30-grid{grid-template-columns:1fr}}
 
+.promo{padding-block:24px 8px}
+.promo-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 30px;background:linear-gradient(135deg,#0c1433,#1d4ed8 70%);color:#fff;border-radius:24px;padding:30px 34px}
+.promo-box h2{color:#fff;font-size:clamp(22px,2.6vw,30px);margin:10px 0 8px;max-width:22em}
+.promo-box p{color:#cfd8ff;max-width:34em}
+.promo-box .eyebrow{background:rgba(255,255,255,.14);color:#fff}
+
+/* header: never wrap, drop the least important links on narrower screens */
+.nav-links{gap:clamp(12px,1.5vw,24px)}
+.nav-links a,header.site .btn,.brand{white-space:nowrap}
+@media (max-width:1300px){.nav-links a[href*="#proof"],.nav-links a[href*="#faq"]{display:none}}
+@media (max-width:1080px){.nav-links a[href*="#pricing"]{display:none}}
+
 .pg-crumb{font-size:14px;color:var(--muted);margin-bottom:18px}.pg-crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .pg-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
 .pg-hero.single{grid-template-columns:1fr;max-width:860px}
@@ -789,6 +801,12 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
 .pg-sec p + .related{margin-top:22px}
 pre.code{background:#0c1433;color:#e6ebff;border-radius:14px;padding:16px 20px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;max-width:46em;margin-top:14px}
 pre.code code{white-space:pre}
+.mod-n{margin-left:auto;font-size:12px;font-weight:800;background:var(--brand-soft);color:var(--brand);padding:3px 10px;border-radius:99px}
+.faq-item summary .mod-n{margin-right:8px}
+.mod-body{padding:0 24px 20px}
+.mod-body ul{list-style:none;padding:0;display:grid;gap:8px;max-width:none}
+.mod-body li{font-size:15.5px;padding-left:24px;position:relative}
+.mod-body li::before{content:'';position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--cta)}
 main > section.scan{margin-block:8px 24px}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
 </style>
@@ -804,6 +822,7 @@ main > section.scan{margin-block:8px 24px}
       <a href="/en/#pricing">Pricing</a>
       <a href="/en/#faq-anchor">FAQ</a>
       <a href="/en/guides/">Guides</a>
+      <a href="/en/course/">Course</a>
     </nav>
     <div class="header-right">
       <div class="langs" role="group" aria-label="Language">
@@ -871,7 +890,7 @@ main > section.scan{margin-block:8px 24px}
     <div>GetForce SEO — a service by <a href="https://getforce.org/">GetForce</a></div>
     <div><a href="mailto:info@getforce.org">info@getforce.org</a> · <a href="https://wa.me/996700264555">WhatsApp</a></div>
   </div>
-  <div class="wrap foot-links"><a href="/en/scan/">Website check</a><a href="/en/tools/">Tools</a><a href="/en/seo-bishkek/">SEO in Bishkek</a><a href="/en/geo-chatgpt/">GEO: getting into ChatGPT answers</a><a href="/en/site-audit/">Website audit</a><a href="/en/case-study/">GetForce case study</a><a href="/en/guides/">Guides</a><a href="/en/guides/site-not-indexed/">Why a site is not indexed</a><a href="/en/guides/check-site-geo/">How to check a site for GEO</a><a href="/en/guides/seo-audit-cost-bishkek/">SEO audit cost in Bishkek</a><a href="/en/guides/seo-small-business-kyrgyzstan/">SEO for small business</a></div>
+  <div class="wrap foot-links"><a href="/en/scan/">Website check</a><a href="/en/tools/">Tools</a><a href="/en/course/">SEO, AEO and GEO course</a><a href="/en/seo-bishkek/">SEO in Bishkek</a><a href="/en/geo-chatgpt/">GEO: getting into ChatGPT answers</a><a href="/en/site-audit/">Website audit</a><a href="/en/case-study/">GetForce case study</a><a href="/en/guides/">Guides</a><a href="/en/guides/site-not-indexed/">Why a site is not indexed</a><a href="/en/guides/check-site-geo/">How to check a site for GEO</a><a href="/en/guides/seo-audit-cost-bishkek/">SEO audit cost in Bishkek</a><a href="/en/guides/seo-small-business-kyrgyzstan/">SEO for small business</a></div>
 </footer>
 <script>window.__scanOnly=["sitemap","robots"];window.__scanCta='/en/scan/';</script>
 <script>window.__getScanDict=function(){return {"h2":"Free 60-second website scan","sub":"Enter a website URL — we'll check title, meta description, structured data, robots.txt, AI-crawler access, and sitemap.","placeholder":"example.com","button":"Scan","loading":"Scanning...","score_label":"checks passed","cta":"Get the full audit and fix list — $299","error_invalid":"Please enter a valid website address.","error_fetch":"Could not reach that site. Check the URL and try again.","scope":"This is a technical check of your home page. Google positions and AI-assistant mentions are covered in the mini-audit and the full audit.","impactlbl":"What it costs you:","impact":{"title":"The title is the first thing a customer sees in results; a cut-off or empty one cuts clicks.","description":"Without a good description Google picks a random snippet, and clicks go to competitors.","canonical":"Duplicate pages split their strength, so none of them rises.","structured_data":"Without markup, AI and Google understand less about who you are and quote you less often.","robots":"Without robots.txt you do not control what search robots read.","ai_crawlers":"ChatGPT and Claude cannot read the site, so they cannot recommend you.","sitemap":"Without a sitemap, new pages are found and indexed more slowly.","lang":"Without a language, a search engine may show the page to the wrong audience.","noindex":"The page is closed to indexing: it will not appear in Google at all.","https":"Browsers mark HTTP sites as not secure, and Google ranks HTTPS higher.","h1":"Without an H1 in the HTML, robots find it harder to tell what the page is about.","viewport":"Without a viewport tag the page looks poor on a phone, and Google relies on the mobile version.","og":"In messengers the link has no preview card, so fewer people open it."},"checks2":{"noindex":"Blocked from indexing (noindex)","https":"HTTPS","h1":"H1 heading","viewport":"Mobile version (viewport)","og":"Link preview (Open Graph)"},"detail2":{"noindex_yes":"Blocked from indexing","noindex_no":"Not blocked","https_yes":"HTTPS, redirect from http is set","https_noredirect":"HTTP does not redirect to HTTPS","https_fail":"The site opens over HTTP","h1_ok":"Found: {n}","h1_none":"Not found in the HTML","viewport_yes":"Present","viewport_no":"Missing","og_yes":"title, description and image present","og_no":"Missing: {m}"},"fix2":{"noindex_fail":"Remove noindex from the meta robots tag and from the X-Robots-Tag header.","https_fail":"Move the site to HTTPS and install a certificate.","https_warn":"Set up a redirect from http:// to https://.","h1_warn":"Add one H1 with the page's main topic directly in the HTML.","viewport_warn":"Add the meta viewport tag: width=device-width, initial-scale=1.","og_warn":"Add og:title, og:description and og:image for a proper link preview in messengers."},"steps":["Opening the site…","Reading the title, description and headings…","Checking robots.txt and AI access…","Looking for structured data and a sitemap…","Calculating the result…"],"more":"What the scanner checks and how to read the result →","verdict":{"good":"A solid technical base","mid":"Some things to fix","bad":"Serious gaps"},"passed_of":"{n} of {t} checks passed","checked":"Checked: {host}","tag":{"pass":"OK","warn":"improve","fail":"critical"},"groups":{"search":"Google and search","ai":"AI and GEO"},"fixlbl":"How to fix:","fix":{"title_warn":"Shorten the title to 60 characters, or Google will cut it off in results.","title_fail":"Add a unique title that contains the page's main query.","description_warn":"Keep it within 160 characters so it is not truncated in results.","description_fail":"Add a meta description: say briefly what you offer and to whom.","canonical_warn":"Add a canonical tag so duplicate pages do not compete with each other.","structured_data_fail":"Add JSON-LD (Organization, FAQPage): AI quotes facts that are written in markup more accurately.","robots_warn":"Create a robots.txt and list your sitemap in it.","ai_crawlers_fail":"Allow AI crawlers (GPTBot, ClaudeBot and others), or AI cannot read your site.","sitemap_warn":"Create a sitemap.xml and submit it to Google Search Console and Bing.","lang_warn":"Add a lang attribute to the html tag; it helps identify the page language."},"checks":{"title":"Title tag","description":"Meta description","canonical":"Canonical tag","structured_data":"Structured data (JSON-LD)","robots":"robots.txt","ai_crawlers":"AI crawler access","sitemap":"Sitemap","lang":"Language attribute"},"detail":{"title_ok":"{n} characters","title_missing":"Missing","desc_ok":"{n} characters","desc_missing":"Missing","canonical_yes":"Present","canonical_no":"Missing","structured_yes":"{types}","structured_no":"None found","robots_yes":"Found","robots_no":"Missing","ai_ok":"Not blocked","ai_blocked":"Blocked: {bots}","sitemap_yes":"{n} URLs found","sitemap_no":"Not found","lang_yes":"{v}","lang_no":"Missing"}}};</script>
