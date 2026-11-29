@@ -227,6 +227,17 @@ body{transition:background-color .2s,color .2s}
 .theme-toggle .i-sun{display:none}
 [data-theme="dark"] .theme-toggle .i-sun{display:block}
 [data-theme="dark"] .theme-toggle .i-moon{display:none}
+
+/* rich-text editing */
+.rich-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:8px 0;position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.rich-bar button{min-width:36px;height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;cursor:pointer}
+.rich-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.lesson-preview.rich[contenteditable]{outline:none;cursor:text;border:1px dashed transparent;border-radius:12px;padding:8px 12px 16px;transition:border-color .15s}
+.lesson-preview.rich[contenteditable]:focus{border-color:var(--accent)}
+.lesson-preview.rich:empty::before{content:"Start writing here. Use the toolbar or Markdown shortcuts.";color:var(--muted)}
+.rich li.check span{cursor:pointer;user-select:none}
+.rich td,.rich th{min-width:80px}
+.rich-bar.hide{display:none}
 </style>
 </head>
 <body>
@@ -311,8 +322,8 @@ body{transition:background-color .2s,color .2s}
             <span class="crumb" id="editor-crumb"></span>
             <button class="status-badge draft" id="lesson-status" title="Mark this lesson as ready when it can be taught"></button>
             <div class="tabs" role="tablist">
-              <button role="tab" id="tab-preview" aria-selected="true">Read</button>
-              <button role="tab" id="tab-write" aria-selected="false">Edit</button>
+              <button role="tab" id="tab-rich" aria-selected="true">Edit</button>
+              <button role="tab" id="tab-write" aria-selected="false">Markdown</button>
             </div>
           </div>
           <input class="lesson-title" id="lesson-title" placeholder="Lesson title" aria-label="Lesson title" />
@@ -323,7 +334,22 @@ body{transition:background-color .2s,color .2s}
 - list item
 1. numbered step
 [link text](https://example.com)"></textarea>
-          <div class="lesson-preview rich" id="lesson-preview"></div>
+          <div class="rich-bar" id="rich-bar" role="toolbar" aria-label="Formatting">
+            <button type="button" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button type="button" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button type="button" data-cmd="h2" title="Heading">H2</button>
+            <button type="button" data-cmd="h3" title="Subheading">H3</button>
+            <button type="button" data-cmd="p" title="Normal text">¶</button>
+            <button type="button" data-cmd="ul" title="Bullet list">• List</button>
+            <button type="button" data-cmd="ol" title="Numbered list">1. List</button>
+            <button type="button" data-cmd="check" title="Checklist item">☐ Check</button>
+            <button type="button" data-cmd="link" title="Link">Link</button>
+            <button type="button" data-cmd="code" title="Inline code">&lt;/&gt;</button>
+            <button type="button" data-cmd="table" title="Insert a table">Table</button>
+            <button type="button" data-cmd="undo" title="Undo">↶</button>
+            <button type="button" data-cmd="redo" title="Redo">↷</button>
+          </div>
+          <div class="lesson-preview rich" id="lesson-rich" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Lesson content, rich text"></div>
           <div class="editor-foot">
             <span id="lesson-meta"></span>
             <button class="btn small danger" id="delete-lesson-btn">Delete lesson</button>
@@ -633,12 +659,13 @@ function renderEditor() {
   $('editor-crumb').textContent = section ? section.title : '';
   $('lesson-title').value = lesson.title;
   $('lesson-content').value = lesson.content || '';
+  if (lesson.id !== shownLessonId) richDirty = false;
   renderStatus(lesson);
   renderMeta(lesson);
   // Open lessons for reading; a brand-new, empty lesson opens for writing.
   if (lesson.id !== shownLessonId) {
     shownLessonId = lesson.id;
-    showTab((lesson.content || '').trim() ? 'preview' : 'write');
+    showTab('rich');
   }
 }
 
@@ -654,16 +681,158 @@ function renderMeta(lesson) {
 }
 
 function showTab(tab) {
-  const preview = tab === 'preview';
-  $('tab-write').setAttribute('aria-selected', String(!preview));
-  $('tab-preview').setAttribute('aria-selected', String(preview));
-  $('lesson-content').classList.toggle('hide', preview);
-  $('lesson-preview').classList.toggle('hide', !preview);
-  $('lesson-title').readOnly = preview;
-  if (preview) $('lesson-preview').innerHTML = renderMarkdown($('lesson-content').value);
+  const rich = tab === 'rich';
+  $('tab-write').setAttribute('aria-selected', String(!rich));
+  $('tab-rich').setAttribute('aria-selected', String(rich));
+  $('lesson-content').classList.toggle('hide', rich);
+  $('lesson-rich').classList.toggle('hide', !rich);
+  $('rich-bar').classList.toggle('hide', !rich);
+  $('lesson-title').readOnly = false;
+  if (rich) loadRich($('lesson-content').value);
 }
-$('tab-write').addEventListener('click', () => showTab('write'));
-$('tab-preview').addEventListener('click', () => showTab('preview'));
+$('tab-write').addEventListener('click', () => { syncFromRich(); showTab('write'); });
+$('tab-rich').addEventListener('click', () => showTab('rich'));
+
+// ---------- Rich-text editing ----------
+// The editor shows the same formatted view as before, but you can type in it. Every change is
+// turned back into Markdown, which is what is saved, so nothing else in the app changes.
+function loadRich(markdown) {
+  const el = $('lesson-rich');
+  el.innerHTML = markdown.trim() ? renderMarkdown(markdown) : '';
+}
+
+function htmlToMarkdown(root) {
+  const out = [];
+  const wrap = (mark, inner) => {
+    const m = inner.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[2] ? m[1] + mark + m[2] + mark + m[3] : inner;
+  };
+  const inline = (node) => {
+    let t = '';
+    node.childNodes.forEach((c) => {
+      if (c.nodeType === 3) { t += c.textContent.replace(/\u00a0/g, ' '); return; }
+      if (c.nodeType !== 1) return;
+      const tag = c.tagName.toLowerCase();
+      if (tag === 'br') { t += '\n'; return; }
+      if (tag === 'span' && c.getAttribute('aria-hidden') === 'true') return;
+      if (tag === 'ul' || tag === 'ol') return;
+      const inner = inline(c);
+      if (tag === 'strong' || tag === 'b') t += wrap('**', inner);
+      else if (tag === 'em' || tag === 'i') t += wrap('*', inner);
+      else if (tag === 'code') t += inner ? '`' + inner + '`' : '';
+      else if (tag === 'a') { const h = c.getAttribute('href') || ''; t += /^https?:\/\//.test(h) ? '[' + inner + '](' + h + ')' : inner; }
+      else t += inner;
+    });
+    return t;
+  };
+  const isBlockTag = (t) => /^(p|div|ul|ol|pre|table|h[1-6]|blockquote)$/.test(t);
+  const hasBlocks = (el) => Array.from(el.children).some((k) => isBlockTag(k.tagName.toLowerCase()));
+  const cellText = (c) => inline(c).replace(/\n/g, ' ').replace(/\|/g, '/').trim();
+  const walk = (el) => {
+    el.childNodes.forEach((c) => {
+      if (c.nodeType === 3) { const t = c.textContent.replace(/\u00a0/g, ' ').trim(); if (t) out.push(t); return; }
+      if (c.nodeType !== 1) return;
+      const tag = c.tagName.toLowerCase();
+      if (/^h[1-6]$/.test(tag)) {
+        const level = Math.min(3, Number(tag[1]));
+        const t = inline(c).replace(/\n/g, ' ').trim();
+        if (t) out.push('#'.repeat(level) + ' ' + t);
+      } else if (tag === 'ul' || tag === 'ol') {
+        const m = (c.getAttribute('style') || '').match(/counter-reset:\s*step\s+(\d+)/);
+        let n = tag === 'ol' ? (m ? Number(m[1]) + 1 : 1) : 0;
+        const lines = [];
+        c.querySelectorAll(':scope > li').forEach((li) => {
+          const text = inline(li).replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+          const check = li.classList.contains('check') || /^[☐☑]/.test(li.textContent.trim());
+          if (check) lines.push('- [' + (/☑/.test((li.querySelector('span') || {}).textContent || '') ? 'x' : ' ') + '] ' + text.replace(/^[☐☑]\s*/, ''));
+          else lines.push(tag === 'ul' ? '- ' + text : (n++) + '. ' + text);
+        });
+        if (lines.length) out.push(lines.join('\n'));
+      } else if (tag === 'pre') {
+        out.push('```\n' + c.textContent.replace(/\n$/, '') + '\n```');
+      } else if (tag === 'table' || c.classList.contains('table-wrap')) {
+        const tbl = tag === 'table' ? c : c.querySelector('table');
+        if (!tbl) return;
+        const rows = Array.from(tbl.rows).map((r) => Array.from(r.cells).map(cellText));
+        if (!rows.length) return;
+        const cols = Math.max(...rows.map((r) => r.length));
+        const pad = (r) => r.concat(Array(cols - r.length).fill(''));
+        const head = pad(rows[0]);
+        out.push(['| ' + head.join(' | ') + ' |', '|' + head.map(() => '---').join('|') + '|'].concat(rows.slice(1).map((r) => '| ' + pad(r).join(' | ') + ' |')).join('\n'));
+      } else if (tag === 'p' || (tag === 'div' && !hasBlocks(c) && !c.classList.contains('blk'))) {
+        const t = inline(c).replace(/[ \t]+\n/g, '\n').trim();
+        if (t) out.push(t);
+      } else if (tag === 'blockquote') {
+        const t = inline(c).trim(); if (t) out.push(t);
+      } else {
+        walk(c); // coloured boxes and other wrappers: keep their content in order
+      }
+    });
+  };
+  walk(root);
+  return out.join('\n\n');
+}
+
+let richDirty = false;
+function syncFromRich() {
+  if (!richDirty) return;
+  richDirty = false;
+  const lesson = currentLesson();
+  if (!lesson) return;
+  const md = htmlToMarkdown($('lesson-rich'));
+  $('lesson-content').value = md;
+  queueSave(lesson, { content: md });
+  renderMeta(lesson);
+  updateStats();
+}
+
+$('lesson-rich').addEventListener('input', () => {
+  richDirty = true;
+  clearTimeout(window.__richT);
+  window.__richT = setTimeout(syncFromRich, 300);
+});
+$('lesson-rich').addEventListener('blur', () => {
+  syncFromRich();
+  // Re-draw from the saved Markdown so the coloured boxes match the headings again.
+  if (!$('lesson-rich').classList.contains('hide')) loadRich($('lesson-content').value);
+});
+$('lesson-rich').addEventListener('click', (e) => {
+  const mark = e.target.closest('li.check > span');
+  if (mark) { mark.textContent = mark.textContent.trim() === '☑' ? '☐' : '☑'; richDirty = true; syncFromRich(); }
+});
+$('lesson-rich').addEventListener('paste', (e) => {
+  const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+  if (!text) return;
+  e.preventDefault();
+  if (/\n|^\s*(#|[-*]\s|\d+[.)]\s|\*\*|`)/.test(text)) document.execCommand('insertHTML', false, renderMarkdown(text));
+  else document.execCommand('insertText', false, text);
+});
+
+$('rich-bar').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+$('rich-bar').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const rich = $('lesson-rich');
+  rich.focus();
+  const cmd = btn.dataset.cmd;
+  const doc = document;
+  if (cmd === 'bold' || cmd === 'italic' || cmd === 'undo' || cmd === 'redo') doc.execCommand(cmd);
+  else if (cmd === 'h2' || cmd === 'h3' || cmd === 'p') doc.execCommand('formatBlock', false, cmd);
+  else if (cmd === 'ul') doc.execCommand('insertUnorderedList');
+  else if (cmd === 'ol') doc.execCommand('insertOrderedList');
+  else if (cmd === 'check') doc.execCommand('insertHTML', false, '<ul><li class="check"><span aria-hidden="true">☐</span>&nbsp;</li></ul>');
+  else if (cmd === 'link') {
+    const url = prompt('Link address (https://…)');
+    if (url && /^https?:\/\//.test(url)) doc.execCommand('createLink', false, url);
+  } else if (cmd === 'code') {
+    const sel = String(window.getSelection());
+    if (sel) doc.execCommand('insertHTML', false, '<code>' + escapeHtml(sel) + '</code>');
+  } else if (cmd === 'table') {
+    doc.execCommand('insertHTML', false, '<div class="table-wrap"><table><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead><tbody><tr><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td></tr></tbody></table></div><p><br></p>');
+  }
+  richDirty = true;
+  syncFromRich();
+});
 
 // Save a moment after typing stops; flushSave() saves at once (before switching lessons or leaving).
 function queueSave(lesson, fields) {
@@ -834,6 +1003,7 @@ function renderMarkdown(source) {
   sync();
 })();
 
+window.__admin = { renderMarkdown, htmlToMarkdown }; // used by the automated checks
 init();
 </script>
 </body>
