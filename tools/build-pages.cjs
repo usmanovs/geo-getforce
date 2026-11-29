@@ -107,7 +107,7 @@ function headerHtml(lang, slug) {
     const target = slug ? (has(slug, l) ? pageUrl(l, slug) : homeUrl(l)) : homeUrl(l);
     return `<a href="${target.replace(SITE, '')}" hreflang="${l}"${l === lang ? ' class="active"' : ''}>${l.toUpperCase()}</a>`;
   }).join('\n        ');
-  const nav = [[u.scanNav, '/scan/']].concat(u.nav).concat(has('guides', lang) ? [[byslug.guides.langs[lang].crumb, '/guides/']] : []).concat(has('course', lang) ? [[lang === 'ru' ? 'Курс' : 'Course', '/course/']] : []).map(([t, h]) => { const href = h.startsWith('/') ? u.prefix + h : u.prefix + '/' + h; return `<a href="${href}"${slug && href === u.prefix + '/' + slug + '/' ? ' aria-current="page"' : ''}>${esc(t)}</a>`; }).join('\n      ');
+  const nav = [[u.scanNav, '/scan/']].concat(u.nav).concat(has('guides', lang) ? [[byslug.guides.langs[lang].crumb, '/guides/']] : []).map(([t, h]) => { const href = h.startsWith('/') ? u.prefix + h : u.prefix + '/' + h; return `<a href="${href}"${slug && href === u.prefix + '/' + slug + '/' ? ' aria-current="page"' : ''}>${esc(t)}</a>`; }).join('\n      ');
   return `<header class="site">
   <div class="wrap">
     <a href="${u.prefix}/" class="brand"><span class="dot">G</span>GetForce <small>SEO</small></a>
