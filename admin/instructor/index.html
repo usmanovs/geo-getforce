@@ -702,10 +702,10 @@ function renderBoard() {
         <div class="col-meta"><span>${lessonCount} lesson(s)</span><span>${covered} covered</span>${row.completed ? `<button type="button" class="add-note" data-toggle="${d}">${collapsed ? 'Show' : 'Hide'}</button>` : ''}</div>
       </div>
       ${collapsed ? '' : `<div class="col-scroll">
-        <div class="list" data-col="${d}">${items.length ? items.map(cardHtml).join('') : '<div class="empty-list">Drop lessons here.</div>'}</div>
-        <button class="add-note" data-col="${d}" type="button">+ Add note</button>
         ${fieldHtml(d, 'pre_class_message', 'Pre-class message 1', row.pre_class_message, false)}
         ${fieldHtml(d, 'pre_class_message_2', 'Pre-class message 2', row.pre_class_message_2, false)}
+        <div class="list" data-col="${d}">${items.length ? items.map(cardHtml).join('') : '<div class="empty-list">Drop lessons here.</div>'}</div>
+        <button class="add-note" data-col="${d}" type="button">+ Add note</button>
         ${fieldHtml(d, 'homework', 'Homework', row.homework, false)}
       </div>`}
     </section>`);
