@@ -177,7 +177,7 @@ function render(lang, page) {
   const alternates = avail.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l, slug)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${pageUrl(def, slug)}">`;
   const isCourse = page.kind === 'course';
   const glance = t.glance ? t.glance.map(([k, v]) => { if (isCourse && /^(Price|Цена)$/.test(k)) { const [a, b] = v.split(' · '); return `<dt>${esc(k)}</dt><dd class="price">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd>`; } return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`; }).join('') : '';
-  const stats = isCourse ? (lang === 'ru' ? [['7', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['20 дек', 'старт потока']] : [['7', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['20 Dec', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
+  const stats = isCourse ? (lang === 'ru' ? [['7', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['21 дек', 'старт потока']] : [['7', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['21 Dec', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
   const sectionList = t.groups ? t.groups.map((g) => ({ h2: g.h2, p: g.p, cards: g.items })) : t.sections;
   const sections = sectionList.map((s) => {
     let body = '';
