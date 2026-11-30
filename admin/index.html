@@ -551,6 +551,11 @@ async function loadMaterial() {
   if (e1 || e2) { setSaveState('Could not load'); alert((e1 || e2).message); return; }
   state.sections = sections || [];
   state.lessons = lessons || [];
+  // Come back to the lesson that was open before a refresh.
+  try {
+    const last = localStorage.getItem(LAST_LESSON_KEY);
+    if (last && state.lessons.some((l) => l.id === last)) state.currentLessonId = last;
+  } catch (e) {}
   renderOutline();
   renderEditor();
   updateStats();
@@ -693,8 +698,10 @@ async function openLesson(id) {
 }
 
 // ---------- Editor ----------
+const LAST_LESSON_KEY = 'seo_getforce_last_lesson';
 function renderEditor() {
   const lesson = currentLesson();
+  try { if (lesson) localStorage.setItem(LAST_LESSON_KEY, lesson.id); else localStorage.removeItem(LAST_LESSON_KEY); } catch (e) {}
   if (!lesson) shownLessonId = null;
   $('editor-empty').classList.toggle('hide', !!lesson);
   $('editor-body').classList.toggle('hide', !lesson);
