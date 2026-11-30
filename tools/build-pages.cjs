@@ -13,7 +13,7 @@ const TODAY = '2026-11-28';
 
 const css = home.match(/<style>([\s\S]*?:root\{[\s\S]*?)<\/style>/)[1];
 const themeInit = home.match(/<script>\(function\(\)\{var t;try\{t=localStorage\.getItem\('seo_getforce_theme'\)[\s\S]*?<\/script>/)[0];
-const fav = home.match(/<link rel="icon"[^>]*>/)[0];
+const fav = home.match(/<link rel="icon"[\s\S]*?<link rel="apple-touch-icon"[^>]*>/)[0];
 const header = home.match(/<header class="site">[\s\S]*?<\/header>/)[0];
 const themeBtn = header.match(/<button type="button" class="theme-toggle"[\s\S]*?<\/button>/)[0];
 const adminLink = header.match(/<a class="admin-link"[\s\S]*?<\/a>/)[0];
