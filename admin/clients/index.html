@@ -195,6 +195,8 @@ dialog.cdlg .row{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 .rich .gsc .gt > div{padding:12px 16px;color:#fff}
 .rich .gsc .gt .k{font-size:12px;opacity:.9}
 .rich .gsc .gt .v{font-size:24px;font-weight:600;line-height:1.2}
+.rich .gsc .gt2{grid-template-columns:repeat(2,1fr)}
+.rich .gsc .t4{background:#188038}.rich .gsc .t5{background:#80868b}
 .rich .gsc .t1{background:#4285f4}.rich .gsc .t2{background:#5e35b1}.rich .gsc .t3{background:#e37400}
 .rich .gsc table{width:100%;border-collapse:collapse;font-size:13px}
 .rich .gsc th{background:#f8f9fa;color:#5f6368;text-align:left;font-weight:600;padding:8px 12px;border-bottom:1px solid #e0e0e0;white-space:nowrap}
@@ -932,7 +934,11 @@ function renderMarkdown(source) {
       const inner = [];
       for (n++; n < lines.length && !/^:::\s*$/.test(lines[n].trim()); n++) inner.push(lines[n]);
       const tiles = (inner.find((l) => /^tiles:/i.test(l)) || 'tiles: - | - | -').replace(/^tiles:\s*/i, '').split('|').map((x) => x.trim());
-      const rows = inner.filter((l) => l.trim() && !/^tiles:/i.test(l)).map((l) => l.split('|').map((x) => x.trim()));
+      const rows = inner.filter((l) => l.trim() && !/^(tiles|kind):/i.test(l)).map((l) => l.split('|').map((x) => x.trim()));
+      if (inner.some((l) => /^kind:\s*indexing/i.test(l))) {
+        out.push(`<div class="gsc" data-src="${escapeHtml(inner.join('\n'))}"><div class="gh"><b>Page indexing</b> · Why pages aren't indexed</div><div class="gt gt2"><div class="t4"><div class="k">Indexed</div><div class="v">${escapeHtml(tiles[0] || '')}</div></div><div class="t5"><div class="k">Not indexed</div><div class="v">${escapeHtml(tiles[1] || '')}</div></div></div><table><thead><tr><th>Reason</th><th>Source</th><th>Pages</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${escapeHtml(r[0] || '')}${r[3] ? `<span class="nt">← ${escapeHtml(r[3])}</span>` : ''}</td><td>${escapeHtml(r[1] || '')}</td><td>${escapeHtml(r[2] || '')}</td></tr>`).join('')}</tbody></table><div class="gf">Example screen with made-up numbers</div></div>`);
+        continue;
+      }
       out.push(`<div class="gsc" data-src="${escapeHtml(inner.join('\n'))}"><div class="gh"><b>Performance</b> · Search results · last 3 months</div><div class="gt"><div class="t1"><div class="k">Total clicks</div><div class="v">${escapeHtml(tiles[0] || '')}</div></div><div class="t2"><div class="k">Total impressions</div><div class="v">${escapeHtml(tiles[1] || '')}</div></div><div class="t3"><div class="k">Average position</div><div class="v">${escapeHtml(tiles[2] || '')}</div></div></div><table><thead><tr><th>Top pages</th><th>Clicks</th><th>Impressions</th><th>Position</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${escapeHtml(r[0] || '')}${r[4] ? `<span class="nt">← ${escapeHtml(r[4])}</span>` : ''}</td><td>${escapeHtml(r[1] || '')}</td><td>${escapeHtml(r[2] || '')}</td><td>${escapeHtml(r[3] || '')}</td></tr>`).join('')}</tbody></table><div class="gf">Example screen with made-up numbers</div></div>`);
       continue;
     }
