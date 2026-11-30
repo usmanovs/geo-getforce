@@ -212,6 +212,10 @@ header.admin-top .btn{padding:7px 14px;font-size:13px}
 .rich code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
 .rich pre code{border:0;padding:0;background:none}
 .rich .empty-note{color:var(--muted)}
+.rich details.answers{margin:12px 0;border:1px dashed var(--line2);border-radius:12px;padding:10px 14px;background:var(--card)}
+.rich details.answers > summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.rich details.answers[open] > summary{margin-bottom:6px}
+
 .rich .flow{margin:18px 0;display:grid;gap:12px}
 .rich .flow-h{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .rich .flow-v{gap:22px;max-width:560px}
@@ -788,6 +792,7 @@ function htmlToMarkdown(root) {
       if (c.classList && c.classList.contains('flow')) { out.push('flow: ' + Array.from(c.querySelectorAll('.fs')).map((s) => { const t = inline(s.querySelector('.ft')).trim(); const d = s.querySelector('.fd'); return t + (d ? ' | ' + inline(d).trim() : ''); }).join(' → ')); return; }
       if (c.classList && c.classList.contains('chart')) { out.push(Array.from(c.querySelectorAll('.cr')).map((r) => 'bar: ' + ((r.querySelector('.cl') || {}).textContent || '').trim() + ' | ' + ((r.querySelector('.cv') || {}).textContent || '').trim()).join('\n')); return; }
       if (c.classList && c.classList.contains('serp')) { const g = (q) => ((c.querySelector(q) || {}).textContent || '').trim(); out.push('serp: ' + g('.st') + ' | ' + g('.su') + ' | ' + g('.sd')); return; }
+      if (tag === 'details') { const tmp = document.createElement('div'); Array.from(c.children).filter((k) => k.tagName.toLowerCase() !== 'summary').forEach((k) => tmp.appendChild(k.cloneNode(true))); out.push('::: answers\n' + htmlToMarkdown(tmp) + '\n:::'); return; }
       if (/^h[1-6]$/.test(tag)) {
         const level = Math.min(3, Number(tag[1]));
         const t = inline(c).replace(/\n/g, ' ').trim();
@@ -1041,6 +1046,13 @@ function renderMarkdown(source) {
       n--;
       const max = Math.max(...rows.map((r) => parseFloat(r[1])) , 0) || 1;
       out.push(`<div class="chart">${rows.map(([l, v]) => `<div class="cr"><span class="cl">${renderInline(l)}</span><span class="ct"><span class="cf" style="width:${Math.max(2, Math.round((parseFloat(v) || 0) / max * 100))}%"></span></span><span class="cv">${escapeHtml(v)}</span></div>`).join('')}</div>`);
+      continue;
+    }
+    if (/^:::\s*answers\s*$/i.test(line)) {
+      closePara(); closeList();
+      const inner = [];
+      for (n++; n < lines.length && !/^:::\s*$/.test(lines[n].trim()); n++) inner.push(lines[n]);
+      out.push(`<details class="answers"><summary>Show answers</summary>${renderMarkdown(inner.join('\n'))}</details>`);
       continue;
     }
     const heading = line.match(/^(#{1,3})\s+(.*)$/);
