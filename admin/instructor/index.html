@@ -553,6 +553,13 @@ function classDates(day1, count, weekdays) {
   }
   return out;
 }
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// Without a start date, show the pattern: Week 1 Mon, Wed, Fri, then Week 2 Mon, Wed, Fri...
+function patternLabel(n) {
+  const days = [...state.settings.weekdays].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+  const week = Math.floor((n - 1) / days.length) + 1;
+  return `Week ${week} · ${DAY_NAMES[days[(n - 1) % days.length]]}`;
+}
 const fmtDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
@@ -631,7 +638,7 @@ function renderPlanBar() {
   const nextDay = DAYS.find((d) => !state.days[d].completed);
   const dates = datesList();
   $('next-class').textContent = nextDay
-    ? `Next: Class ${nextDay}${dates ? ' · ' + fmtDate(dates[nextDay - 1]) : ''}`
+    ? `Next: Class ${nextDay} · ${dates ? fmtDate(dates[nextDay - 1]) : patternLabel(nextDay)}`
     : 'All classes completed';
   const total = state.lessons.length;
   const planned = state.lessons.filter((l) => l.day_number !== null).length;
@@ -688,7 +695,7 @@ function renderBoard() {
       <div class="col-head">
         <div class="col-top">
           <h3>Class ${d}</h3>
-          ${date ? `<span class="date-chip">${isToday ? 'Today · ' : ''}${fmtDate(date)}</span>` : ''}
+          <span class="date-chip">${date ? (isToday ? 'Today · ' : '') + fmtDate(date) : patternLabel(d)}</span>
           <button class="done-btn ${row.completed ? 'on' : ''}" type="button" data-done="${d}">${row.completed ? '✓ Completed' : 'Mark completed'}</button>
         </div>
         <input class="col-title" data-day="${d}" value="${escapeHtml(row.title || '')}" placeholder="Class theme" aria-label="Class ${d} theme">
