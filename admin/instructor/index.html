@@ -188,6 +188,22 @@ dialog.cdlg .row{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 .rich code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
 .rich pre code{border:0;padding:0;background:none}
 .rich .empty-note{color:var(--muted)}
+.rich .gsc{background:#fff;color:#202124;border:1px solid var(--line);border-radius:14px;margin:16px 0;font-family:Arial,Helvetica,sans-serif;max-width:680px;overflow:hidden}
+.rich .gsc .gh{padding:10px 16px;border-bottom:1px solid #e0e0e0;font-size:13px;color:#5f6368}
+.rich .gsc .gh b{color:#202124}
+.rich .gsc .gt{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid #e0e0e0}
+.rich .gsc .gt > div{padding:12px 16px;color:#fff}
+.rich .gsc .gt .k{font-size:12px;opacity:.9}
+.rich .gsc .gt .v{font-size:24px;font-weight:600;line-height:1.2}
+.rich .gsc .t1{background:#4285f4}.rich .gsc .t2{background:#5e35b1}.rich .gsc .t3{background:#e37400}
+.rich .gsc table{width:100%;border-collapse:collapse;font-size:13px}
+.rich .gsc th{background:#f8f9fa;color:#5f6368;text-align:left;font-weight:600;padding:8px 12px;border-bottom:1px solid #e0e0e0;white-space:nowrap}
+.rich .gsc td{padding:8px 12px;border-bottom:1px solid #eee;vertical-align:top;color:#202124}
+.rich .gsc td:nth-child(n+2){text-align:right;white-space:nowrap}
+.rich .gsc .nt{display:block;margin-top:3px;font-size:12px;color:#b3261e;font-weight:600}
+.rich .gsc tbody tr:nth-child(even) td{background:#fff}
+.rich .gsc .gf{padding:6px 16px;font-size:11px;color:#80868b;background:#f8f9fa}
+
 .rich details.answers{margin:12px 0;border:1px dashed var(--line2);border-radius:12px;padding:10px 14px;background:var(--card)}
 .rich details.answers > summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .rich details.answers[open] > summary{margin-bottom:6px}
@@ -463,6 +479,15 @@ function renderMarkdown(source) {
       const inner = [];
       for (n++; n < lines.length && !/^:::\s*$/.test(lines[n].trim()); n++) inner.push(lines[n]);
       out.push(`<details class="answers"><summary>Show answers</summary>${renderMarkdown(inner.join('\n'))}</details>`);
+      continue;
+    }
+    if (/^:::\s*gsc\s*$/i.test(line)) {
+      closePara(); closeList();
+      const inner = [];
+      for (n++; n < lines.length && !/^:::\s*$/.test(lines[n].trim()); n++) inner.push(lines[n]);
+      const tiles = (inner.find((l) => /^tiles:/i.test(l)) || 'tiles: - | - | -').replace(/^tiles:\s*/i, '').split('|').map((x) => x.trim());
+      const rows = inner.filter((l) => l.trim() && !/^tiles:/i.test(l)).map((l) => l.split('|').map((x) => x.trim()));
+      out.push(`<div class="gsc" data-src="${escapeHtml(inner.join('\n'))}"><div class="gh"><b>Performance</b> · Search results · last 3 months</div><div class="gt"><div class="t1"><div class="k">Total clicks</div><div class="v">${escapeHtml(tiles[0] || '')}</div></div><div class="t2"><div class="k">Total impressions</div><div class="v">${escapeHtml(tiles[1] || '')}</div></div><div class="t3"><div class="k">Average position</div><div class="v">${escapeHtml(tiles[2] || '')}</div></div></div><table><thead><tr><th>Top pages</th><th>Clicks</th><th>Impressions</th><th>Position</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${escapeHtml(r[0] || '')}${r[4] ? `<span class="nt">← ${escapeHtml(r[4])}</span>` : ''}</td><td>${escapeHtml(r[1] || '')}</td><td>${escapeHtml(r[2] || '')}</td><td>${escapeHtml(r[3] || '')}</td></tr>`).join('')}</tbody></table><div class="gf">Example screen with made-up numbers</div></div>`);
       continue;
     }
     const heading = line.match(/^(#{1,3})\s+(.*)$/);
