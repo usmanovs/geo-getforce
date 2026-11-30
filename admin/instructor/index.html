@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<title>GetForce SEO — Instructor · Class schedule</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('seo_getforce_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+<style>
+:root{
+  --bg:#f1f3f8;--card:#ffffff;--card2:#f1f4fb;--line:#e1e5f0;--line2:#cbd2e4;
+  --text:#0c1433;--muted:#5a637e;--accent:#2a49b8;--accent-dark:#1f3a99;--accent-soft:#e6ebfc;--on-accent:#ffffff;
+  --good:#12805a;--good-bg:#dcf4e9;--good-line:#9ad9bd;--on-good:#ffffff;--warn:#9a6508;--warn-bg:#fbefd6;
+  --bad:#c23535;--bad-bg:#fbe4e4;--radius:16px;
+  --header-bg:rgba(241,243,248,.86);
+  --shadow:0 1px 2px rgba(12,20,51,.05),0 14px 34px -20px rgba(12,20,51,.28);
+  --display:Unbounded,"Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light
+}
+:root[data-theme="dark"]{
+  --bg:#090e24;--card:#111836;--card2:#182149;--line:#252f5c;--line2:#34407a;
+  --text:#edf0fb;--muted:#a0a9c8;--accent:#93a8ff;--accent-dark:#b0c0ff;--accent-soft:#1b2659;--on-accent:#090e24;
+  --good:#4fd1a1;--good-bg:rgba(79,209,161,.14);--good-line:rgba(79,209,161,.4);--on-good:#06231a;--warn:#f0b54a;--warn-bg:rgba(240,181,74,.14);
+  --bad:#ff8080;--bad-bg:rgba(255,128,128,.14);
+  --header-bg:rgba(9,14,36,.86);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -20px rgba(0,0,0,.8);
+  color-scheme:dark
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.6 "Golos Text",-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hide{display:none !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:10px;font-weight:700;border:1px solid var(--line2);background:var(--card2);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent}
+.btn.small{font-size:13px;padding:7px 12px}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.icon-btn{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:6px;line-height:1;font-size:13px}
+.icon-btn:hover{color:var(--text);background:var(--card2)}
+.icon-btn.del:hover{color:var(--bad)}
+.icon-btn:disabled{opacity:.3;cursor:default;background:none}
+
+/* Top bar: title, overall progress, navigation */
+header.top{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+header.top h1{font-size:15px;flex:1;min-width:160px}
+.progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:14px}
+.progress .bar{width:150px;flex-shrink:0;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .25s}
+.progress .pct{color:var(--text)}
+.save-state{color:var(--muted);font-size:13px;min-width:60px;text-align:right}
+
+.page{padding:24px 0 90px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+
+/* Client picker */
+.client-bar{padding:18px;margin-bottom:18px}
+.client-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.client-head h2{font-size:14px;letter-spacing:.02em}
+.client-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.client-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);cursor:pointer;text-align:left;transition:border-color .15s,transform .15s,box-shadow .15s}
+.client-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.client-card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+.client-card .av{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--display);font-weight:700;font-size:16px}
+.client-card .nm{font-weight:700;line-height:1.25;display:block}
+.client-card .sub{font-size:12.5px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.client-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.client-actions .site{color:var(--accent);font-size:13px;font-weight:600;margin-right:auto}
+.client-actions .cur{font-weight:700}
+dialog.cdlg{border:1px solid var(--line2);border-radius:18px;background:var(--card);color:var(--text);padding:24px;width:min(420px,92vw);box-shadow:var(--shadow)}
+dialog.cdlg::backdrop{background:rgba(9,14,36,.55);backdrop-filter:blur(3px)}
+dialog.cdlg h3{font-size:16px;margin-bottom:16px}
+dialog.cdlg label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+dialog.cdlg input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card2)}
+dialog.cdlg .row{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+/* Section tabs */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px}
+.tab{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;cursor:pointer;color:var(--muted);max-width:240px}
+.tab span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab .ring{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1}
+.tab.done{color:var(--good);border-color:var(--good-line);background:var(--good-bg)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tab.add{border-style:dashed;background:none}
+
+/* Section header card */
+.section-card{padding:22px 24px;display:flex;align-items:center;gap:18px;margin-bottom:18px;flex-wrap:wrap}
+.section-card .where{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.section-card .main{flex:1;min-width:220px}
+.section-title{width:100%;background:none;border:0;border-bottom:1px solid transparent;font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em;padding:2px 0;color:var(--text)}
+.section-title:focus{outline:none;border-bottom-color:var(--accent)}
+.section-card .from{font-size:13px;color:var(--muted)}
+.done-btn{border:1px solid var(--line2);background:var(--card2);color:var(--muted);border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.done-btn.done{background:var(--good);border-color:var(--good);color:var(--on-good)}
+
+/* Notes for this client */
+.notes{margin-bottom:18px;overflow:hidden}
+.notes-head{padding:12px 20px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);font-size:14px}
+.notes textarea{display:block;width:100%;min-height:96px;resize:vertical;background:none;border:0;padding:14px 20px;line-height:1.6}
+.notes textarea:focus{outline:none;background:var(--card2)}
+
+/* Checklist */
+.checklist{padding:20px 24px}
+.checklist-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.checklist-head h2{font-size:15px;flex:1}
+.checklist-head .count{color:var(--muted);font-weight:700;font-size:14px}
+.task{border-top:1px solid var(--line);padding:10px 0}
+.task-row{display:flex;align-items:center;gap:10px}
+.check{width:24px;height:24px;border-radius:50%;border:2px solid var(--good);background:none;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;color:var(--on-good);font-size:13px;font-weight:800;padding:0}
+.check.done{background:var(--good)}
+.task-title{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid transparent;padding:4px 0}
+.task-title:focus{outline:none;border-bottom-color:var(--accent)}
+.task.done .task-title{color:var(--muted);text-decoration:line-through}
+.task .icon-btn{visibility:hidden}
+.task:hover .icon-btn,.task:focus-within .icon-btn{visibility:visible}
+.task .guide-btn{visibility:visible;color:var(--accent);font-weight:700}
+.task-detail{margin:10px 0 6px 34px;display:grid;gap:12px}
+.guide{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;line-height:1.7;background:var(--card2)}
+.guide .from{font-size:12px;color:var(--muted);font-weight:700;margin-top:12px}
+.guide h1,.guide h2,.guide h3{margin:16px 0 6px;line-height:1.25}
+.guide h1{font-size:18px}.guide h2{font-size:16px}.guide h3{font-size:15px}
+.guide p{margin:8px 0}.guide ul,.guide ol{margin:8px 0;padding-left:22px}
+.guide code{background:var(--card);border-radius:5px;padding:1px 6px;font-size:.92em}
+.guide a{color:var(--accent)}
+.task-notes{width:100%;min-height:64px;resize:vertical;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;line-height:1.55}
+.add-task{margin-top:12px}
+
+.empty{border:1px dashed var(--line2);border-radius:18px;padding:44px 20px;text-align:center;color:var(--muted)}
+.empty p{max-width:520px;margin:0 auto 16px}
+.plan-tools{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+#loading{min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+.guide .table-wrap{overflow-x:auto;margin:12px 0}
+.guide table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.guide th,.guide td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+.guide th{background:var(--card2);font-weight:600;white-space:nowrap}
+.guide pre{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0;font-size:13px;line-height:1.55}
+.guide pre code{background:none;padding:0}
+.guide li.check{list-style:none;margin-left:-20px}
+.guide li.check span{color:var(--accent);margin-right:4px}
+/* Lesson reading view: teaching-material styling */
+.rich{font-size:16px;line-height:1.7;max-width:78ch}
+.rich h1,.rich h2,.rich h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.rich h1{font-size:20px;margin:22px 0 10px}
+.rich h2{font-size:16px;margin:24px 0 10px}
+.rich h3{font-size:15px;margin:18px 0 8px}
+.rich > :first-child{margin-top:0}
+.rich p{margin:10px 0}
+.rich p.goal{font-size:17px;line-height:1.6;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin:0 0 20px}
+.rich strong{font-weight:700}
+.rich ul,.rich ol{list-style:none;padding-left:0;margin:10px 0}
+.rich ul > li{position:relative;padding-left:22px;margin:7px 0}
+.rich ul > li::before{content:"";position:absolute;left:5px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.rich ol{counter-reset:step}
+.rich ol > li{counter-increment:step;position:relative;padding-left:38px;margin:10px 0;min-height:26px}
+.rich ol > li::before{content:counter(step);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rich li.check{padding-left:0;margin-left:0;display:flex;gap:10px;align-items:baseline}
+.rich li.check::before{display:none}
+.rich li.check span{color:var(--accent);font-size:17px;line-height:1}
+.rich .blk{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:14px 18px 8px;margin:18px 0}
+.rich .blk > h2{margin:0 0 6px;font-size:14px;color:var(--accent)}
+.rich .blk > :last-child{margin-bottom:6px}
+.rich .blk-done{background:var(--good-bg);border-color:var(--good-line)}
+.rich .blk-done > h2{color:var(--good)}
+.rich .blk-done ul > li::before{background:var(--good)}
+.rich .blk-avoid{background:var(--bad-bg);border-color:transparent}
+.rich .blk-avoid > h2{color:var(--bad)}
+.rich .blk-avoid ul > li::before{background:var(--bad)}
+.rich .table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto;margin:14px 0}
+.rich table{font-size:14px}
+.rich th{background:var(--accent-soft);color:var(--text)}
+.rich tbody tr:nth-child(even) td{background:var(--card2)}
+.rich td,.rich th{border-bottom:1px solid var(--line)}
+.rich tbody tr:last-child td{border-bottom:0}
+.rich blockquote,.rich pre{margin:14px 0}
+.rich code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+.rich pre code{border:0;padding:0;background:none}
+.rich .empty-note{color:var(--muted)}
+.rich details.answers{margin:12px 0;border:1px dashed var(--line2);border-radius:12px;padding:10px 14px;background:var(--card)}
+.rich details.answers > summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.rich details.answers[open] > summary{margin-bottom:6px}
+
+.rich .flow{margin:18px 0;display:grid;gap:12px}
+.rich .flow-h{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.rich .flow-v{gap:22px;max-width:560px}
+.rich .fs{position:relative;display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--accent);border-radius:14px;padding:12px 14px}
+.rich .fs b{grid-row:1;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:14px}
+.rich .ft{font-weight:700;font-size:15px;line-height:1.3}
+.rich .fs:has(.fd) b{grid-row:1 / span 2}
+.rich .fd{grid-column:2;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:2px}
+.rich .flow-h .fs:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-size:20px;width:22px;text-align:center}
+.rich .flow-v .fs:not(:last-child)::after{content:"↓";position:absolute;left:21px;bottom:-24px;color:var(--accent);font-weight:700;font-size:20px;line-height:1}
+@media(max-width:640px){.rich .flow-h{grid-template-columns:1fr;gap:22px}.rich .flow-h .fs:not(:last-child)::after{content:"↓";right:auto;left:21px;top:auto;bottom:-24px;transform:none;width:auto;line-height:1}}
+
+.rich .chart{margin:16px 0;display:grid;gap:10px;max-width:640px}
+.rich .cr{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;font-size:14px}
+.rich .cl{font-weight:600}
+.rich .ct{height:22px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.rich .cf{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-dark,var(--accent)));min-width:6px}
+.rich .cr:nth-child(2) .cf{opacity:.85}.rich .cr:nth-child(3) .cf{opacity:.7}.rich .cr:nth-child(n+4) .cf{opacity:.55}
+.rich .cv{font-weight:700;text-align:right}
+@media(max-width:520px){.rich .cr{grid-template-columns:80px 1fr 52px;gap:8px}}
+
+/* Visual blocks */
+.rich .callout{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 16px;margin:16px 0;border:1px solid transparent;background:var(--accent-soft)}
+.rich .callout .ci{font-size:20px;line-height:1.4;flex-shrink:0}
+.rich .callout > div{flex:1;min-width:0}
+.rich .c-tip{background:var(--warn-bg)}
+.rich .c-warn,.rich .c-bad{background:var(--bad-bg)}
+.rich .c-good{background:var(--good-bg);border-color:var(--good-line)}
+.rich .serp{background:#fff;color:#202124;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0;font-family:Arial,Helvetica,sans-serif;max-width:600px}
+.rich .serp .su{font-size:13px;color:#4d5156;margin-bottom:2px}
+.rich .serp .st{font-size:20px;line-height:1.3;color:#1a0dab;margin-bottom:3px}
+.rich .serp .sd{font-size:14px;line-height:1.58;color:#4d5156}
+.rich .serp::before{content:"What the customer sees in Google";display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#80868b;margin-bottom:8px}
+.rich .blk-plain{background:var(--accent-soft);border-color:transparent}
+.rich .blk-words{background:var(--card2)}
+.rich .blk-plain > h2::before{content:"💬 "}
+.rich .blk-words > h2::before{content:"📖 "}
+.rich .blk-key > h2::before{content:"🔑 "}
+.rich .blk-do > h2::before{content:"🛠️ "}
+.rich .blk-avoid > h2::before{content:"🚫 "}
+.rich .blk-done > h2::before{content:"✅ "}
+
+.lesson-preview.rich{border:0;padding:4px 2px 12px;min-height:360px}
+@media (max-width:640px){
+  .progress .bar{width:90px}
+  .section-title{font-size:20px}
+  .checklist,.section-card{padding:16px}
+  .task-detail{margin-left:0}
+}
+/* Light by default, with the same dark switch (and saved choice) as the public site */
+body{transition:background-color .2s,color .2s}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle .i-sun{display:none}
+[data-theme="dark"] .theme-toggle .i-sun{display:block}
+[data-theme="dark"] .theme-toggle .i-moon{display:none}
+/* Instructor board */
+.wrap.wide{max-width:none;padding:0 20px}
+.wide-page{padding:12px 16px}
+.planbar{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border-radius:12px}
+.pb-item{display:flex;flex-direction:column;gap:6px}
+.pb-item.grow{flex:1;min-width:160px}
+.pb-item label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pb-item input[type=date]{padding:4px 8px;border-radius:8px;border:1px solid var(--line2);background:var(--card2)}
+.wd{display:flex;gap:4px}
+.wd button{width:28px;height:26px;border-radius:7px;border:1px solid var(--line2);background:var(--card2);font-weight:700;font-size:12px;cursor:pointer;color:var(--muted)}
+.wd button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.muted{color:var(--muted);font-size:13px}
+#next-class{font-weight:700}
+.board{display:flex;gap:10px;align-items:flex-start;overflow-x:auto;padding-bottom:24px}
+.col{flex:0 0 290px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:calc(100vh - 110px)}
+.col.unassigned{background:var(--card2)}
+.col.done{opacity:.8}
+.col-head{padding:8px 10px 6px;border-bottom:1px solid var(--line)}
+.col-top{display:flex;align-items:center;gap:8px}
+.col-top h3{font-size:13.5px;flex:1}
+.date-chip{font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 10px}
+.col-title{width:100%;margin-top:4px;font-size:12.5px;border:0;border-bottom:1px dashed var(--line2);background:none;font:inherit;font-weight:600;color:var(--text);padding:4px 0}
+.col-title:focus{outline:none;border-bottom-color:var(--accent)}
+.col-meta{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;color:var(--muted)}
+.col-scroll{overflow:auto;padding:6px 8px;display:flex;flex-direction:column;gap:6px}
+.list{display:flex;flex-direction:column;gap:3px;min-height:44px;border-radius:12px;padding:2px}
+.list.over{background:var(--accent-soft)}
+.card{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:4px 6px 4px 4px;cursor:grab}
+.col.unassigned .card{background:var(--card)}
+.card.note{background:var(--warn-bg);border-color:transparent}
+.card.dragging{opacity:.4}
+.card.covered .t{text-decoration:line-through;color:var(--muted)}
+.card .grip{color:var(--muted);cursor:grab;user-select:none;font-size:14px;padding:0 2px}
+.card .t{flex:1;min-width:0;text-align:left;background:none;border:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--text);cursor:pointer;line-height:1.3}
+.card .t:hover{color:var(--accent)}
+.card .chip{font-size:9.5px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--card2);color:var(--muted);flex-shrink:0}
+.card .chip.draft{background:var(--warn-bg);color:var(--warn)}
+.card input[type=checkbox]{width:14px;height:14px;accent-color:var(--good);flex-shrink:0}
+.card .mv{display:flex;flex-direction:column;gap:0}
+.card .mv button{background:none;border:0;cursor:pointer;color:var(--muted);font-size:10px;line-height:1;padding:1px 3px}
+.card .mv button:hover{color:var(--accent)}
+.card .note-input{flex:1;min-width:0;border:0;background:rgba(255,255,255,.5);border-radius:6px;padding:3px 6px;font:inherit;font-size:13.5px;font-weight:600;color:var(--text)}
+.card .del{background:none;border:0;cursor:pointer;color:var(--muted)}
+.card .del:hover{color:var(--bad)}
+.empty-list{font-size:11.5px;color:var(--muted);text-align:center;padding:6px}
+.add-note{align-self:flex-start;background:none;border:0;color:var(--accent);font-weight:700;font-size:12.5px;cursor:pointer;padding:2px 4px}
+details.fld{border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+details.fld > summary{cursor:pointer;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:5px 10px;display:flex;align-items:center;gap:8px;list-style:none}
+details.fld > summary::-webkit-details-marker{display:none}
+details.fld > summary .cp{margin-left:auto;font-size:12px;text-transform:none;letter-spacing:0;color:var(--accent);background:none;border:0;cursor:pointer;font-weight:700}
+details.fld[open] > summary{border-bottom:1px solid var(--line)}
+details.fld textarea{width:100%;min-height:110px;border:0;background:transparent;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.5;resize:vertical;color:var(--text)}
+details.fld textarea:focus{outline:none}
+.done-btn{border:1.5px solid var(--good-line);background:transparent;color:var(--good);border-radius:8px;font-weight:700;font-size:11px;padding:3px 8px;cursor:pointer;margin-left:auto}
+.done-btn.on{background:var(--good);color:var(--on-good);border-color:var(--good)}
+dialog.lessondlg{border:1px solid var(--line2);border-radius:18px;background:var(--card);color:var(--text);padding:20px 24px;width:min(860px,94vw);max-height:90vh;box-shadow:var(--shadow)}
+dialog.lessondlg::backdrop{background:rgba(9,14,36,.55);backdrop-filter:blur(3px)}
+.ld-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ld-where{flex:1;color:var(--muted);font-size:13px}
+dialog.lessondlg h2{font-size:20px;margin:6px 0 14px}
+@media (max-width:640px){.col{flex-basis:86vw}}
+</style>
+</head>
+<body>
+<div id="loading">Loading…</div>
+
+<div id="app" class="hide">
+  <header class="top">
+    <div class="wrap wide">
+      <h1>GetForce SEO — Instructor · Class schedule</h1>
+      <div class="progress" title="Classes marked as completed">
+        <span id="progress-count">0 of 7 classes completed</span>
+        <span class="bar"><i id="progress-bar" style="width:0"></i></span>
+      </div>
+      <span class="save-state" id="save-state"></span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Light / dark">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+      <a class="btn ghost small" href="/admin/">Master material</a>
+      <a class="btn ghost small" href="/admin/clients/">Client plans</a>
+      <button class="btn small" id="signout-btn">Sign out</button>
+    </div>
+  </header>
+
+  <div class="page wide-page">
+    <div class="panel planbar">
+      <div class="pb-item">
+        <label for="start-date">Class 1 date</label>
+        <input type="date" id="start-date">
+      </div>
+      <div class="pb-item">
+        <label>Classes run on</label>
+        <div class="wd" id="weekdays"></div>
+      </div>
+      <div class="pb-item grow" id="next-class"></div>
+      <div class="pb-item"><span class="muted" id="plan-stats"></span></div>
+      <button class="btn small danger" id="reset-btn" title="Clear every covered mark and completed class, to reuse for a new cohort">Reset for a new cohort</button>
+    </div>
+
+    <div class="board" id="board"></div>
+  </div>
+</div>
+
+<dialog class="lessondlg" id="lesson-dlg">
+  <div class="ld-head">
+    <button class="btn small" id="ld-prev">← Previous</button>
+    <button class="btn small" id="ld-next">Next →</button>
+    <span class="ld-where" id="ld-where"></span>
+    <button class="btn small ghost" id="ld-edit">Edit in master material</button>
+    <button class="btn small" id="ld-close">Close</button>
+  </div>
+  <h2 id="ld-title"></h2>
+  <div class="rich lesson-preview" id="ld-body"></div>
+</dialog>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://tgfwdwbnucblllszbojr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_LsI-j94yxwlS7Hlm2ApYVg_Pt6jMe9I'; // publishable key: safe in the browser
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderInline(text) {
+  return escapeHtml(text)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+
+function renderMarkdown(source) {
+  if (!source.trim()) return '<p class="empty-note">Nothing written yet.</p>';
+  const out = [];
+  const lines = source.split('\n');
+  let list = null;
+  let para = [];
+  let block = false;
+  const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  const closePara = () => {
+    if (!para.length) return;
+    const html = para.join('<br>');
+    out.push(html.startsWith('<strong>Goal:</strong>') ? `<p class="goal">${html}</p>` : `<p>${html}</p>`);
+    para = [];
+  };
+  const closeBlock = () => { if (block) { out.push('</div>'); block = false; } };
+  // Level-2 headings with these names open a coloured box that runs to the next heading.
+  const BLOCKS = [[/^(done when|check yourself)/i, 'done'], [/^avoid/i, 'avoid'], [/^in plain words/i, 'plain'], [/^(words you need|good to know|remember|what the columns mean)/i, 'words'], [/^(key points|the rule|rules)\b/i, 'key'], [/^(do|steps|exercises?)\b/i, 'do']];
+  const cells = (row) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  for (let n = 0; n < lines.length; n++) {
+    const line = lines[n].trimEnd();
+    // Fenced code block
+    if (/^```/.test(line)) {
+      closePara(); closeList();
+      const code = [];
+      for (n++; n < lines.length && !/^```/.test(lines[n]); n++) code.push(lines[n]);
+      out.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+      continue;
+    }
+    // Table: a header row followed by a |---|---| row
+    if (line.startsWith('|') && n + 1 < lines.length && /^\s*\|?\s*:?-{3,}:?\s*\|/.test(lines[n + 1])) {
+      closePara(); closeList();
+      const head = cells(line);
+      const rows = [];
+      for (n += 2; n < lines.length && lines[n].trim().startsWith('|'); n++) rows.push(cells(lines[n]));
+      n--;
+      out.push(`<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${renderInline(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${head.map((_, i) => `<td>${renderInline(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    // Visual blocks: callout (> 💡 text), flow (flow: A → B → C) and a mock Google result (serp: title | url | description)
+    const call = line.match(/^>\s*(💡|⚠️|📌|🔎|✅|❌)\s*(.*)$/u);
+    if (call) {
+      closePara(); closeList();
+      const k = { '💡': 'tip', '⚠️': 'warn', '📌': 'note', '🔎': 'ex', '✅': 'good', '❌': 'bad' }[call[1]];
+      out.push(`<div class="callout c-${k}"><span class="ci" aria-hidden="true">${call[1]}</span><div>${renderInline(call[2])}</div></div>`);
+      continue;
+    }
+    const fl = line.match(/^flow:\s*(.+)$/i);
+    if (fl) {
+      closePara(); closeList();
+      const steps = fl[1].split(/\s*(?:→|->)\s*/).filter(Boolean);
+      out.push(`<div class="flow ${steps.length <= 4 ? 'flow-h' : 'flow-v'}" style="--n:${steps.length}">${steps.map((s, i) => { const [t, d] = s.split(/\s+\|\s+/); return `<div class="fs"><b>${i + 1}</b><span class="ft">${renderInline(t)}</span>${d ? `<span class="fd">${renderInline(d)}</span>` : ''}</div>`; }).join('')}</div>`);
+      continue;
+    }
+    const sp = line.match(/^serp:\s*(.+)$/i);
+    if (sp) {
+      closePara(); closeList();
+      const [t, u, d] = sp[1].split(/\s+\|\s+/);
+      out.push(`<div class="serp"><div class="su">${escapeHtml(u || '')}</div><div class="st">${escapeHtml(t || '')}</div><div class="sd">${escapeHtml(d || '')}</div></div>`);
+      continue;
+    }
+    const bar = line.match(/^bar:\s*(.+)$/i);
+    if (bar) {
+      closePara(); closeList();
+      const rows = [];
+      for (; n < lines.length; n++) {
+        const m = lines[n].trimEnd().match(/^bar:\s*(.+?)\s+\|\s+(.+)$/i);
+        if (!m) break;
+        rows.push([m[1], m[2]]);
+      }
+      n--;
+      const max = Math.max(...rows.map((r) => parseFloat(r[1])) , 0) || 1;
+      out.push(`<div class="chart">${rows.map(([l, v]) => `<div class="cr"><span class="cl">${renderInline(l)}</span><span class="ct"><span class="cf" style="width:${Math.max(2, Math.round((parseFloat(v) || 0) / max * 100))}%"></span></span><span class="cv">${escapeHtml(v)}</span></div>`).join('')}</div>`);
+      continue;
+    }
+    if (/^:::\s*answers\s*$/i.test(line)) {
+      closePara(); closeList();
+      const inner = [];
+      for (n++; n < lines.length && !/^:::\s*$/.test(lines[n].trim()); n++) inner.push(lines[n]);
+      out.push(`<details class="answers"><summary>Show answers</summary>${renderMarkdown(inner.join('\n'))}</details>`);
+      continue;
+    }
+    const heading = line.match(/^(#{1,3})\s+(.*)$/);
+    const bullet = line.match(/^\s*[-*]\s+(.*)$/);
+    const numbered = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (heading) {
+      closePara(); closeList();
+      const level = heading[1].length;
+      if (level <= 2) closeBlock();
+      const kind = level === 2 ? (BLOCKS.find(([re]) => re.test(heading[2])) || [])[1] : null;
+      if (kind) { out.push(`<div class="blk blk-${kind}">`); block = true; }
+      out.push(`<h${level}>${renderInline(heading[2])}</h${level}>`);
+    } else if (bullet || numbered) {
+      closePara();
+      const tag = bullet ? 'ul' : 'ol';
+      if (list !== tag) {
+        closeList();
+        // Keep the author's numbers when a list resumes after a code block or a paragraph.
+        const first = numbered ? Number(line.match(/^\s*(\d+)/)[1]) : 1;
+        out.push(tag === 'ol' && first > 1 ? `<ol style="counter-reset:step ${first - 1}">` : `<${tag}>`);
+        list = tag;
+      }
+      const text = (bullet || numbered)[1];
+      const box = bullet && text.match(/^\[( |x)\]\s+(.*)$/i);
+      out.push(box
+        ? `<li class="check"><span aria-hidden="true">${box[1] === ' ' ? '☐' : '☑'}</span> ${renderInline(box[2])}</li>`
+        : `<li>${renderInline(text)}</li>`);
+    } else if (!line.trim()) {
+      closePara(); closeList();
+    } else {
+      closeList();
+      para.push(renderInline(line));
+    }
+  }
+  closePara(); closeList(); closeBlock();
+  return out.join('\n');
+}
+
+const $ = (id) => document.getElementById(id);
+const show = (el, on = true) => el.classList.toggle('hide', !on);
+const DAYS = [1, 2, 3, 4, 5, 6, 7];
+const WEEKDAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const LAST_LESSON_KEY = 'seo_getforce_last_lesson';
+
+const state = {
+  sections: [],
+  lessons: [],
+  notes: [],
+  days: {},          // day_number -> class_days row
+  settings: { start_date: null, weekdays: [1, 3, 5] },
+  previewId: null,
+  drag: null,
+  collapsed: {},     // completed classes can be reopened
+};
+
+// ---------- helpers ----------
+let saveTimer = null;
+function flashSaved(text = 'Saved') {
+  const el = $('save-state');
+  el.textContent = text;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { el.textContent = ''; }, 1500);
+}
+function fail(error) {
+  console.error(error);
+  $('save-state').textContent = 'Could not save';
+  alert(error.message || String(error));
+}
+
+function parseDateOnly(v) {
+  if (!v) return null;
+  const [y, m, d] = v.split('-').map(Number);
+  return y && m && d ? new Date(y, m - 1, d) : null;
+}
+function toDateOnly(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+// Class 1 is the date you pick; every next class snaps to the next chosen weekday.
+function classDates(day1, count, weekdays) {
+  const out = [new Date(day1.getFullYear(), day1.getMonth(), day1.getDate())];
+  const days = weekdays.length ? weekdays : [1, 3, 5];
+  let cur = out[0];
+  while (out.length < count) {
+    cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+    let guard = 0;
+    while (!days.includes(cur.getDay()) && guard++ < 8) cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+    out.push(cur);
+  }
+  return out;
+}
+const fmtDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+
+const sectionOf = (id) => state.sections.find((s) => s.id === id);
+const chipOf = (lesson) => {
+  const t = sectionOf(lesson.section_id)?.title || '';
+  const m = t.match(/^((?:SEO|GEO|Practice) \d+)\./);
+  return m ? m[1] : (t.startsWith('Start here') ? 'Start' : '');
+};
+
+// A board item is a lesson or an instructor note.
+function boardItems() {
+  const lessons = state.lessons.map((l) => ({ kind: 'lesson', id: l.id, title: l.title, day: l.day_number, order: l.schedule_order, covered: l.covered, status: l.status, chip: chipOf(l), sort0: sectionOrder(l) }));
+  const notes = state.notes.map((n) => ({ kind: 'note', id: n.id, title: n.title, day: n.day_number, order: n.schedule_order, covered: n.covered, sort0: 0 }));
+  return [...lessons, ...notes];
+}
+function sectionOrder(l) {
+  const s = sectionOf(l.section_id);
+  return (s?.order_index ?? 99) * 100 + (l.order_index ?? 0);
+}
+function itemsIn(day) {
+  return boardItems()
+    .filter((i) => (i.day ?? null) === day)
+    .sort((a, b) => (day === null ? a.sort0 - b.sort0 : (a.order ?? 999) - (b.order ?? 999)));
+}
+function orderedBoard() {
+  return [...DAYS.flatMap((d) => itemsIn(d)), ...itemsIn(null)].filter((i) => i.kind === 'lesson');
+}
+
+// ---------- start ----------
+async function init() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) { location.replace('/admin/'); return; }
+  const { data: roles } = await supabase.from('user_roles').select('role').eq('user_id', session.user.id);
+  if (!roles?.some((r) => r.role === 'admin')) { location.replace('/admin/'); return; }
+
+  const [sections, lessons, notes, days, settings] = await Promise.all([
+    supabase.from('material_sections').select('*').order('order_index'),
+    supabase.from('material_lessons').select('id,section_id,title,status,order_index,day_number,schedule_order,covered').order('order_index'),
+    supabase.from('instructor_notes').select('*').order('schedule_order'),
+    supabase.from('class_days').select('*').order('day_number'),
+    supabase.from('class_settings').select('*').eq('id', 1).maybeSingle(),
+  ]);
+  const error = sections.error || lessons.error || notes.error || days.error || settings.error;
+  if (error) { $('loading').textContent = `Could not load: ${error.message}`; return; }
+  state.sections = sections.data || [];
+  state.lessons = lessons.data || [];
+  state.notes = notes.data || [];
+  (days.data || []).forEach((d) => { state.days[d.day_number] = d; });
+  if (settings.data) state.settings = { start_date: settings.data.start_date, weekdays: settings.data.weekdays || [1, 3, 5] };
+  DAYS.forEach((d) => { if (!state.days[d]) state.days[d] = { day_number: d, title: '', pre_class_message: '', pre_class_message_2: '', homework: '', completed: false }; });
+  DAYS.forEach((d) => { state.collapsed[d] = !!state.days[d].completed; });
+
+  show($('loading'), false);
+  show($('app'));
+  render();
+}
+
+// ---------- rendering ----------
+function render() {
+  renderPlanBar();
+  renderBoard();
+}
+
+function datesList() {
+  const d1 = parseDateOnly(state.settings.start_date);
+  return d1 ? classDates(d1, DAYS.length, state.settings.weekdays) : null;
+}
+
+function renderPlanBar() {
+  const done = DAYS.filter((d) => state.days[d].completed).length;
+  $('progress-count').textContent = `${done} of ${DAYS.length} classes completed`;
+  $('progress-bar').style.width = `${Math.round((done / DAYS.length) * 100)}%`;
+  $('start-date').value = state.settings.start_date || '';
+  $('weekdays').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((w) => `<button type="button" data-wd="${w}" aria-pressed="${state.settings.weekdays.includes(w)}">${WEEKDAY_LABELS[w]}</button>`).join('');
+  const nextDay = DAYS.find((d) => !state.days[d].completed);
+  const dates = datesList();
+  $('next-class').textContent = nextDay
+    ? `Next: Class ${nextDay}${dates ? ' · ' + fmtDate(dates[nextDay - 1]) : ''}`
+    : 'All classes completed';
+  const total = state.lessons.length;
+  const planned = state.lessons.filter((l) => l.day_number !== null).length;
+  const covered = state.lessons.filter((l) => l.covered).length;
+  $('plan-stats').textContent = `${planned} of ${total} lessons planned · ${covered} covered`;
+}
+
+function cardHtml(item) {
+  if (item.kind === 'note') {
+    return `<div class="card note ${item.covered ? 'covered' : ''}" draggable="true" data-kind="note" data-id="${item.id}">
+      <span class="grip" aria-hidden="true">⋮⋮</span>
+      <input type="checkbox" class="cov" ${item.covered ? 'checked' : ''} aria-label="Covered">
+      <input class="note-input" value="${escapeHtml(item.title)}" aria-label="Note">
+      <span class="chip">Note</span>
+      <button class="del" title="Delete note" aria-label="Delete note">✕</button>
+    </div>`;
+  }
+  return `<div class="card ${item.covered ? 'covered' : ''}" draggable="true" data-kind="lesson" data-id="${item.id}">
+    <span class="grip" aria-hidden="true">⋮⋮</span>
+    <input type="checkbox" class="cov" ${item.covered ? 'checked' : ''} aria-label="Covered">
+    <button class="t" type="button" title="Preview this lesson">${escapeHtml(item.title)}</button>
+    ${item.status !== 'ready' ? '<span class="chip draft">draft</span>' : ''}
+    ${item.chip ? `<span class="chip">${escapeHtml(item.chip)}</span>` : ''}
+    <span class="mv"><button type="button" class="up" title="Move up">▲</button><button type="button" class="dn" title="Move down">▼</button></span>
+  </div>`;
+}
+
+function fieldHtml(day, key, label, value, open) {
+  return `<details class="fld" ${open ? 'open' : ''}><summary>${label}<button type="button" class="cp" data-copy="${key}" data-day="${day}">Copy</button></summary><textarea data-day="${day}" data-key="${key}" placeholder="${label}…">${escapeHtml(value || '')}</textarea></details>`;
+}
+
+function renderBoard() {
+  const dates = datesList();
+  const today = new Date();
+  const cols = [];
+  // Unassigned
+  const un = itemsIn(null);
+  cols.push(`<section class="col unassigned" data-col="0">
+    <div class="col-head"><div class="col-top"><h3>Unassigned</h3><span class="muted">${un.filter((i) => i.kind === 'lesson').length} lesson(s)</span></div></div>
+    <div class="col-scroll">
+      <div class="list" data-col="0">${un.length ? un.map(cardHtml).join('') : '<div class="empty-list">Everything is planned.</div>'}</div>
+      <button class="add-note" data-col="0" type="button">+ Add note</button>
+    </div>
+  </section>`);
+  DAYS.forEach((d) => {
+    const row = state.days[d];
+    const items = itemsIn(d);
+    const lessonCount = items.filter((i) => i.kind === 'lesson').length;
+    const covered = items.filter((i) => i.covered).length;
+    const date = dates ? dates[d - 1] : null;
+    const isToday = date && sameDay(date, today);
+    const collapsed = row.completed && state.collapsed[d];
+    cols.push(`<section class="col ${row.completed ? 'done' : ''}" data-col="${d}">
+      <div class="col-head">
+        <div class="col-top">
+          <h3>Class ${d}</h3>
+          ${date ? `<span class="date-chip">${isToday ? 'Today · ' : ''}${fmtDate(date)}</span>` : ''}
+          <button class="done-btn ${row.completed ? 'on' : ''}" type="button" data-done="${d}">${row.completed ? '✓ Completed' : 'Mark completed'}</button>
+        </div>
+        <input class="col-title" data-day="${d}" value="${escapeHtml(row.title || '')}" placeholder="Class theme" aria-label="Class ${d} theme">
+        <div class="col-meta"><span>${lessonCount} lesson(s)</span><span>${covered} covered</span>${row.completed ? `<button type="button" class="add-note" data-toggle="${d}">${collapsed ? 'Show' : 'Hide'}</button>` : ''}</div>
+      </div>
+      ${collapsed ? '' : `<div class="col-scroll">
+        <div class="list" data-col="${d}">${items.length ? items.map(cardHtml).join('') : '<div class="empty-list">Drop lessons here.</div>'}</div>
+        <button class="add-note" data-col="${d}" type="button">+ Add note</button>
+        ${fieldHtml(d, 'pre_class_message', 'Pre-class message 1', row.pre_class_message, false)}
+        ${fieldHtml(d, 'pre_class_message_2', 'Pre-class message 2', row.pre_class_message_2, false)}
+        ${fieldHtml(d, 'homework', 'Homework', row.homework, false)}
+      </div>`}
+    </section>`);
+  });
+  $('board').innerHTML = cols.join('');
+}
+
+// ---------- saving ----------
+const timers = {};
+function saveDayField(day, field, value) {
+  state.days[day][field] = value;
+  const key = `${day}:${field}`;
+  clearTimeout(timers[key]);
+  timers[key] = setTimeout(async () => {
+    $('save-state').textContent = 'Saving…';
+    const { error } = await supabase.from('class_days').upsert({ day_number: day, [field]: value }, { onConflict: 'day_number' });
+    if (error) return fail(error);
+    flashSaved();
+  }, 600);
+}
+async function saveSettings(patch) {
+  state.settings = { ...state.settings, ...patch };
+  const { error } = await supabase.from('class_settings').upsert({ id: 1, ...state.settings }, { onConflict: 'id' });
+  if (error) return fail(error);
+  flashSaved();
+  render();
+}
+
+// Put an item in a column at an index, then renumber both columns.
+async function moveItem(kind, id, toCol, index) {
+  const pool = boardItems();
+  const item = pool.find((i) => i.kind === kind && i.id === id);
+  if (!item) return;
+  const fromDay = item.day ?? null;
+  const toDay = toCol === 0 ? null : toCol;
+  const dest = itemsIn(toDay).filter((i) => !(i.kind === kind && i.id === id));
+  const at = Math.max(0, Math.min(index, dest.length));
+  dest.splice(at, 0, item);
+  const updates = [];
+  const apply = (list, day) => list.forEach((it, i) => {
+    const order = day === null ? null : i + 1;
+    if ((it.day ?? null) !== day || (it.order ?? null) !== order) updates.push({ kind: it.kind, id: it.id, day_number: day, schedule_order: order });
+  });
+  apply(dest, toDay);
+  if (fromDay !== toDay) apply(itemsIn(fromDay).filter((i) => !(i.kind === kind && i.id === id)), fromDay);
+  if (!updates.length) return;
+  for (const u of updates) {
+    const arr = u.kind === 'lesson' ? state.lessons : state.notes;
+    const row = arr.find((r) => r.id === u.id);
+    if (row) { row.day_number = u.day_number; row.schedule_order = u.schedule_order; }
+  }
+  render();
+  $('save-state').textContent = 'Saving…';
+  const results = await Promise.all(updates.map((u) => supabase.from(u.kind === 'lesson' ? 'material_lessons' : 'instructor_notes').update({ day_number: u.day_number, schedule_order: u.schedule_order }).eq('id', u.id)));
+  const bad = results.find((r) => r.error);
+  if (bad) return fail(bad.error);
+  flashSaved();
+}
+
+async function setCovered(kind, id, value) {
+  const arr = kind === 'lesson' ? state.lessons : state.notes;
+  const row = arr.find((r) => r.id === id);
+  if (!row) return;
+  row.covered = value;
+  render();
+  const { error } = await supabase.from(kind === 'lesson' ? 'material_lessons' : 'instructor_notes').update({ covered: value }).eq('id', id);
+  if (error) return fail(error); flashSaved();
+}
+
+async function toggleDone(day) {
+  const next = !state.days[day].completed;
+  state.days[day].completed = next;
+  state.collapsed[day] = next;
+  const ids = state.lessons.filter((l) => l.day_number === day).map((l) => l.id);
+  const noteIds = state.notes.filter((n) => n.day_number === day).map((n) => n.id);
+  state.lessons.forEach((l) => { if (l.day_number === day) l.covered = next; });
+  state.notes.forEach((n) => { if (n.day_number === day) n.covered = next; });
+  render();
+  const calls = [supabase.from('class_days').upsert({ day_number: day, completed: next }, { onConflict: 'day_number' })];
+  if (ids.length) calls.push(supabase.from('material_lessons').update({ covered: next }).in('id', ids));
+  if (noteIds.length) calls.push(supabase.from('instructor_notes').update({ covered: next }).in('id', noteIds));
+  const res = await Promise.all(calls);
+  const bad = res.find((r) => r.error);
+  if (bad) return fail(bad.error);
+  flashSaved();
+}
+
+async function addNote(col) {
+  const day = col === 0 ? null : col;
+  const max = state.notes.filter((n) => (n.day_number ?? null) === day).reduce((m, n) => Math.max(m, n.schedule_order || 0), 0);
+  const { data, error } = await supabase.from('instructor_notes').insert({ title: 'New note', day_number: day, schedule_order: max + 1 }).select().single();
+  if (error) return fail(error);
+  state.notes.push(data);
+  render();
+}
+
+// ---------- events ----------
+$('signout-btn').addEventListener('click', async () => { await supabase.auth.signOut(); location.replace('/admin/'); });
+
+$('start-date').addEventListener('change', (e) => saveSettings({ start_date: e.target.value || null }));
+$('weekdays').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-wd]');
+  if (!b) return;
+  const w = Number(b.dataset.wd);
+  const set = new Set(state.settings.weekdays);
+  if (set.has(w)) { if (set.size > 1) set.delete(w); } else set.add(w);
+  saveSettings({ weekdays: [...set].sort((a, b2) => a - b2) });
+});
+
+$('reset-btn').addEventListener('click', async () => {
+  if (!confirm('Clear every covered mark and every completed class, so the board can be reused for a new cohort? Homework, messages, dates and lesson text are kept.')) return;
+  state.lessons.forEach((l) => { l.covered = false; });
+  state.notes.forEach((n) => { n.covered = false; });
+  DAYS.forEach((d) => { state.days[d].completed = false; state.collapsed[d] = false; });
+  render();
+  const res = await Promise.all([
+    supabase.from('material_lessons').update({ covered: false }).eq('covered', true),
+    supabase.from('instructor_notes').update({ covered: false }).eq('covered', true),
+    supabase.from('class_days').update({ completed: false }).eq('completed', true),
+  ]);
+  const bad = res.find((r) => r.error);
+  if (bad) return fail(bad.error);
+  flashSaved('Board reset');
+});
+
+const board = $('board');
+board.addEventListener('click', (e) => {
+  const card = e.target.closest('.card');
+  const done = e.target.closest('[data-done]');
+  if (done) return toggleDone(Number(done.dataset.done));
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) { const d = Number(tg.dataset.toggle); state.collapsed[d] = !state.collapsed[d]; return renderBoard(); }
+  const an = e.target.closest('button.add-note[data-col]');
+  if (an) return addNote(Number(an.dataset.col));
+  const cp = e.target.closest('button.cp');
+  if (cp) {
+    e.preventDefault();
+    const ta = board.querySelector(`textarea[data-day="${cp.dataset.day}"][data-key="${cp.dataset.copy}"]`);
+    if (ta) navigator.clipboard?.writeText(ta.value).then(() => { cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy'; }, 1200); });
+    return;
+  }
+  if (!card) return;
+  const id = card.dataset.id;
+  const kind = card.dataset.kind;
+  if (e.target.matches('input.cov')) return setCovered(kind, id, e.target.checked);
+  if (e.target.closest('button.del')) {
+    state.notes = state.notes.filter((n) => n.id !== id);
+    render();
+    supabase.from('instructor_notes').delete().eq('id', id).then(({ error }) => { if (error) fail(error); });
+    return;
+  }
+  if (e.target.closest('button.up') || e.target.closest('button.dn')) {
+    const it = boardItems().find((i) => i.kind === kind && i.id === id);
+    const list = itemsIn(it.day ?? null);
+    const idx = list.findIndex((i) => i.kind === kind && i.id === id);
+    const to = e.target.closest('button.up') ? idx - 1 : idx + 1;
+    if (to < 0 || to >= list.length) return;
+    return moveItem(kind, id, it.day ?? 0, to);
+  }
+  if (e.target.closest('button.t')) openPreview(id);
+});
+board.addEventListener('change', (e) => {
+  if (e.target.matches('input.note-input')) {
+    const id = e.target.closest('.card').dataset.id;
+    const n = state.notes.find((x) => x.id === id);
+    if (n) n.title = e.target.value.trim() || 'Note';
+    supabase.from('instructor_notes').update({ title: n.title }).eq('id', id).then(({ error }) => { if (error) fail(error); else flashSaved(); });
+  }
+});
+board.addEventListener('input', (e) => {
+  const ta = e.target.closest('textarea[data-key]');
+  if (ta) return saveDayField(Number(ta.dataset.day), ta.dataset.key, ta.value);
+  const ti = e.target.closest('input.col-title');
+  if (ti) saveDayField(Number(ti.dataset.day), 'title', ti.value);
+});
+
+// Drag and drop (mouse and touch pens). The arrow buttons on each card do the same on phones.
+board.addEventListener('dragstart', (e) => {
+  const card = e.target.closest?.('.card');
+  if (!card) return;
+  state.drag = { kind: card.dataset.kind, id: card.dataset.id };
+  card.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', `${card.dataset.kind}:${card.dataset.id}`);
+});
+board.addEventListener('dragend', () => {
+  state.drag = null;
+  board.querySelectorAll('.dragging').forEach((el) => el.classList.remove('dragging'));
+  board.querySelectorAll('.over').forEach((el) => el.classList.remove('over'));
+});
+function dropIndex(list, y) {
+  const cards = [...list.querySelectorAll('.card:not(.dragging)')];
+  for (let i = 0; i < cards.length; i++) {
+    const r = cards[i].getBoundingClientRect();
+    if (y < r.top + r.height / 2) return i;
+  }
+  return cards.length;
+}
+board.addEventListener('dragover', (e) => {
+  const col = e.target.closest('.col');
+  if (!col || !state.drag) return;
+  e.preventDefault();
+  board.querySelectorAll('.over').forEach((el) => el.classList.remove('over'));
+  const list = col.querySelector('.list');
+  if (list) list.classList.add('over');
+});
+board.addEventListener('drop', (e) => {
+  const col = e.target.closest('.col');
+  if (!col || !state.drag) return;
+  e.preventDefault();
+  const list = col.querySelector('.list');
+  const colNum = Number(col.dataset.col);
+  if (!list) { // a collapsed class: add to the end
+    return moveItem(state.drag.kind, state.drag.id, colNum, 999);
+  }
+  moveItem(state.drag.kind, state.drag.id, colNum, dropIndex(list, e.clientY));
+});
+
+// ---------- lesson preview ----------
+async function openPreview(id) {
+  const order = orderedBoard();
+  state.previewId = id;
+  const meta = state.lessons.find((l) => l.id === id);
+  $('ld-title').textContent = meta?.title || '';
+  const sec = meta ? sectionOf(meta.section_id) : null;
+  $('ld-where').textContent = sec ? sec.title : '';
+  $('ld-body').innerHTML = '<p class="empty-note">Loading…</p>';
+  const dlg = $('lesson-dlg');
+  if (!dlg.open) dlg.showModal();
+  const idx = order.findIndex((o) => o.id === id);
+  $('ld-prev').disabled = idx <= 0;
+  $('ld-next').disabled = idx === -1 || idx >= order.length - 1;
+  const { data, error } = await supabase.from('material_lessons').select('title,content').eq('id', id).maybeSingle();
+  if (state.previewId !== id) return;
+  if (error || !data) { $('ld-body').innerHTML = '<p class="empty-note">Could not load this lesson.</p>'; return; }
+  $('ld-title').textContent = data.title;
+  $('ld-body').innerHTML = renderMarkdown(data.content || '');
+}
+function stepPreview(step) {
+  const order = orderedBoard();
+  const idx = order.findIndex((o) => o.id === state.previewId);
+  const next = order[idx + step];
+  if (next) openPreview(next.id);
+}
+$('ld-prev').addEventListener('click', () => stepPreview(-1));
+$('ld-next').addEventListener('click', () => stepPreview(1));
+$('ld-close').addEventListener('click', () => $('lesson-dlg').close());
+$('ld-edit').addEventListener('click', () => {
+  try { localStorage.setItem(LAST_LESSON_KEY, state.previewId); } catch (e) {}
+  location.href = '/admin/';
+});
+
+// Light / dark switch; the choice is shared with the public site.
+(() => {
+  const btn = $('theme-toggle');
+  const root = document.documentElement;
+  const sync = () => btn.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('seo_getforce_theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+
+init();
+
+</script>
+</body>
+</html>
