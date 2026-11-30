@@ -98,6 +98,26 @@ pre.code code{white-space:pre}
 .mod-body li{font-size:15.5px;padding-left:24px;position:relative}
 .mod-body li::before{content:'';position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--cta)}
 main > section.scan{margin-block:8px 24px}
+main{overflow-x:clip}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px;max-width:560px}
+.stat{background:var(--surface);border-radius:16px;box-shadow:var(--shadow-sm);padding:14px 10px;text-align:center}
+.stat b{display:block;font-family:var(--display,var(--body));font-size:26px;line-height:1.1;color:var(--brand)}
+.stat span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.3}
+.glance dd.price{font-size:22px;font-weight:800;line-height:1.3}
+.glance dd.price small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.pg-hero.course-hero{position:relative}
+.course-hero::before{content:"";position:absolute;inset:-130px -50vw auto -50vw;height:620px;background:radial-gradient(60% 70% at 15% 0%,var(--brand-soft),transparent 70%);z-index:-1;pointer-events:none}
+.pg-sec.csec ul{grid-template-columns:repeat(2,1fr);max-width:none;gap:14px}
+.pg-sec.csec li{background:var(--surface);border-radius:16px;box-shadow:var(--shadow-sm);padding:16px 18px 16px 56px;font-size:16px}
+.pg-sec.csec li::before{left:16px;top:50%;width:26px;height:26px;margin-top:-13px;border:0;border-radius:50%;transform:none;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b5cff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.pg-sec.csec.alt{background:var(--surface-2);max-width:none;border-radius:0}
+.pg-sec.csec h2{font-size:clamp(26px,3vw,36px)}
+.cls-n{flex:none;display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--cta);color:var(--on-cta);font-weight:800;font-size:15px;align-items:center;justify-content:center;margin-right:12px}
+.mods summary{display:flex;align-items:center}
+.mods .faq-item{border-left:4px solid var(--cta)}
+.cta-band{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cta-band .chip{background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:99px}
+@media (max-width:900px){.pg-sec.csec ul{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);max-width:none}}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
 `;
 
@@ -155,13 +175,15 @@ function render(lang, page) {
   const avail = LANGS.filter((l) => page.langs[l]);
   const def = avail.includes('ru') ? 'ru' : avail[0];
   const alternates = avail.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l, slug)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${pageUrl(def, slug)}">`;
-  const glance = t.glance ? t.glance.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') : '';
+  const isCourse = page.kind === 'course';
+  const glance = t.glance ? t.glance.map(([k, v]) => { if (isCourse && /^(Price|Цена)$/.test(k)) { const [a, b] = v.split(' · '); return `<dt>${esc(k)}</dt><dd class="price">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd>`; } return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`; }).join('') : '';
+  const stats = isCourse ? (lang === 'ru' ? [['7', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['20 дек', 'старт потока']] : [['7', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['20 Dec', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
   const sectionList = t.groups ? t.groups.map((g) => ({ h2: g.h2, p: g.p, cards: g.items })) : t.sections;
   const sections = sectionList.map((s) => {
     let body = '';
     if (s.p) body += `<p>${esc(s.p)}</p>`;
     if (s.modulesIntro) body += `<p>${esc(s.modulesIntro)}</p>`;
-    if (s.modules) body += `<div class="faq-list mods">${s.modules.map(([h, ls]) => `<details class="faq-item"><summary>${esc(h)} <span class="mod-n">${ls.length}</span></summary><div class="mod-body"><ul>${ls.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div></details>`).join('')}</div>`;
+    if (s.modules) body += `<div class="faq-list mods">${s.modules.map(([h, ls]) => `<details class="faq-item"><summary>${(() => { const m = isCourse && h.match(/^(?:Class|Занятие) (\d+)\.\s*(.*)$/); return m ? `<span class="cls-n">${m[1]}</span>${esc(m[2])}` : esc(h); })()} <span class="mod-n">${ls.length}</span></summary><div class="mod-body"><ul>${ls.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div></details>`).join('')}</div>`;
     if (s.code) body += `<pre class="code"><code>${esc(s.code)}</code></pre>`;
     if (s.note) body += `<p class="note">${esc(s.note)}</p>`;
     if (s.ul) body += `<ul>${s.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -170,7 +192,7 @@ function render(lang, page) {
     if (s.scan) body += `<div class="pg-links"><a href="${u.prefix}/scan/">${esc(u.scan)} →</a><a href="${wa(u.miniText)}">${esc(u.mini)} →</a></div>`;
     if (s.cards) body += `<div class="related">${s.cards.filter((x) => has(x, lang)).map((x) => `<a class="rel-card" href="${u.prefix}/${x}/"><b>${esc(byslug[x].langs[lang].crumb)}</b><span>${esc(byslug[x].langs[lang].desc)}</span></a>`).join('')}</div>`;
     if (s.links) body += `<div class="pg-links">${s.links.map(([label, href]) => `<a href="${resolve(lang, href)}">${esc(label)} →</a>`).join('')}</div>`;
-    return `<section class="wrap pg-sec"${s.modules ? ' id="program"' : ''}><h2>${esc(s.h2)}</h2>${body}</section>`;
+    return `<section class="wrap pg-sec${isCourse && !s.modules ? ' csec' : ''}"${s.modules ? ' id="program"' : ''}><h2>${esc(s.h2)}</h2>${body}</section>`;
   }).join('\n  ');
   const faq = t.faq ? t.faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('') : '';
   const relSlugs = (page.related || []).filter((x) => has(x, lang));
@@ -227,11 +249,12 @@ ${headerHtml(lang, slug)}
 <main>
   <section class="wrap" style="padding-block:40px 24px">
     <nav class="pg-crumb" aria-label="Breadcrumb"><a href="${u.prefix}/">${esc(u.home)}</a> / ${hubCrumb ? `<a href="${u.prefix}/${hubSlug}/">${esc(hubCrumb)}</a> / ` : ''}${esc(t.crumb)}</nav>
-    <div class="pg-hero${glance ? '' : ' single'}">
+    <div class="pg-hero${glance ? '' : ' single'}${isCourse ? ' course-hero' : ''}">
       <div>
         <span class="eyebrow">${esc(t.eyebrow)}</span>
         <h1>${esc(t.h1)}</h1>
         <p class="lead">${esc(t.lead)}</p>
+        ${stats ? `<div class="stats">${stats}</div>` : ''}
         <div class="pg-cta">
           ${ctaPrimary}
           ${ctaSecondary}

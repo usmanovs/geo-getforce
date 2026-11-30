@@ -807,6 +807,26 @@ pre.code code{white-space:pre}
 .mod-body li{font-size:15.5px;padding-left:24px;position:relative}
 .mod-body li::before{content:'';position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--cta)}
 main > section.scan{margin-block:8px 24px}
+main{overflow-x:clip}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px;max-width:560px}
+.stat{background:var(--surface);border-radius:16px;box-shadow:var(--shadow-sm);padding:14px 10px;text-align:center}
+.stat b{display:block;font-family:var(--display,var(--body));font-size:26px;line-height:1.1;color:var(--brand)}
+.stat span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.3}
+.glance dd.price{font-size:22px;font-weight:800;line-height:1.3}
+.glance dd.price small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.pg-hero.course-hero{position:relative}
+.course-hero::before{content:"";position:absolute;inset:-130px -50vw auto -50vw;height:620px;background:radial-gradient(60% 70% at 15% 0%,var(--brand-soft),transparent 70%);z-index:-1;pointer-events:none}
+.pg-sec.csec ul{grid-template-columns:repeat(2,1fr);max-width:none;gap:14px}
+.pg-sec.csec li{background:var(--surface);border-radius:16px;box-shadow:var(--shadow-sm);padding:16px 18px 16px 56px;font-size:16px}
+.pg-sec.csec li::before{left:16px;top:50%;width:26px;height:26px;margin-top:-13px;border:0;border-radius:50%;transform:none;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b5cff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.pg-sec.csec.alt{background:var(--surface-2);max-width:none;border-radius:0}
+.pg-sec.csec h2{font-size:clamp(26px,3vw,36px)}
+.cls-n{flex:none;display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--cta);color:var(--on-cta);font-weight:800;font-size:15px;align-items:center;justify-content:center;margin-right:12px}
+.mods summary{display:flex;align-items:center}
+.mods .faq-item{border-left:4px solid var(--cta)}
+.cta-band{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cta-band .chip{background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:99px}
+@media (max-width:900px){.pg-sec.csec ul{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);max-width:none}}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
 </style>
 </head>
@@ -847,6 +867,7 @@ main > section.scan{margin-block:8px 24px}
         <span class="eyebrow">Гайд · малый бизнес</span>
         <h1>SEO для малого бизнеса в Кыргызстане: с чего начать</h1>
         <p class="lead">Малому бизнесу не нужно сразу платить за продвижение. Начните с четырёх шагов, которые можно сделать самому за пару недель: проверить сайт, подтвердить его в поисковых системах, завести карточку на карте и написать страницы под реальные вопросы клиентов. Специалист нужен, когда вы упёрлись в технические ограничения или нет времени.</p>
+        
         <div class="pg-cta">
           <a class="btn primary" href="https://wa.me/996700264555?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%B8%D0%BD%D0%B8-%D0%B0%D1%83%D0%B4%D0%B8%D1%82">Бесплатный мини-аудит</a>
           <a class="link-arrow" href="/scan/">Бесплатная проверка сайта →</a>
