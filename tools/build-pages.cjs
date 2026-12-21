@@ -8,7 +8,7 @@ const C = require('./content-pages.cjs');
 const X = require('./content-extra.cjs');
 const { verificationTags } = require('./apply-config.cjs');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const SITE = 'https://seo.getforce.org';
+const SITE = 'https://www.geo.getforce.org';
 const TODAY = '2026-11-28';
 
 const css = home.match(/<style>([\s\S]*?:root\{[\s\S]*?)<\/style>/)[1];
@@ -228,14 +228,14 @@ ${verificationTags(CFG)}
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:type" content="${page.kind === 'guide' || page.kind === 'case' ? 'article' : 'website'}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://seo.getforce.org/og-image.png">
+<meta property="og:image" content="https://www.geo.getforce.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GetForce SEO: SEO, AEO, GEO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(t.title)}">
 <meta name="twitter:description" content="${esc(t.desc)}">
-<meta name="twitter:image" content="https://seo.getforce.org/og-image.png">
+<meta name="twitter:image" content="https://www.geo.getforce.org/og-image.png">
 ${fav}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

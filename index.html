@@ -6,18 +6,18 @@
 <title id="t-title">SEO и GEO для бизнеса: аудит и проверка сайта — GetForce SEO</title>
 <meta id="m-desc" name="description" content="Техническое SEO и GEO для бизнеса в Кыргызстане: индексация в Google, Bing и Яндекс, цитирование в ChatGPT и Claude. Бесплатная проверка сайта за 60 секунд.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://seo.getforce.org/" id="canon">
-<link rel="alternate" hreflang="ru" href="https://seo.getforce.org/">
-<link rel="alternate" hreflang="ky" href="https://seo.getforce.org/ky/">
-<link rel="alternate" hreflang="en" href="https://seo.getforce.org/en/">
-<link rel="alternate" hreflang="x-default" href="https://seo.getforce.org/">
+<link rel="canonical" href="https://www.geo.getforce.org/" id="canon">
+<link rel="alternate" hreflang="ru" href="https://www.geo.getforce.org/">
+<link rel="alternate" hreflang="ky" href="https://www.geo.getforce.org/ky/">
+<link rel="alternate" hreflang="en" href="https://www.geo.getforce.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.geo.getforce.org/">
 <!-- verification:start --><!-- verification:end -->
 
 <meta id="og-title" property="og:title" content="GetForce SEO — Чтобы вас нашли в Google. И в ChatGPT.">
 <meta id="og-desc" property="og:description" content="Техническое SEO и GEO для бизнеса. Сначала мы проверили всё на себе — вот реальные результаты.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://seo.getforce.org/" id="og-url">
-<meta property="og:image" content="https://seo.getforce.org/og-image.png">
+<meta property="og:url" content="https://www.geo.getforce.org/" id="og-url">
+<meta property="og:image" content="https://www.geo.getforce.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GetForce SEO: SEO, AEO, GEO">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta id="tw-title" name="twitter:title" content="GetForce SEO — Чтобы вас нашли в Google. И в ChatGPT.">
 <meta id="tw-desc" name="twitter:description" content="Техническое SEO и GEO для бизнеса. Сначала мы проверили всё на себе — вот реальные результаты.">
-<meta name="twitter:image" content="https://seo.getforce.org/og-image.png">
+<meta name="twitter:image" content="https://www.geo.getforce.org/og-image.png">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
@@ -89,7 +89,7 @@
   "description": "Техническое SEO и генеративная оптимизация (GEO) для бизнеса: структурированные данные, автоматизация индексации в нескольких поисковых системах (Google, Bing, Yandex), доступ для ИИ-краулеров и настройка локального поиска.",
   "provider": { "@id": "https://getforce.org/#organization" },
   "areaServed": ["Kyrgyzstan", "Online"],
-  "url": "https://seo.getforce.org/",
+  "url": "https://www.geo.getforce.org/",
   "offers": [
     { "@type": "Offer", "name": "SEO/GEO аудит", "price": "299", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
     { "@type": "Offer", "name": "Запуск и автоматизация", "price": "1200", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
@@ -948,7 +948,7 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
         <a class="btn primary" href="#scan" data-i18n="live.cta">Проверить свой сайт</a>
       </div>
       <div class="live-win" id="live-win">
-        <div class="live-bar"><i></i><i></i><i></i><span id="live-url">seo.getforce.org</span></div>
+        <div class="live-bar"><i></i><i></i><i></i><span id="live-url">www.geo.getforce.org</span></div>
         <div class="live-body">
           <div class="live-status" id="live-status" data-i18n="live.wait">Ждём, пока блок попадёт на экран…</div>
           <ul class="live-list" id="live-list"></ul>
@@ -1850,7 +1850,7 @@ var I18N = {
         var v = getDeep(dict, el.getAttribute('data-i18n-ph'));
         if (v != null) el.setAttribute('placeholder', v);
       });
-      var canonUrl = 'https://seo.getforce.org' + (lang === 'ky' ? '/ky/' : '/en/');
+      var canonUrl = 'https://www.geo.getforce.org' + (lang === 'ky' ? '/ky/' : '/en/');
       document.getElementById('canon').setAttribute('href', canonUrl);
       document.getElementById('og-url').setAttribute('content', canonUrl);
       document.getElementById('t-title').textContent = dict.meta.title;
@@ -2253,7 +2253,7 @@ var I18N = {
     var lang = document.documentElement.lang || 'ru';
     var wait = { ru: 'Запрашиваем сканер…', en: 'Asking the scanner…', ky: 'Сканерден суроо…' }[lang] || 'Запрашиваем сканер…';
     status.textContent = wait;
-    fetch('/api/audit?url=seo.getforce.org').then(function(r){ return r.json(); }).then(function(data) {
+    fetch('/api/audit?url=www.geo.getforce.org').then(function(r){ return r.json(); }).then(function(data) {
       if (!data || !data.checks) throw new Error('bad');
       var labels = Object.assign({}, dict.checks || {}, dict.checks2 || {});
       var tags = dict.tag || { pass: 'OK', warn: '!', fail: '✕' };
