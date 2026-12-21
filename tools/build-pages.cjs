@@ -228,11 +228,14 @@ ${verificationTags(CFG)}
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:type" content="${page.kind === 'guide' || page.kind === 'case' ? 'article' : 'website'}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://getforce.org/og-image.png">
+<meta property="og:image" content="https://seo.getforce.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GetForce SEO: SEO, AEO, GEO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(t.title)}">
 <meta name="twitter:description" content="${esc(t.desc)}">
-<meta name="twitter:image" content="https://getforce.org/og-image.png">
+<meta name="twitter:image" content="https://seo.getforce.org/og-image.png">
 ${fav}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
