@@ -15,15 +15,18 @@ permissions:
 
 concurrency:
   group: indexnow
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   notify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    continue-on-error: true   # a ping to a search engine must never fail the run (GitHub emails about failed runs)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node tools/indexnow.cjs
+        timeout-minutes: 10
+        continue-on-error: true
