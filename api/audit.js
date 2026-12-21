@@ -43,7 +43,7 @@ async function safeFetch(url, opts = {}) {
       res = await fetch(current, {
         signal: controller.signal,
         redirect: 'manual',
-        headers: { 'User-Agent': 'GetForceSEOAuditBot/1.0 (+https://seo.getforce.org)' },
+        headers: { 'User-Agent': 'GetForceSEOAuditBot/1.0 (+https://www.geo.getforce.org)' },
       });
     } finally {
       clearTimeout(timer);

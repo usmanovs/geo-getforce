@@ -1,11 +1,11 @@
-/* SEO validator for seo.getforce.org.
+/* SEO validator for www.geo.getforce.org.
    Usage: node tools/validate-seo.cjs [baseUrl]
    Default base is the live site. Use a local static server URL to check before deploying.
    Checks every URL in sitemap.xml: HTTP 200, no redirect, self canonical, no noindex, one H1,
    title and description length, hreflang reciprocity and x-default, Open Graph and Twitter tags,
    JSON-LD validity, FAQ schema matching visible text, image dimensions. Exit code 1 on any failure. */
-const base = (process.argv[2] || 'https://seo.getforce.org').replace(/\/$/, '');
-const SITE = 'https://seo.getforce.org';
+const base = (process.argv[2] || 'https://www.geo.getforce.org').replace(/\/$/, '');
+const SITE = 'https://www.geo.getforce.org';
 const fails = [], warns = [];
 const fail = (u, m) => fails.push(u + ' — ' + m);
 const warn = (u, m) => warns.push(u + ' — ' + m);
@@ -17,7 +17,7 @@ const text = (h) => decode(h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').repl
   const get = (u, opts = {}) => fetch(u, { redirect: 'manual', headers: { 'User-Agent': 'Googlebot-validate' }, ...opts });
   // robots.txt
   const robots = await (await get(base + '/robots.txt')).text();
-  if (!/^Sitemap:\s*https:\/\/seo\.getforce\.org\/sitemap\.xml\s*$/mi.test(robots)) fail('robots.txt', 'missing absolute Sitemap line');
+  if (!/^Sitemap:\s*https:\/\/www\.geo\.getforce\.org\/sitemap\.xml\s*$/mi.test(robots)) fail('robots.txt', 'missing absolute Sitemap line');
   if (/^User-agent:\s*(\*|Googlebot|Bingbot)\s*\n(?:(?!User-agent)[^\n]*\n)*?Disallow:\s*\/\s*$/mi.test(robots)) fail('robots.txt', 'blocks the whole site for a main crawler');
   if (/Disallow:\s*\/.*\.(css|js)/i.test(robots)) fail('robots.txt', 'blocks css or js');
 
