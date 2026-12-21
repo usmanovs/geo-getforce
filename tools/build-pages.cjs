@@ -5,11 +5,14 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const C = require('./content-pages.cjs');
-const X = require('./content-extra.cjs');
+const X = require('./content-ky.cjs');
 const { verificationTags } = require('./apply-config.cjs');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const SITE = 'https://www.geo.getforce.org';
-const TODAY = '2026-11-28';
+const TODAY = '2026-12-21';
+const ORG = require('./organization.json');
+const ORG_REF = { '@type': ORG['@type'], '@id': ORG['@id'], name: ORG.name, url: ORG.url };
+const COURSE_START = '2027-01-09';
 
 const css = home.match(/<style>([\s\S]*?:root\{[\s\S]*?)<\/style>/)[1];
 const themeInit = home.match(/<script>\(function\(\)\{var t;try\{t=localStorage\.getItem\('seo_getforce_theme'\)[\s\S]*?<\/script>/)[0];
@@ -32,11 +35,11 @@ for (const [slug, p] of Object.entries(C.pages)) {
 const svcSlugs = PAGES.map((p) => p.slug);
 PAGES.forEach((p) => { p.related = svcSlugs.filter((x) => x !== p.slug); });
 PAGES.push({ slug: X.scan.slug, kind: 'scan', price: X.scan.price, related: X.scan.related, langs: { ru: X.scan.ru, ky: X.scan.ky, en: X.scan.en } });
-for (const [slug, g] of Object.entries(X.guides)) PAGES.push({ slug, kind: 'guide', price: null, related: g.related, langs: { ru: g.ru, en: g.en } });
+for (const [slug, g] of Object.entries(X.guides)) PAGES.push({ slug, kind: 'guide', price: null, related: g.related, published: g.published, langs: { ru: g.ru, ky: g.ky, en: g.en } });
 for (const tl of X.tools) PAGES.push({ slug: tl.slug, kind: 'tool', price: tl.price, related: tl.related, checks: tl.checks, langs: { ru: tl.ru, en: tl.en } });
 PAGES.push({ slug: X.toolsHub.slug, kind: 'hub', price: null, related: [], langs: { ru: X.toolsHub.ru, en: X.toolsHub.en } });
-PAGES.push({ slug: X.course.slug, kind: 'course', price: null, related: X.course.related, langs: { ru: X.course.ru, en: X.course.en } });
-PAGES.push({ slug: X.hub.slug, kind: 'hub', price: null, related: [], langs: { ru: X.hub.ru, en: X.hub.en } });
+PAGES.push({ slug: X.course.slug, kind: 'course', price: null, related: X.course.related, langs: { ru: X.course.ru, ky: X.course.ky, en: X.course.en } });
+PAGES.push({ slug: X.hub.slug, kind: 'hub', price: null, related: [], langs: { ru: X.hub.ru, ky: X.hub.ky, en: X.hub.en } });
 PAGES.push({ slug: X.caseStudy.slug, kind: 'case', price: null, related: X.caseStudy.related, langs: { ru: X.caseStudy.ru, en: X.caseStudy.en } });
 const byslug = Object.fromEntries(PAGES.map((p) => [p.slug, p]));
 const has = (slug, lang) => byslug[slug] && byslug[slug].langs[lang];
@@ -176,14 +179,14 @@ function render(lang, page) {
   const def = avail.includes('ru') ? 'ru' : avail[0];
   const alternates = avail.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l, slug)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${pageUrl(def, slug)}">`;
   const isCourse = page.kind === 'course';
-  const glance = t.glance ? t.glance.map(([k, v]) => { if (isCourse && /^(Price|Цена)$/.test(k)) { const [a, b] = v.split(' · '); return `<dt>${esc(k)}</dt><dd class="price">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd>`; } return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`; }).join('') : '';
-  const stats = isCourse ? (lang === 'ru' ? [['7', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['9 янв', 'старт потока']] : [['7', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['9 Jan', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
+  const glance = t.glance ? t.glance.map(([k, v]) => { if (isCourse && /^(Price|Цена|Баасы)$/.test(k)) { const [a, b] = v.split(' · '); return `<dt>${esc(k)}</dt><dd class="price">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd>`; } return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`; }).join('') : '';
+  const stats = isCourse ? (lang === 'ru' ? [['7', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['9 янв', 'старт потока']] : lang === 'ky' ? [['7', 'түз сабак'], ['63', 'кыска сабак'], ['$500', 'бүтүрүүчүлөргө 50% арзандатуу'], ['9-янв', 'агымдын башталышы']] : [['7', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['9 Jan', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
   const sectionList = t.groups ? t.groups.map((g) => ({ h2: g.h2, p: g.p, cards: g.items })) : t.sections;
   const sections = sectionList.map((s) => {
     let body = '';
     if (s.p) body += `<p>${esc(s.p)}</p>`;
     if (s.modulesIntro) body += `<p>${esc(s.modulesIntro)}</p>`;
-    if (s.modules) body += `<div class="faq-list mods">${s.modules.map(([h, ls]) => `<details class="faq-item"><summary>${(() => { const m = isCourse && h.match(/^(?:Class|Занятие) (\d+)\.\s*(.*)$/); return m ? `<span class="cls-n">${m[1]}</span>${esc(m[2])}` : esc(h); })()} <span class="mod-n">${ls.length}</span></summary><div class="mod-body"><ul>${ls.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div></details>`).join('')}</div>`;
+    if (s.modules) body += `<div class="faq-list mods">${s.modules.map(([h, ls]) => `<details class="faq-item"><summary>${(() => { const m = isCourse && (h.match(/^(?:Class|Класс) (\d+)\.\s*(.*)$/) || h.match(/^(\d+)-сабак\.\s*(.*)$/)); return m ? `<span class="cls-n">${m[1]}</span>${esc(m[2])}` : esc(h); })()} <span class="mod-n">${ls.length}</span></summary><div class="mod-body"><ul>${ls.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div></details>`).join('')}</div>`;
     if (s.code) body += `<pre class="code"><code>${esc(s.code)}</code></pre>`;
     if (s.note) body += `<p class="note">${esc(s.note)}</p>`;
     if (s.ul) body += `<ul>${s.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -203,16 +206,17 @@ function render(lang, page) {
   const ldList = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }];
   if (page.kind === 'service') ldList.push({ '@context': 'https://schema.org', '@type': 'Service', name: t.crumb, description: t.desc, url, provider: { '@type': 'Organization', name: 'GetForce SEO', url: SITE + '/' }, areaServed: { '@type': 'Country', name: 'Kyrgyzstan' }, offers: { '@type': 'Offer', price: page.price.price, priceCurrency: 'USD', name: page.price.name } });
   if (page.kind === 'scan' || page.kind === 'tool') ldList.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, description: t.desc, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: lang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: { '@type': 'Organization', name: 'GetForce SEO', url: SITE + '/' } });
-  if (page.kind === 'course') ldList.push({ '@context': 'https://schema.org', '@type': 'Course', name: t.h1, description: t.desc, url, inLanguage: lang, offers: { '@type': 'Offer', category: 'Paid', price: '500', priceCurrency: 'USD', url }, provider: { '@type': 'Organization', name: 'GetForce', url: 'https://getforce.org/' }, instructor: { '@type': 'Person', name: 'Seyitbek Usmanov', url: 'https://getforce.org/instructor/seyitbek-usmanov' }, teaches: t.sections[0].ul });
-  if (page.kind === 'guide' || page.kind === 'case') ldList.push({ '@context': 'https://schema.org', '@type': 'Article', headline: t.h1, description: t.desc, inLanguage: lang, mainEntityOfPage: url, datePublished: PUB, dateModified: PUB, author: { '@type': 'Organization', name: 'GetForce SEO' }, publisher: { '@type': 'Organization', name: 'GetForce', url: 'https://getforce.org/' } });
+  if (page.kind === 'course') ldList.push({ '@context': 'https://schema.org', '@type': 'Course', name: t.h1, description: t.desc, url, inLanguage: lang, offers: { '@type': 'Offer', category: 'Paid', price: '500', priceCurrency: 'USD', url }, provider: ORG_REF, availableLanguage: 'ky', hasCourseInstance: { '@type': 'CourseInstance', startDate: COURSE_START, inLanguage: 'ky', instructor: { '@id': ORG.founder['@id'] } }, instructor: { '@type': 'Person', '@id': ORG.founder['@id'], name: 'Seyitbek Usmanov', url: 'https://getforce.org/instructor/seyitbek-usmanov' }, teaches: t.sections[0].ul });
+  if (page.kind === 'guide' || page.kind === 'case') ldList.push({ '@context': 'https://schema.org', '@type': 'Article', headline: t.h1, description: t.desc, inLanguage: lang, mainEntityOfPage: url, datePublished: page.published || PUB, dateModified: TODAY, author: { '@type': 'Organization', name: 'GetForce SEO' }, publisher: ORG_REF });
   if (page.kind === 'hub') ldList.push({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.h1, description: t.desc, url, inLanguage: lang, mainEntity: { '@type': 'ItemList', itemListElement: t.groups.flatMap((g) => g.items).filter((x, i, a) => a.indexOf(x) === i && has(x, lang)).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: pageUrl(lang, x), name: byslug[x].langs[lang].crumb })) } });
   if (t.faq) ldList.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  ldList.push(ORG);
   const ld = ldList.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const allLinks = FOOTER_SLUGS.filter((s) => has(s, lang)).map((s) => `<a href="${u.prefix}/${s}/">${esc(byslug[s].langs[lang].crumb)}</a>`).join('');
   const scanBlock = page.kind === 'scan' || page.kind === 'tool' ? scanSection(lang, t) : '';
   const scanScripts = page.kind === 'scan' || page.kind === 'tool' ? `${page.kind === 'tool' ? `<script>window.__scanOnly=${JSON.stringify(page.checks)};window.__scanCta='${u.prefix}/scan/';</script>\n` : ''}<script>window.__getScanDict=function(){return ${JSON.stringify((I18N[lang] || I18N.ru).scan)}};</script>\n<script>${scannerJs}</script>` : '';
   const ctaPrimary = t.cta ? `<a class="btn primary" href="${wa(t.cta.wa)}">${esc(t.cta.label)}</a>` : page.kind === 'scan' || page.kind === 'tool' ? `<a class="btn primary" href="#scan">${esc(t.scanUi.button)} ↓</a>` : `<a class="btn primary" href="${wa(u.miniText)}">${esc(u.mini)}</a>`;
-  const ctaSecondary = page.kind === 'course' ? `<a class="link-arrow" href="#program">${esc(lang === 'ru' ? 'Смотреть программу' : 'See the programme')} ↓</a>` : page.kind === 'tool' ? `<a class="link-arrow" href="${u.prefix}/scan/">${esc(t.scanUi.cta)} →</a>` : page.kind === 'scan' ? `<a class="link-arrow" href="${wa(u.miniText)}">${esc(u.mini)} →</a>` : (page.slug === 'scan' ? '' : `<a class="link-arrow" href="${u.prefix}/scan/">${esc(u.scan)} →</a>`);
+  const ctaSecondary = page.kind === 'course' ? `<a class="link-arrow" href="#program">${esc({ ru: 'Смотреть программу', ky: 'Программаны көрүү', en: 'See the programme' }[lang])} ↓</a>` : page.kind === 'tool' ? `<a class="link-arrow" href="${u.prefix}/scan/">${esc(t.scanUi.cta)} →</a>` : page.kind === 'scan' ? `<a class="link-arrow" href="${wa(u.miniText)}">${esc(u.mini)} →</a>` : (page.slug === 'scan' ? '' : `<a class="link-arrow" href="${u.prefix}/scan/">${esc(u.scan)} →</a>`);
   return `<!doctype html>
 <html lang="${u.lang}">
 <head>
@@ -281,6 +285,7 @@ ${headerHtml(lang, slug)}
     <div>${esc(u.by)} <a href="https://getforce.org/">GetForce</a></div>
     <div><a href="mailto:info@getforce.org">info@getforce.org</a> · <a href="https://wa.me/996700264555">WhatsApp</a></div>
   </div>
+  <div class="wrap foot-about"><p>${esc(C.ui[lang].about)}</p></div>
   <div class="wrap foot-links">${allLinks}</div>
 </footer>
 ${scanScripts}
@@ -320,6 +325,16 @@ for (const g of groups) g.urls.forEach((url) => {
 });
 xml += '</urlset>\n';
 fs.writeFileSync(path.join(root, 'sitemap.xml'), xml);
+
+// llms.txt: a plain list of every page by language
+const metaOf = (l) => { const h = fs.readFileSync(path.join(root, C.ui[l].prefix.slice(1), 'index.html'), 'utf8'); const un = (s) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&'); return { title: un(h.match(/<title[^>]*>([^<]*)</)[1]), desc: un(h.match(/<meta id="m-desc"[^>]*content="([^"]*)"/)[1]) }; };
+const llms = ['# GetForce SEO', '', '> ' + ORG.slogan + '. This site covers the SEO, AEO and GEO course (first cohort 9 January 2027, live classes in Kyrgyz, $500) and SEO and GEO services for businesses in Kyrgyzstan, with free checking tools. Main site: https://getforce.org/'];
+for (const [l, name] of [['ru', 'Russian'], ['ky', 'Kyrgyz'], ['en', 'English']]) {
+  const hm = metaOf(l);
+  llms.push('', '## ' + name, `- [${hm.title}](${homeUrl(l)}): ${hm.desc}`);
+  for (const p of PAGES) if (p.langs[l]) llms.push(`- [${p.langs[l].title}](${pageUrl(l, p.slug)}): ${p.langs[l].desc}`);
+}
+fs.writeFileSync(path.join(root, 'llms.txt'), llms.join('\n') + '\n');
 
 // one canonical URL form: with a trailing slash
 // old hosts -> main host (www.geo.getforce.org); /(.*) also matches / and paths ending in /

@@ -1,0 +1,80 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "@id": "https://getforce.org/#organization",
+  "name": "GetForce",
+  "alternateName": [
+    "GetForce AI Vibe Coding Bootcamp",
+    "GetForce Kyrgyzstan",
+    "GetForce AI Academy"
+  ],
+  "slogan": "GetForce: AI and vibe coding courses in Bishkek, Kyrgyzstan",
+  "description": "GetForce: AI and vibe coding courses in Bishkek, Kyrgyzstan. Founded by Seyitbek Usmanov. Instructors Seyitbek Usmanov and Ilgiz Suiundukov teach beginners online to build and launch apps with AI in 15 days, in Kyrgyz, Russian and English.",
+  "knowsAbout": [
+    "Vibe Coding",
+    "Artificial Intelligence",
+    "AI-Assisted Development",
+    "Software Development",
+    "MVP Development"
+  ],
+  "knowsLanguage": [
+    "ru",
+    "en",
+    "ky"
+  ],
+  "url": "https://getforce.org/",
+  "logo": "https://getforce.org/og-image.png",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kyrgyzstan"
+  },
+  "foundingLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bishkek",
+      "addressCountry": "KG"
+    }
+  },
+  "sameAs": [
+    "https://www.instagram.com/getforce_bootcamp/",
+    "https://t.me/ai_bootcamp",
+    "https://www.youtube.com/channel/UCqQECOeTlxOU6irEYEz1c-w"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "info@getforce.org",
+    "contactType": "customer support"
+  },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://getforce.org/#seyitbek-usmanov",
+    "name": "Seyitbek Usmanov",
+    "alternateName": "Сейитбек Усманов",
+    "jobTitle": "Founder & Lead Vibe Coding Instructor",
+    "sameAs": [
+      "https://www.linkedin.com/in/seyitbek/",
+      "https://github.com/usmanovs",
+      "https://www.instagram.com/seyitbek",
+      "https://www.tiktok.com/@seyitbbek",
+      "https://www.youtube.com/@seyitbek1"
+    ],
+    "description": "Founder and lead instructor of GetForce. 11 years of programming experience and an MBA from the University of Virginia's Darden School of Business. Formerly at Salesforce.",
+    "image": "https://getforce.org/images/instructors/seyitbek-usmanov.jpg"
+  },
+  "employee": [
+    {
+      "@type": "Person",
+      "@id": "https://getforce.org/#ilgiz-suiundukov",
+      "name": "Ilgiz Suiundukov",
+      "jobTitle": "Instructor",
+      "description": "AI creator and experienced Vibe Coder. Former electrical engineer in industrial construction who worked on the Yandex business centre, Udokan Copper and the Toktogul hydropower plant.",
+      "sameAs": [
+        "https://www.linkedin.com/in/ilgiz-suiundukov",
+        "https://www.instagram.com/ilgiz_suiundukov",
+        "https://github.com/ilgiz-AI"
+      ],
+      "image": "https://getforce.org/images/instructors/ilgiz-suiundukov.jpg"
+    }
+  ]
+}

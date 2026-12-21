@@ -108,6 +108,11 @@
       "permanent": true
     },
     {
+      "source": "/ky/guides/check-site-geo",
+      "destination": "/ky/guides/check-site-geo/",
+      "permanent": true
+    },
+    {
       "source": "/en/guides/check-site-geo",
       "destination": "/en/guides/check-site-geo/",
       "permanent": true
@@ -128,8 +133,28 @@
       "permanent": true
     },
     {
+      "source": "/ky/guides/seo-small-business-kyrgyzstan",
+      "destination": "/ky/guides/seo-small-business-kyrgyzstan/",
+      "permanent": true
+    },
+    {
       "source": "/en/guides/seo-small-business-kyrgyzstan",
       "destination": "/en/guides/seo-small-business-kyrgyzstan/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/seo-aeo-geo-difference",
+      "destination": "/guides/seo-aeo-geo-difference/",
+      "permanent": true
+    },
+    {
+      "source": "/ky/guides/seo-aeo-geo-difference",
+      "destination": "/ky/guides/seo-aeo-geo-difference/",
+      "permanent": true
+    },
+    {
+      "source": "/en/guides/seo-aeo-geo-difference",
+      "destination": "/en/guides/seo-aeo-geo-difference/",
       "permanent": true
     },
     {
@@ -208,6 +233,11 @@
       "permanent": true
     },
     {
+      "source": "/ky/course",
+      "destination": "/ky/course/",
+      "permanent": true
+    },
+    {
       "source": "/en/course",
       "destination": "/en/course/",
       "permanent": true
@@ -215,6 +245,11 @@
     {
       "source": "/guides",
       "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/ky/guides",
+      "destination": "/ky/guides/",
       "permanent": true
     },
     {

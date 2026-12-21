@@ -1,6 +1,6 @@
 # GetForce SEO
 
-> SEO and GEO (visibility in AI answers) audits and services for businesses in Kyrgyzstan: indexing in Google, Bing and Yandex, and citation in ChatGPT and Claude. Includes free checking tools.
+> GetForce: AI and vibe coding courses in Bishkek, Kyrgyzstan. This site covers the SEO, AEO and GEO course (first cohort 9 January 2027, live classes in Kyrgyz, $500) and SEO and GEO services for businesses in Kyrgyzstan, with free checking tools. Main site: https://getforce.org/
 
 ## Russian
 - [SEO и GEO для бизнеса: аудит и проверка сайта — GetForce SEO](https://www.geo.getforce.org/): Техническое SEO и GEO для бизнеса в Кыргызстане: индексация в Google, Bing и Яндекс, цитирование в ChatGPT и Claude. Бесплатная проверка сайта за 60 секунд.
@@ -12,6 +12,7 @@
 - [Как проверить сайт на GEO: чек-лист для ChatGPT и ИИ-поиска](https://www.geo.getforce.org/guides/check-site-geo/): Как проверить, готов ли сайт к ИИ-поиску: доступ краулеров, разметка, формат «ответ сначала» и тест ответов ChatGPT. Пошаговый чек-лист и бесплатный сканер.
 - [Сколько стоит SEO-аудит в Бишкеке: цены и что входит](https://www.geo.getforce.org/guides/seo-audit-cost-bishkek/): Сколько стоит SEO-аудит сайта в Бишкеке в 2026 году: от чего зависит цена, что должно входить в аудит и на что обратить внимание. Наш аудит — $299.
 - [SEO для малого бизнеса в Кыргызстане: с чего начать](https://www.geo.getforce.org/guides/seo-small-business-kyrgyzstan/): SEO для малого бизнеса в Кыргызстане: с чего начать, что сделать самим и когда нужен специалист. Google и Яндекс, русский и кыргызский, карточка на картах.
+- [SEO, AEO и GEO: в чём разница и с чего начать бизнесу](https://www.geo.getforce.org/guides/seo-aeo-geo-difference/): SEO приводит людей из обычного поиска, AEO помогает попасть в готовый ответ поисковика, GEO — в ответы ChatGPT и Gemini. Сравнение и порядок действий.
 - [Проверка доступа ИИ-краулеров к сайту: GPTBot, ClaudeBot](https://www.geo.getforce.org/tools/ai-crawler-checker/): Бесплатно проверьте, не блокирует ли ваш сайт GPTBot, ClaudeBot, OAI-SearchBot и другие ИИ-краулеры. Результат за минуту, без регистрации.
 - [Проверка robots.txt онлайн: есть ли файл и что он закрывает](https://www.geo.getforce.org/tools/robots-txt-checker/): Бесплатная проверка robots.txt: есть ли файл на сайте, указан ли в нём sitemap и не закрыты ли ИИ-краулеры. Результат за минуту, без регистрации.
 - [Проверка sitemap.xml онлайн: найден ли файл и сколько в нём URL](https://www.geo.getforce.org/tools/sitemap-checker/): Бесплатная проверка sitemap.xml: найден ли файл, указан ли он в robots.txt и сколько адресов в нём. Результат за минуту, без регистрации.
@@ -29,6 +30,11 @@
 - [ChatGPT’ке кантип кирүү: GEO-оптималдаштыруу — GetForce](https://www.geo.getforce.org/ky/geo-chatgpt/): GEO: ChatGPT, Claude жана Google AI Overviews бизнесиңизди таап, эскерсин үчүн эмне кылуу керек. ИИ-краулерлер, белгилөө жана ИИ жооптору тести.
 - [Сайттын SEO/GEO-аудити $299: индекстөө жана ИИ — GetForce](https://www.geo.getforce.org/ky/site-audit/): Жазуу түрүндөгү SEO/GEO-аудит: индекстөө, структураланган маалымат, ИИ-краулерлер, Google позициялары жана ИИ тести. $299, абонементке эсептелет.
 - [SEO жана GEO боюнча сайтты 60 секундда бекер текшерүү](https://www.geo.getforce.org/ky/scan/): SEO жана GEO боюнча сайтты бекер текшерүү: title, сыпаттама, canonical, sitemap, robots.txt, белгилөө жана ИИ-краулерлер. Каттоосуз, бир мүнөттө жыйынтык.
+- [Сайтты GEO боюнча кантип текшерүү: ChatGPT чек-листи](https://www.geo.getforce.org/ky/guides/check-site-geo/): Сайт ИИ-издөөгө даярбы: краулерлерге жеткиликтүүлүк, белгилөө, «жооп биринчи» форматы жана ChatGPT жоопторунун тести. Кадамдуу чек-лист жана бекер сканер.
+- [Кыргызстандагы чакан бизнес үчүн SEO: эмнеден баштоо](https://www.geo.getforce.org/ky/guides/seo-small-business-kyrgyzstan/): Кыргызстандагы чакан бизнес үчүн SEO: эмнени өзүңүз жасай аласыз жана адис качан керек. Google жана Яндекс, орусча жана кыргызча беттер, картадагы карточка.
+- [SEO, AEO жана GEO: айырмасы эмнеде жана эмнеден баштоо](https://www.geo.getforce.org/ky/guides/seo-aeo-geo-difference/): SEO кадимки издөөдөн адам алып келет, AEO издөөнүн даяр жообуна, GEO болсо ChatGPT жана Gemini жоопторуна кирүүгө жардам берет. Салыштыруу жана кадамдар.
+- [SEO, AEO жана GEO курсу: Claude Code менен иштегендерге](https://www.geo.getforce.org/ky/course/): Claude Code менен сайт жасагандар үчүн SEO, AEO жана GEO боюнча практикалык курс: кыргызча 7 түз сабак, 63 кыска сабак. Долбоор — сиздин сайтыңыз. Баасы $500.
+- [Кыргызстандагы бизнес үчүн SEO жана GEO гайддары — GetForce](https://www.geo.getforce.org/ky/guides/): Практикалык гайддар: SEO, AEO жана GEO айырмасы, сайтты GEO боюнча кантип текшерүү жана Кыргызстандагы чакан бизнес эмнеден баштаганы жакшы экени.
 
 ## English
 - [SEO & GEO for Businesses: Site Audit and Check — GetForce SEO](https://www.geo.getforce.org/en/): Technical SEO and GEO for businesses in Kyrgyzstan: indexing in Google, Bing and Yandex, citations in ChatGPT and Claude. Free website check in 60 seconds.
@@ -40,6 +46,7 @@
 - [How to Check a Site for GEO: ChatGPT and AI Search Checklist](https://www.geo.getforce.org/en/guides/check-site-geo/): How to check whether a site is ready for AI search: crawler access, markup, answer-first format and a ChatGPT answer test. A checklist and a free scanner.
 - [How Much Does an SEO Audit Cost in Bishkek: Prices and Scope](https://www.geo.getforce.org/en/guides/seo-audit-cost-bishkek/): How much an SEO audit costs in Bishkek in 2026: what drives the price, what an audit should include and what to watch for. Our audit is $299.
 - [SEO for Small Business in Kyrgyzstan: Where to Start](https://www.geo.getforce.org/en/guides/seo-small-business-kyrgyzstan/): SEO for small business in Kyrgyzstan: where to start, what to do yourself and when to hire a specialist. Google and Yandex, Russian and Kyrgyz, map listings.
+- [SEO vs AEO vs GEO: The Difference and Where to Start](https://www.geo.getforce.org/en/guides/seo-aeo-geo-difference/): SEO brings people from normal search, AEO gets you into the ready answer, GEO gets you named by ChatGPT and Gemini. A plain comparison and what to do first.
 - [AI Crawler Access Checker: GPTBot, ClaudeBot and more](https://www.geo.getforce.org/en/tools/ai-crawler-checker/): Free check of whether your site blocks GPTBot, ClaudeBot, OAI-SearchBot and other AI crawlers. Shows each crawler as allowed or blocked. Result in a minute.
 - [robots.txt Checker Online: Is the File There and What It Blocks](https://www.geo.getforce.org/en/tools/robots-txt-checker/): Free robots.txt check: whether the file exists, whether it declares a sitemap and whether AI crawlers are blocked. Result in a minute, no sign-up.
 - [Sitemap.xml Checker Online: Is It Found and How Many URLs](https://www.geo.getforce.org/en/tools/sitemap-checker/): Free sitemap.xml check: whether the file is found, whether it is declared in robots.txt and how many URLs it holds. Result in a minute, no sign-up.
@@ -50,4 +57,3 @@
 - [SEO, AEO and GEO Course for Claude Code Builders — GetForce](https://www.geo.getforce.org/en/course/): Practical SEO, AEO and GEO course for Claude Code builders: 7 live classes, 63 lessons, your own site as the project. Programme and sign-up on WhatsApp.
 - [SEO and GEO Guides for Businesses in Kyrgyzstan — GetForce](https://www.geo.getforce.org/en/guides/): Practical guides: why a site is not indexed, how to check a site for GEO, how much an SEO audit costs in Bishkek and where a small business should start.
 - [How We Fixed the SEO of Our Own Site: A GetForce Case Study](https://www.geo.getforce.org/en/case-study/): GetForce case study: what we found and fixed on our own site getforce.org: a Bing indexing bug, duplicate descriptions, AI-crawler access and markup.
-
