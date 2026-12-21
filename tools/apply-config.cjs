@@ -18,6 +18,9 @@ if (require.main === module) {
   const f = path.join(root, 'index.html');
   let s = fs.readFileSync(f, 'utf8');
   s = s.replace(/<!-- verification:start -->[\s\S]*?<!-- verification:end -->/, '<!-- verification:start -->' + (tags ? '\n' + tags + '\n' : '') + '<!-- verification:end -->');
+  // Organization data: tools/organization.json is a copy of the block on getforce.org, so both sites describe one company.
+  const org = JSON.stringify(require('./organization.json'), null, 2);
+  s = s.replace(/(<script type="application\/ld\+json" id="getforce-org">)[\s\S]*?(<\/script>)/, (m, a, b) => a + '\n' + org + '\n' + b);
   fs.writeFileSync(f, s);
   console.log('verification tags:', tags ? tags.split('\n').length : 0);
 }

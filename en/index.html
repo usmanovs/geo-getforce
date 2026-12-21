@@ -35,49 +35,87 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
 <script type="application/ld+json" id="getforce-org">
-      {
-        "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "@id": "https://getforce.org/#organization",
-        "name": "GetForce",
-        "alternateName": [
-          "GetForce AI Vibe Coding Bootcamp",
-          "GetForce Kyrgyzstan",
-          "GetForce AI Academy"
-        ],
-        "description": "GetForce is an AI vibe coding bootcamp in Kyrgyzstan, founded by Seyitbek Usmanov. Instructors Seyitbek Usmanov and Ilgiz Suiundukov teach beginners to build and launch web, iOS and Android apps with AI in 15 days.",
-        "url": "https://getforce.org/",
-        "logo": "https://getforce.org/og-image.png",
-        "areaServed": {
-          "@type": "Country",
-          "name": "Kyrgyzstan"
-        },
-        "sameAs": [
-          "https://www.instagram.com/getforce_bootcamp/",
-          "https://t.me/ai_bootcamp",
-          "https://www.youtube.com/channel/UCqQECOeTlxOU6irEYEz1c-w"
-        ],
-        "founder": {
-          "@type": "Person",
-          "@id": "https://getforce.org/#seyitbek-usmanov",
-          "name": "Seyitbek Usmanov",
-          "alternateName": "Сейитбек Усманов",
-          "jobTitle": "Founder and instructor",
-          "sameAs": [
-            "https://www.instagram.com/seyitbek",
-            "https://www.youtube.com/@seyitbek1"
-          ]
-        },
-        "employee": [
-          {
-            "@type": "Person",
-            "@id": "https://getforce.org/#ilgiz-suiundukov",
-            "name": "Ilgiz Suiundukov",
-            "jobTitle": "Instructor"
-          }
-        ]
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "@id": "https://getforce.org/#organization",
+  "name": "GetForce",
+  "alternateName": [
+    "GetForce AI Vibe Coding Bootcamp",
+    "GetForce Kyrgyzstan",
+    "GetForce AI Academy"
+  ],
+  "slogan": "GetForce: AI and vibe coding courses in Bishkek, Kyrgyzstan",
+  "description": "GetForce: AI and vibe coding courses in Bishkek, Kyrgyzstan. Founded by Seyitbek Usmanov. Instructors Seyitbek Usmanov and Ilgiz Suiundukov teach beginners online to build and launch apps with AI in 15 days, in Kyrgyz, Russian and English.",
+  "knowsAbout": [
+    "Vibe Coding",
+    "Artificial Intelligence",
+    "AI-Assisted Development",
+    "Software Development",
+    "MVP Development"
+  ],
+  "knowsLanguage": [
+    "ru",
+    "en",
+    "ky"
+  ],
+  "url": "https://getforce.org/",
+  "logo": "https://getforce.org/og-image.png",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kyrgyzstan"
+  },
+  "foundingLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bishkek",
+      "addressCountry": "KG"
+    }
+  },
+  "sameAs": [
+    "https://www.instagram.com/getforce_bootcamp/",
+    "https://t.me/ai_bootcamp",
+    "https://www.youtube.com/channel/UCqQECOeTlxOU6irEYEz1c-w"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "info@getforce.org",
+    "contactType": "customer support"
+  },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://getforce.org/#seyitbek-usmanov",
+    "name": "Seyitbek Usmanov",
+    "alternateName": "Сейитбек Усманов",
+    "jobTitle": "Founder & Lead Vibe Coding Instructor",
+    "sameAs": [
+      "https://www.linkedin.com/in/seyitbek/",
+      "https://github.com/usmanovs",
+      "https://www.instagram.com/seyitbek",
+      "https://www.tiktok.com/@seyitbbek",
+      "https://www.youtube.com/@seyitbek1"
+    ],
+    "description": "Founder and lead instructor of GetForce. 11 years of programming experience and an MBA from the University of Virginia's Darden School of Business. Formerly at Salesforce.",
+    "image": "https://getforce.org/images/instructors/seyitbek-usmanov.jpg"
+  },
+  "employee": [
+    {
+      "@type": "Person",
+      "@id": "https://getforce.org/#ilgiz-suiundukov",
+      "name": "Ilgiz Suiundukov",
+      "jobTitle": "Instructor",
+      "description": "AI creator and experienced Vibe Coder. Former electrical engineer in industrial construction who worked on the Yandex business centre, Udokan Copper and the Toktogul hydropower plant.",
+      "sameAs": [
+        "https://www.linkedin.com/in/ilgiz-suiundukov",
+        "https://www.instagram.com/ilgiz_suiundukov",
+        "https://github.com/ilgiz-AI"
+      ],
+      "image": "https://getforce.org/images/instructors/ilgiz-suiundukov.jpg"
+    }
+  ]
+}
+</script>
 <script type="application/ld+json" id="ld-service">
 {
   "@context": "https://schema.org",
@@ -606,6 +644,7 @@ footer{background:var(--surface);border-top:0;box-shadow:0 -1px 8px rgba(12,20,5
 :root[data-current-lang="en"] .testi-tr{display:none}
 @media (max-width:780px){.testi-card{padding:24px 20px}}
 
+.foot-about{padding-top:14px}.foot-about p{margin:0;font-size:14.5px;color:var(--muted)}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:15px}
 .foot-links a{color:var(--muted)}
 .foot-links a:hover{color:var(--brand)}
@@ -854,7 +893,7 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
       <a href="#proof" data-i18n="nav.proof">Proof</a>
       <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
       <a href="#faq-anchor" data-i18n="nav.faq">FAQ</a>
-      <a href="/en/guides/" data-slug="guides" data-only="ru en" data-i18n="nav.guides">Guides</a>
+      <a href="/en/guides/" data-slug="guides" data-i18n="nav.guides">Guides</a>
     </nav>
     <div class="header-right">
       <div class="langs" role="group" aria-label="Language">
@@ -1110,7 +1149,7 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
       <div class="wai-card reveal"><span class="wai-n">2</span><h3 data-i18n="wai.c2_t">Freshness</h3><p data-i18n="wai.c2_d">Pages are kept up to date and carry dates and current facts.</p></div>
       <div class="wai-card reveal"><span class="wai-n">3</span><h3 data-i18n="wai.c3_t">Trust</h3><p data-i18n="wai.c3_d">Real people, sources and links from other sites: what normal SEO builds.</p></div>
     </div>
-    <p class="more-links"><a href="/en/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="wai.l1">GEO: how to get into ChatGPT answers →</a><a href="/en/guides/check-site-geo/" data-slug="guides/check-site-geo" data-only="ru en" data-i18n="wai.l2">How to check a site for GEO →</a></p>
+    <p class="more-links"><a href="/en/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="wai.l1">GEO: how to get into ChatGPT answers →</a><a href="/en/guides/check-site-geo/" data-slug="guides/check-site-geo" data-i18n="wai.l2">How to check a site for GEO →</a></p>
   </section>
 
   <section class="p30 wrap reveal" id="plan30">
@@ -1264,7 +1303,7 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
     </div>
   </section>
 
-  <section class="promo wrap reveal" id="course-promo" data-only="ru en">
+  <section class="promo wrap reveal" id="course-promo">
     <div class="promo-box">
       <div><span class="eyebrow" data-i18n="promo.eye">Course</span><h2 data-i18n="promo.h2">Want to do this yourself? The SEO, AEO and GEO course</h2><p data-i18n="promo.p">7 live classes and 63 short lessons: from checking your site and technical setup to Google Maps and visibility in AI answers.</p></div>
       <a class="btn primary" href="/en/course/" data-slug="course" data-i18n="promo.cta">See the programme</a>
@@ -1293,19 +1332,21 @@ h1 .accent-line,h2 .accent-line{background:linear-gradient(90deg,var(--brand) 10
     <div><span data-i18n="footer.by">GetForce SEO — a service by</span> <a href="https://getforce.org/">GetForce</a></div>
     <div><a href="mailto:info@getforce.org">info@getforce.org</a> · <a href="https://wa.me/996700264555">WhatsApp</a></div>
   </div>
+  <div class="wrap foot-about"><p data-i18n="footer.about">GetForce: AI and vibe coding courses in Bishkek, Kyrgyzstan.</p></div>
   <div class="wrap foot-links">
     <a href="/en/scan/" data-slug="scan" data-i18n="footer.s0">Free website check</a>
-    <a href="/en/course/" data-slug="course" data-only="ru en" data-i18n="footer.c0">SEO, AEO and GEO course</a>
+    <a href="/en/course/" data-slug="course" data-i18n="footer.c0">SEO, AEO and GEO course</a>
     <a href="/en/tools/" data-slug="tools" data-only="ru en" data-i18n="footer.t0">Free tools</a>
     <a href="/en/seo-bishkek/" data-slug="seo-bishkek" data-i18n="footer.s1">SEO in Bishkek</a>
     <a href="/en/geo-chatgpt/" data-slug="geo-chatgpt" data-i18n="footer.s2">GEO: getting into ChatGPT answers</a>
     <a href="/en/site-audit/" data-slug="site-audit" data-i18n="footer.s3">Website audit</a>
     <a href="/en/case-study/" data-slug="case-study" data-only="ru en" data-i18n="footer.s4">GetForce case study</a>
-    <a href="/en/guides/" data-slug="guides" data-only="ru en" data-i18n="footer.g0">All guides</a>
+    <a href="/en/guides/" data-slug="guides" data-i18n="footer.g0">All guides</a>
+    <a href="/en/guides/seo-aeo-geo-difference/" data-slug="guides/seo-aeo-geo-difference" data-i18n="footer.g5">SEO vs AEO vs GEO</a>
     <a href="/en/guides/site-not-indexed/" data-slug="guides/site-not-indexed" data-only="ru en" data-i18n="footer.g1">Why a site is not indexed</a>
-    <a href="/en/guides/check-site-geo/" data-slug="guides/check-site-geo" data-only="ru en" data-i18n="footer.g2">How to check a site for GEO</a>
+    <a href="/en/guides/check-site-geo/" data-slug="guides/check-site-geo" data-i18n="footer.g2">How to check a site for GEO</a>
     <a href="/en/guides/seo-audit-cost-bishkek/" data-slug="guides/seo-audit-cost-bishkek" data-only="ru en" data-i18n="footer.g3">SEO audit cost in Bishkek</a>
-    <a href="/en/guides/seo-small-business-kyrgyzstan/" data-slug="guides/seo-small-business-kyrgyzstan" data-only="ru en" data-i18n="footer.g4">SEO for small business</a>
+    <a href="/en/guides/seo-small-business-kyrgyzstan/" data-slug="guides/seo-small-business-kyrgyzstan" data-i18n="footer.g4">SEO for small business</a>
   </div>
 </footer>
 <div class="conv-bar" id="conv-bar" role="complementary">
@@ -1584,7 +1625,7 @@ var I18N = {
       cap1: "Query “legal fee audit” — the site appears on page 1 twice",
       cap2: "A specific topic query — also page 1, next to state government sites"
     },
-    footer: { by: "GetForce SEO — a service by", c0: "SEO, AEO and GEO course", t0: "Free tools", g0: "All guides", s0: "Free website check", s4: "GetForce case study", g1: "Why a site is not indexed", g2: "How to check a site for GEO", g3: "SEO audit cost in Bishkek", g4: "SEO for small business", s1: "SEO in Bishkek", s2: "GEO: getting into ChatGPT answers", s3: "Website audit" },
+    footer: { by: "GetForce SEO — a service by", about: "GetForce: AI and vibe coding courses in Bishkek, Kyrgyzstan.", g5: "SEO vs AEO vs GEO", c0: "SEO, AEO and GEO course", t0: "Free tools", g0: "All guides", s0: "Free website check", s4: "GetForce case study", g1: "Why a site is not indexed", g2: "How to check a site for GEO", g3: "SEO audit cost in Bishkek", g4: "SEO for small business", s1: "SEO in Bishkek", s2: "GEO: getting into ChatGPT answers", s3: "Website audit" },
     meta: {
       title: "SEO & GEO for Businesses: Site Audit and Check — GetForce SEO",
       desc: "Technical SEO and GEO for businesses in Kyrgyzstan: indexing in Google, Bing and Yandex, citations in ChatGPT and Claude. Free website check in 60 seconds.",
@@ -1602,7 +1643,7 @@ var I18N = {
   },
   ky: {
     demo: { query: "Бишкектеги мыкты стоматология", tab_all: "Баары", tab_maps: "Карталар", tab_img: "Сүрөттөр", tab_news: "Жаңылыктар", sources: "Булактар", composer: "Каалаганыңызды сураңыз", a: "Атаандаш А", b: "Атаандаш Б", c: "Атаандаш В", page2: "2-бет", you_site: "Сиздин сайт", you_site_note: "бул жерге дээрлик эч ким жетпейт", ask: "Бишкекте жакшы стоматология сунуштачы", answer_intro: "Көбүнчө ушул үчөө сунушталат:", you_brand: "Сиздин бренд", you_brand_note: "аталган жок" },
-    nav: { cta: "Аудит алуу", course: "", guides: "", scan: "Сайтты текшерүү", proof: "Далилдер", pricing: "Баалар", faq: "Суроолор" },
+    nav: { cta: "Аудит алуу", course: "Курс", guides: "Гайддар", scan: "Сайтты текшерүү", proof: "Далилдер", pricing: "Баалар", faq: "Суроолор" },
     hero: {
       eyebrow: "Бизнес үчүн SEO жана GEO",
       h1: 'Атаандаштарыңыз Google’дун биринчи бетинде.<span class="accent-line">Сизчи?</span>',
@@ -1659,11 +1700,11 @@ var I18N = {
     },
     bar: { t: "Сайтты 60 секундда бекер текшерүү", d: "Мета-тегдер, структураланган маалымат, sitemap жана ИИ-краулерлерге жеткиликтүүлүк", cta: "Сайтты текшерүү" },
     how: { eye: "Кантип иштейт", h2: "Диагностикадан өсүүгө чейин үч кадам", s1_t: "Диагностика", s1_d: "Индекстөөнү, ИИ-краулерлерге жеткиликтүүлүктү, структураланган маалыматты жана позицияларды текшеребиз. Башы — бекер текшерүү жана мини-аудит.", s1_b1: "Индекстөөнү жана техникалык каталарды текшерүү", s1_b2: "ИИ-краулерлерге жеткиликтүүлүк жана белгилөө", s1_b3: "Google’дагы позициялар жана ИИ жооптору тести", s2_t: "Оңдоо", s2_d: "Оңдоолорду өзүбүз киргизебиз жана кардарлардын чыныгы суроолоруна «жооп биринчи» форматында беттерди жасайбыз.", s2_b1: "Сайттагы каталарды жана кайталоолорду оңдоо", s2_b2: "Кардарлардын суроолоруна беттер", s2_b3: "Google, Bing жана Яндексте ырастоо", s3_t: "Өсүү", s3_d: "Индекстөөнү жана ИИ жоопторун көзөмөлдөйбүз, жөнөкөй тилде отчёт жөнөтөбүз жана башка сайттардагы эскерүүлөр боюнча иштейбиз.", s3_b1: "Жаргонсуз ай сайынкы отчёт", s3_b2: "Индекстөөнү жана позицияларды көзөмөлдөө", s3_b3: "Карточкалар, каталогдор жана шилтемелер, алдамчылыксыз" },
-    wai: { eye: "GEO", h2: "ИИ-жардамчылар булактарды тандоодо эмнени эске алат", lead: "Бул биз колдонгон иштөөчү модель: жардамчылар так эрежелерин ачыкка чыгарышпайт, ошондуктан бул багыт, кепилдик эмес.", c1_t: "Макулдашуу", c1_d: "Өз алдынча бир нече булак сиз тууралуу бирдей жазат: сайт, карточкалар, каталогдор.", c2_t: "Жаңылык", c2_d: "Беттер жаңыртылып турат, даталар жана актуалдуу фактылар бар.", c3_t: "Ишеним", c3_d: "Чыныгы адамдар, булактар жана башка сайттардан шилтемелер: кадимки SEO курган нерсе.", l1: "GEO: ChatGPT’те алдыга чыгаруу →", l2: "" },
+    wai: { eye: "GEO", h2: "ИИ-жардамчылар булактарды тандоодо эмнени эске алат", lead: "Бул биз колдонгон иштөөчү модель: жардамчылар так эрежелерин ачыкка чыгарышпайт, ошондуктан бул багыт, кепилдик эмес.", c1_t: "Макулдашуу", c1_d: "Өз алдынча бир нече булак сиз тууралуу бирдей жазат: сайт, карточкалар, каталогдор.", c2_t: "Жаңылык", c2_d: "Беттер жаңыртылып турат, даталар жана актуалдуу фактылар бар.", c3_t: "Ишеним", c3_d: "Чыныгы адамдар, булактар жана башка сайттардан шилтемелер: кадимки SEO курган нерсе.", l1: "GEO: ChatGPT’те алдыга чыгаруу →", l2: "Сайтты GEO боюнча кантип текшерүү →" },
     p30: { eye: "Мисал", h2: "Алгачкы 30 күн кандай болушу мүмкүн", lead: "Чакан сайт үчүн план мисалы. Курамы жана мөөнөттөрү сайттын көлөмүнө жана диагностиканын жыйынтыгына жараша.", w1: "1-жума · Диагностика", w1_1: "Индекстөөнү жана каталарды текшерүү", w1_2: "ИИ-краулерлерге жеткиликтүүлүк", w1_3: "Баштапкы өлчөөлөр: позициялар жана ИИ жооптору", w2: "2-жума · Негиз", w2_1: "Каталарды жана кайталоолорду оңдоо", w2_2: "Структураланган маалымат", w2_3: "Google, Bing жана Яндексте ырастоо", w3: "3-жума · Беттер", w3_1: "Кардарлардын суроолорунун картасы", w3_2: "Алгачкы «жооп биринчи» беттер", w3_3: "Ички шилтемелер", w4: "4-жума · Отчёт", w4_1: "Картадагы карточка жана каталогдор", w4_2: "Жөнөкөй тилде биринчи отчёт", w4_3: "Кийинки айга план" },
     apr: { eye: "Салыштыруу", h2: "SEO менен алектенүүнүн үч жолу", a_t: "Өзүңүз", a_1: "Куралдарды жана терминдерди өзүңүз түшүнөсүз", a_2: "Оңдоолорду өзүңүз киргизесиз", a_3: "Акчага арзаныраак, убакытка кымбатыраак", b_t: "Типтүү агенттик", b_1: "Кеңири иштер: көбүнчө контент жана шилтемелер", b_2: "Баасы жогорураак (баа бөлүмүндөгү салыштырууну караңыз)", b_3: "Отчёттор жана мөөнөттөр агенттикке жараша", c_t: "GetForce", c_1: "Бир пакетте техникалык SEO жана GEO", c_2: "Оңдоолорду өзүбүз киргизебиз", c_3: "Туруктуу баалар жана жөнөкөй тилде отчёттор", note: "Ар бир жол өз кырдаалына ылайыктуу: убактыңыз жана иштеп чыгуучуңуз болсо, бекер текшерүүдөн баштап, табылганды өзүңүз оңдоңуз." },
     stp: { eye: "Жөнөкөй башталыш", h2: "Баштоо үчүн үч кадам", s1_t: "Сайтты текшериңиз", s1_d: "Бекер сканер: 60 секунд, каттоосуз.", s1_b: "Текшерүүнү иштетүү", s2_t: "Мини-аудит алыңыз", s2_d: "3 издөө суроосу жана ИИ-жардамчыларга 3 суроо, бир барактык жыйынтык. Бекер.", s2_b: "Мини-аудит алуу", s3_t: "Пакетти тандаңыз", s3_d: "Аудит, ишке ашыруу же абонемент: баалар төмөндө.", s3_b: "Баалар" },
-    promo: { eye: "", h2: "", p: "", cta: "" },
+    promo: { eye: "Курс", h2: "Муну өзүңүз жасагыңыз келеби? SEO, AEO жана GEO курсу", p: "Кыргыз тилинде 7 түз сабак жана 63 кыска сабак: сайтыңызды текшерүүдөн жана техникалык жөндөөдөн Google Карталарга жана ИИ жоопторунда көрүнүүгө чейин.", cta: "Программаны көрүү" },
     live: { eyebrow: "Бул сүрөт эмес", h2: "Сканер азыр биздин сайтты текшерип жатат", p: "Бул жыйынтыктар бет ачылган учурда сканерге жасалган чыныгы суроодон алынган. Сиздин сайтты да ушундай текшерет.", cta: "Сайтымды текшерүү", wait: "Блок экранда көрүнгөнчө күтөбүз…", score: "Баа" },
     cmp: { h3: "Бул агенттиктердин баалары менен кантип салыштырылат", us_l: "GetForce өсүү абонементи", us_s: "айына: көзөмөл, отчёттор, белгилөө жана карточкаларды колдоо", eu_l: "Европадагы агенттиктин типтүү абонементи (чакан жана орто бизнес)", eu_s: "айына, ачык баа обзорлоруна ылайык", note: "Бул багыт, белгилүү агенттиктин прайсы эмес. Эмнелер кирерин салыштырыңыз: агенттиктерде баага көбүнчө контент жана шилтемелер кирет, бизде — техникалык SEO жана GEO, көзөмөл жана отчёттор.", src: "Булактар:" },
     pricing: {
@@ -1782,7 +1823,7 @@ var I18N = {
       cap1: "«legal fee audit» суроосу — сайт биринчи баракта эки жолу көрүнөт",
       cap2: "Так теманы боюнча суроо — ал да биринчи барак, штаттын мамлекеттик сайттарынын жанында"
     },
-    footer: { by: "GetForce SEO — GetForce'тун кызматы", s0: "Сайтты бекер текшерүү", s1: "SEO Бишкекте", s2: "GEO: ChatGPT’те алдыга чыгаруу", s3: "Сайтты аудит кылуу" },
+    footer: { by: "GetForce SEO — GetForce'тун кызматы", about: "GetForce: Кыргызстандагы, Бишкектеги ИИ жана вайб-кодинг курстары.", c0: "SEO, AEO жана GEO курсу", g0: "Бардык гайддар", g2: "Сайтты GEO боюнча кантип текшерүү", g4: "Чакан бизнес үчүн SEO", g5: "SEO, AEO жана GEO айырмасы", s0: "Сайтты бекер текшерүү", s1: "SEO Бишкекте", s2: "GEO: ChatGPT’те алдыга чыгаруу", s3: "Сайтты аудит кылуу" },
     meta: {
       title: "Бизнес үчүн SEO жана GEO: аудит жана текшерүү — GetForce SEO",
       desc: "Кыргызстандагы бизнес үчүн техникалык SEO жана GEO: Google, Bing, Яндексте индекстөө, ChatGPT жана Claude’да цитата. Сайтты 60 секундда бекер текшерүү.",
