@@ -1,6 +1,28 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "seo.getforce.org"
+        }
+      ],
+      "destination": "https://www.geo.getforce.org/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "geo.getforce.org"
+        }
+      ],
+      "destination": "https://www.geo.getforce.org/:path*",
+      "permanent": true
+    },
+    {
       "source": "/ky",
       "destination": "/ky/",
       "permanent": true
