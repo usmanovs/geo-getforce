@@ -177,7 +177,7 @@ function render(lang, page) {
   const alternates = avail.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l, slug)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${pageUrl(def, slug)}">`;
   const isCourse = page.kind === 'course';
   const glance = t.glance ? t.glance.map(([k, v]) => { if (isCourse && /^(Price|Цена)$/.test(k)) { const [a, b] = v.split(' · '); return `<dt>${esc(k)}</dt><dd class="price">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd>`; } return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`; }).join('') : '';
-  const stats = isCourse ? (lang === 'ru' ? [['7', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['21 дек', 'старт потока']] : [['7', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['21 Dec', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
+  const stats = isCourse ? (lang === 'ru' ? [['7', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['9 янв', 'старт потока']] : [['7', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['9 Jan', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
   const sectionList = t.groups ? t.groups.map((g) => ({ h2: g.h2, p: g.p, cards: g.items })) : t.sections;
   const sections = sectionList.map((s) => {
     let body = '';
@@ -322,7 +322,8 @@ xml += '</urlset>\n';
 fs.writeFileSync(path.join(root, 'sitemap.xml'), xml);
 
 // one canonical URL form: with a trailing slash
-const redirects = [];
+// old hosts -> main host (www.geo.getforce.org); /(.*) also matches / and paths ending in /
+const redirects = ['seo.getforce.org', 'geo.getforce.org'].map((h) => ({ source: '/(.*)', has: [{ type: 'host', value: h }], destination: 'https://www.geo.getforce.org/$1', permanent: true }));
 for (const g of groups) g.urls.forEach((url) => { const p = new URL(url).pathname; if (p !== '/') redirects.push({ source: p.replace(/\/$/, ''), destination: p, permanent: true }); });
 fs.writeFileSync(path.join(root, 'vercel.json'), JSON.stringify({ redirects }, null, 2) + '\n');
 console.log('built', count, 'pages (+404), sitemap, vercel.json redirects:', redirects.length);
