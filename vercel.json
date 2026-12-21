@@ -1,25 +1,25 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "seo.getforce.org"
         }
       ],
-      "destination": "https://www.geo.getforce.org/:path*",
+      "destination": "https://www.geo.getforce.org/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "geo.getforce.org"
         }
       ],
-      "destination": "https://www.geo.getforce.org/:path*",
+      "destination": "https://www.geo.getforce.org/$1",
       "permanent": true
     },
     {
