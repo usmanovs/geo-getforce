@@ -23,6 +23,39 @@ const adminLink = header.match(/<a class="admin-link"[\s\S]*?<\/a>/)[0];
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const LANGS = ['ru', 'ky', 'en'];
+// The other public GetForce websites; the home page footer in index.html has the same list.
+const SITES = {
+  ru: { title: 'Другие проекты GetForce', links: [
+    ['https://getforce.org/', 'Курс вайб-кодинга в Кыргызстане'],
+    ['https://courses.getforce.org/', 'Все курсы GetForce'],
+    ['https://ios.getforce.org/', 'Курс по созданию iOS-приложений'],
+    ['https://android.getforce.org/', 'Курс по созданию Android-приложений'],
+    ['https://vip.getforce.org/', 'VIP-акселератор 1:1 для фаундеров'],
+    ['https://aisatuu.getforce.org/', 'Satuu AI — ассистент для WhatsApp'],
+    ['https://www.aimugalim.getforce.org/', 'AI Мугалим — курс ИИ для учителей'],
+    ['https://www.games.getforce.dev/', 'Оюн менен билим — игры для уроков'],
+  ] },
+  ky: { title: 'GetForce башка долбоорлору', links: [
+    ['https://getforce.org/kg', 'Кыргызстандагы Vibe Coding курсу'],
+    ['https://courses.getforce.org/', 'GetForce курстарынын баары'],
+    ['https://ios.getforce.org/', 'iOS тиркеме түзүү курсу'],
+    ['https://android.getforce.org/', 'Android тиркеме түзүү курсу'],
+    ['https://vip.getforce.org/', 'Фаундерлер үчүн 1:1 VIP-акселератор'],
+    ['https://aisatuu.getforce.org/', 'Satuu AI — WhatsApp жардамчысы'],
+    ['https://www.aimugalim.getforce.org/', 'AI Мугалим — мугалимдер үчүн AI курсу'],
+    ['https://www.games.getforce.dev/', 'Оюн менен билим — сабак үчүн оюндар'],
+  ] },
+  en: { title: 'Other GetForce programs', links: [
+    ['https://getforce.org/en', 'Vibe coding course in Kyrgyzstan'],
+    ['https://courses.getforce.org/', 'All GetForce courses'],
+    ['https://ios.getforce.org/', 'iOS app development course'],
+    ['https://android.getforce.org/', 'Android app development course'],
+    ['https://vip.getforce.org/', '1:1 VIP accelerator for founders'],
+    ['https://aisatuu.getforce.org/', 'Satuu AI assistant for WhatsApp'],
+    ['https://www.aimugalim.getforce.org/', 'AI Mugalim: AI course for teachers'],
+    ['https://www.games.getforce.dev/', 'Oyun Menen Bilim: classroom games'],
+  ] },
+};
 const PUB = '2026-11-28';
 
 // ---- page registry -------------------------------------------------------
@@ -287,6 +320,7 @@ ${headerHtml(lang, slug)}
   </div>
   <div class="wrap foot-about"><p>${esc(C.ui[lang].about)}</p></div>
   <div class="wrap foot-links">${allLinks}</div>
+  <div class="wrap foot-links foot-sites"><b>${esc(SITES[lang].title)}</b>${SITES[lang].links.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('')}</div>
 </footer>
 ${scanScripts}
 <script>(function(){var r=document.getElementById('read-progress');if(r){var u=function(){var h=document.documentElement.scrollHeight-innerHeight;r.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()}})();
