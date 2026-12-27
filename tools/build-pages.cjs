@@ -212,6 +212,7 @@ function render(lang, page) {
   const avail = LANGS.filter((l) => page.langs[l]);
   const def = avail.includes('ru') ? 'ru' : avail[0];
   const alternates = avail.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l, slug)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${pageUrl(def, slug)}">`;
+  const layout = page.kind === 'course' && lang === 'ru' ? require('./course-ru.cjs') : null;
   const isCourse = page.kind === 'course';
   const glance = t.glance ? t.glance.map(([k, v]) => { if (isCourse && /^(Price|Цена|Баасы)$/.test(k)) { const [a, b] = v.split(' · '); return `<dt>${esc(k)}</dt><dd class="price">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd>`; } return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`; }).join('') : '';
   const stats = isCourse ? (lang === 'ru' ? [['8', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['9 янв', 'старт потока']] : lang === 'ky' ? [['8', 'түз сабак'], ['63', 'кыска сабак'], ['$500', 'бүтүрүүчүлөргө 50% арзандатуу'], ['9-янв', 'агымдын башталышы']] : [['8', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['9 Jan', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
@@ -282,15 +283,15 @@ ${fav}
 ${ld}
 ${themeInit}
 <script defer src="/_vercel/insights/script.js"></script>
-<style>${css}${EXTRA_CSS}</style>
+<style>${css}${EXTRA_CSS}${layout ? layout.css : ''}</style>
 </head>
 <body>
 <div class="read-progress" id="read-progress" aria-hidden="true"></div>
-${headerHtml(lang, slug)}
+${layout ? headerHtml(lang, slug).replace(/<a class="btn primary"[^>]*>[^<]*<\/a>/, ctaPrimary.replace(t.cta.label, 'Записаться')) : headerHtml(lang, slug)}
 <main>
   <section class="wrap" style="padding-block:40px 24px">
     <nav class="pg-crumb" aria-label="Breadcrumb"><a href="${u.prefix}/">${esc(u.home)}</a> / ${hubCrumb ? `<a href="${u.prefix}/${hubSlug}/">${esc(hubCrumb)}</a> / ` : ''}${esc(t.crumb)}</nav>
-    <div class="pg-hero${glance ? '' : ' single'}${isCourse ? ' course-hero' : ''}">
+    ${layout ? layout.hero(ctaPrimary, ctaSecondary) : `<div class="pg-hero${glance ? '' : ' single'}${isCourse ? ' course-hero' : ''}">
       <div>
         <span class="eyebrow">${esc(t.eyebrow)}</span>
         <h1>${esc(t.h1)}</h1>
@@ -302,7 +303,7 @@ ${headerHtml(lang, slug)}
         </div>
       </div>
       ${glance ? `<aside class="glance"><h2>${esc(u.glance)}</h2><dl>${glance}</dl></aside>` : ''}
-    </div>
+    </div>`}
   </section>
   ${scanBlock}
   ${sections}

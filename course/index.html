@@ -839,6 +839,50 @@ main{overflow-x:clip}
 .cta-band .chip{background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:99px}
 @media (max-width:900px){.pg-sec.csec ul{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);max-width:none}}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
+
+.intro{display:grid;grid-template-columns:1.32fr 1fr;gap:6%;align-items:center;padding:22px 0 44px}
+.format{color:var(--brand);font-size:15px}
+.intro h1{font:800 clamp(46px,5vw,72px)/1.06 var(--body);letter-spacing:-.05em;margin:18px 0 22px}
+.intro h1 span{color:var(--brand)}
+.intro p{font-size:18px;color:var(--muted);max-width:52ch}
+.intro .pg-cta{margin-top:30px;gap:22px}
+.btn.primary{background:var(--brand);color:var(--on-brand);box-shadow:none;border-radius:12px}
+.btn.primary:hover{background:var(--brand-hover)}
+.ticket{background:var(--surface);border-radius:24px;overflow:hidden;box-shadow:0 20px 55px -26px #122a7640;border:1px solid var(--line)}
+.ticket svg{display:block;width:100%;background:#234be0}
+.booking{padding:26px 7%}
+.booking h2{font-size:30px;margin-bottom:8px}
+.booking p,.tuition span{font-size:16px}
+.tuition{border-top:1px dashed var(--line);margin-top:20px;padding-top:18px;display:flex;gap:22px;align-items:center;line-height:1.4}
+.tuition b{font-size:36px;letter-spacing:-.04em}
+.pg-sec{padding-block:42px;border-top:1px solid var(--line)}
+.pg-sec.csec ul{gap:0 42px}
+.pg-sec.csec li{box-shadow:none;background:none;padding:16px 0 16px 36px;border-radius:0;border-bottom:1px solid var(--line)}
+.pg-sec.csec li:before{left:0;top:28px}
+.pg-sec .faq-list{max-width:none;margin-top:24px}
+.mods .faq-item{border-left:0}
+.mods .cls-n{background:var(--brand);color:var(--on-brand)}
+#program{scroll-margin-top:84px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+@media(max-width:900px){
+  .intro{grid-template-columns:1fr;gap:32px;padding:8px 0 18px}
+  .intro h1{font-size:clamp(34px,9vw,56px)}
+  .intro p{font-size:16px}
+  .intro .pg-cta{gap:14px;margin-top:20px}
+  .ticket svg{max-height:155px;object-fit:cover}
+  .booking{padding:20px}
+  .tuition span{font-size:14px}
+  .pg-sec{padding-block:30px}
+}
+@media(max-width:540px){
+  header.site .admin-link{display:none}
+  header.site .header-right{gap:5px}
+  header.site .wrap{gap:6px;padding-inline:12px}
+  .intro h1{font-size:clamp(30px,9vw,44px)}
+  .intro .pg-cta>*{width:100%;text-align:center;justify-content:center}
+  .pg-crumb{display:none}
+  .booking p{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -866,33 +910,48 @@ main{overflow-x:clip}
       <a class="admin-link" href="/admin/" aria-label="Admin" title="Admin">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
       </a>
-      <a class="btn primary" href="https://wa.me/996700264555?text=Hi!%20I'd%20like%20an%20SEO%2FGEO%20audit%20for%20my%20business.">Получить аудит</a>
+      <a class="btn primary" href="https://wa.me/996700264555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81%20%D0%BF%D0%BE%20SEO%2C%20AEO%20%D0%B8%20GEO%20(%24500).%20%D0%A1%D1%82%D0%B0%D1%80%D1%82%209%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%2C%20%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%3F">Записаться</a>
     </div>
   </div>
 </header>
 <main>
   <section class="wrap" style="padding-block:40px 24px">
     <nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Главная</a> / Курс по SEO, AEO и GEO</nav>
-    <div class="pg-hero course-hero">
-      <div>
-        <span class="eyebrow">Курс</span>
-        <h1>Курс по SEO, AEO и GEO: как вас находят в Google и в ответах ИИ</h1>
-        <p class="lead">Практический курс для тех, кто строит сайты на Claude Code и хочет, чтобы их находили в Google и в ответах ИИ, или хочет продавать эту услугу. 8 живых занятий за 3 недели: 6 по выходным и 2 занятия-повторения по средам, 63 коротких урока и домашнее задание после каждого занятия. Вы работаете над своим сайтом или сайтом клиента. Курс стоит $500, выпускникам других наших программ — скидка 50%. Первый поток стартует 9 января. Запись и оплата — в WhatsApp.</p>
-        <div class="stats"><div class="stat"><b>8</b><span>живых занятий</span></div><div class="stat"><b>63</b><span>урока</span></div><div class="stat"><b>$500</b><span>скидка 50% выпускникам</span></div><div class="stat"><b>9 янв</b><span>старт потока</span></div></div>
-        <div class="pg-cta">
-          <a class="btn primary" href="https://wa.me/996700264555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81%20%D0%BF%D0%BE%20SEO%2C%20AEO%20%D0%B8%20GEO%20(%24500).%20%D0%A1%D1%82%D0%B0%D1%80%D1%82%209%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%2C%20%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%3F">Записаться в WhatsApp</a>
-          <a class="link-arrow" href="#program">Смотреть программу ↓</a>
-        </div>
-      </div>
-      <aside class="glance"><h2>Коротко</h2><dl><dt>Для кого</dt><dd>Те, кто строит на Claude Code: владельцы сайтов, фрилансеры и небольшие агентства</dd><dt>Формат</dt><dd>8 живых занятий на кыргызском языке · 6 по сб и вс + 2 повторения по ср, 8:00 Нью-Йорк / 19:00 Бишкек · 3 недели</dd><dt>Старт</dt><dd>9 января</dd><dt>Программа</dt><dd>63 урока · домашнее задание после каждого занятия · итоговая работа</dd><dt>Темы</dt><dd>SEO, AEO (AI Overviews в Google), GEO (Gemini), локальный поиск, ссылки, отчёты, продажа SEO</dd><dt>Материалы</dt><dd>Уроки и шаблоны на английском</dd><dt>Преподаватель</dt><dd>Сейитбек Усманов</dd><dt>Цена</dt><dd class="price">$500<small>скидка 50% для выпускников других наших программ</small></dd><dt>Чего не обещаем</dt><dd>Гарантированных позиций или дохода</dd></dl></aside>
+    <div class="intro">
+  <div>
+    <strong class="format">Практический курс на кыргызском языке</strong>
+    <h1>SEO, AEO и GEO<br><span>для сайтов на Claude&nbsp;Code</span></h1>
+    <p>Научитесь продвигать сайт в Google и отслеживать, как его упоминают в ответах ИИ. На занятиях вы работаете со своим сайтом или проектом клиента.</p>
+    <div class="pg-cta"><a class="btn primary" href="https://wa.me/996700264555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81%20%D0%BF%D0%BE%20SEO%2C%20AEO%20%D0%B8%20GEO%20(%24500).%20%D0%A1%D1%82%D0%B0%D1%80%D1%82%209%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%2C%20%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%3F">Записаться в WhatsApp</a><a class="link-arrow" href="#program">Смотреть программу ↓</a></div>
+  </div>
+  <aside class="ticket">
+    <svg viewBox="0 0 440 145" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#ffffff" stroke-opacity=".17" fill="none"/></pattern>
+        <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#83bbff"/><stop offset="1" stop-color="#234be0"/></linearGradient>
+      </defs>
+      <rect width="440" height="145" fill="url(#grid)"/>
+      <circle cx="325" cy="80" r="52" fill="#ffcd54"/>
+      <path d="M0 103Q60 50 175 93T440 65V145H0" fill="url(#hill)"/>
+      <path d="M0 134C160 169 230 20 440 91V145H0" fill="#1632aa"/>
+      <path d="M-5 115C148 28 197 155 401 24m-33 0h33v33" stroke="white" stroke-width="4" fill="none"/>
+      <circle cx="172" cy="89" r="7" fill="white"/>
+    </svg>
+    <div class="booking">
+      <h2>Старт 9 января</h2>
+      <p>3 недели · 8 живых занятий · 63 урока</p>
+      <p>19:00 Бишкек / 08:00 Нью-Йорк</p>
+      <div class="tuition"><b>$500</b><span>Скидка 50% для выпускников других программ GetForce</span></div>
     </div>
+  </aside>
+</div>
   </section>
   
   <section class="wrap pg-sec csec"><h2>Чему вы научитесь</h2><ul><li>Проверять, как сайт выглядит в поиске сегодня, через Google Analytics и Search Console, и фиксировать исходные замеры</li><li>Делать сайт, созданный в Claude Code, читаемым для Google и ИИ-краулеров</li><li>Составлять карту вопросов клиентов и писать страницы в формате «ответ сначала»</li><li>Настраивать Google Search Console, Bing, Яндекс Вебмастер и Google Analytics</li><li>Работать с Google Картами и локальным поиском</li><li>Получать честные упоминания и ссылки с других сайтов</li><li>Проверять, называют ли вашу компанию AI Overviews в Google (AEO) и Gemini (GEO), и улучшать это</li><li>Готовить для клиента отчёт простым языком</li><li>Продавать SEO как фрилансер: пакеты услуг, первый клиент и коммерческое предложение на одной странице</li></ul></section>
   <section class="wrap pg-sec csec"><h2>Как проходит курс</h2><ul><li>8 живых занятий: 6 по субботам и воскресеньям и 2 занятия-повторения по средам (13 и 20 января), все в 8:00 по Нью-Йорку (19:00 по Бишкеку), всего 3 недели</li><li>На каждом занятии: короткие уроки, практическое задание на вашем сайте и домашняя работа</li><li>Занятие 1 — проверка вашего сайта через Google Analytics и Search Console и фиксация исходных замеров</li><li>Итоговая работа: ежемесячный отчёт и коммерческое предложение для клиента на одной странице</li><li>Уроки и шаблоны на английском языке</li></ul></section>
   <section class="wrap pg-sec csec"><h2>Для кого этот курс</h2><p class="note">Для практики нужен сайт, с которым можно работать: ваш собственный или клиента (с разрешения владельца).</p><ul><li>Тем, кто строит сайты на Claude Code и хочет добавить SEO, AEO и GEO к своей работе</li><li>Фрилансерам и небольшим агентствам, которые хотят продавать SEO по повторяемому методу</li><li>Владельцам сайтов, которые сами создают и ведут сайт и хотят, чтобы его находили</li></ul></section>
   <section class="wrap pg-sec csec"><h2>Что вы создадите</h2><ul><li>Таблицу исходных замеров: как ваш сайт выглядит в Google сегодня</li><li>Карту вопросов ваших клиентов</li><li>Одну переписанную страницу в формате «ответ сначала»</li><li>Таблицу проверки ИИ: кого называют AI Overviews в Google и Gemini по вашей теме</li><li>Ежемесячный отчёт по сайту на одной странице</li><li>Три пакета услуг и коммерческое предложение для клиента на одной странице</li></ul></section>
-  <section class="wrap pg-sec" id="program"><h2>Программа</h2><p>Семь занятий и 63 урока. Уроки короткие и практичные: цель, шаги, примеры и самопроверка. Названия уроков — на английском.</p><div class="faq-list mods"><details class="faq-item"><summary><span class="cls-n">1</span>Зачем SEO, план и проверка вашего сайта <span class="mod-n">7</span></summary><div class="mod-body"><ul><li>Why good SEO matters</li><li>How to use this playbook</li><li>15 essential SEO terms</li><li>The plan at a glance: eight steps in four weeks</li><li>Set up Google Analytics</li><li>What to do with a page: quick rules</li><li>Practical: check how your site is doing today</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">2</span>Исходные замеры, вопросы клиентов и страницы <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>First call: questions to ask the client</li><li>Get access to the client's accounts</li><li>Record the starting position</li><li>Build the question map</li><li>Location pages, hubs and getting approval</li><li>What every page contains</li><li>How to write the text</li><li>Structured data (labels for machines)</li><li>Checklist before you publish a page</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">3</span>Сайт на Claude Code, читаемый для Google, технический запуск и локальный поиск <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>Make your Claude Code-built site readable by Google</li><li>Use Claude to audit and improve pages</li><li>Get a second opinion from other AI assistants</li><li>Clean addresses and the sitemap</li><li>Tell Google and Bing the site exists</li><li>Speed and clear signals</li><li>Trust and the launch test</li><li>How Google Maps decides who to show</li><li>Claim, verify and fill in the profile</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">4</span>Отзывы, каталоги и ссылки <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>Reviews: how to get them</li><li>The website and other listings</li><li>Measure, maintain and avoid suspension</li><li>Which improvement first?</li><li>What a good link looks like</li><li>List who already knows the business</li><li>Ask partners and customers for a link</li><li>Give people a reason to link to you</li><li>Count your links and stay safe</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">5</span>Видимость в ответах ИИ (AEO и GEO) <span class="mod-n">8</span></summary><div class="mod-body"><ul><li>SEO and GEO: what is the same, what is different</li><li>How AI assistants pick who to name</li><li>You cannot submit a site to an AI</li><li>Write answers an AI can quote</li><li>Let AI crawlers read your site</li><li>Keep facts current and consistent</li><li>Describe the business the same way everywhere</li><li>YouTube videos that answer questions</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">6</span>Проверка ответов ИИ, автоматизация и еженедельный ритм <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>Write the questions to test in AI assistants</li><li>Measure AI visibility honestly</li><li>Where AI looks: forums, directories and reviews</li><li>The toolkit: what each script does</li><li>Run the weekly checks automatically</li><li>Set it up and stay safe</li><li>The weekly routine</li><li>Turn each finding into an action</li><li>Read Google Analytics: three takeaways</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">7</span>Работа с клиентами, продажа SEO и кейс <span class="mod-n">8</span></summary><div class="mod-body"><ul><li>What to tell clients about AEO and GEO</li><li>How to talk to clients about SEO</li><li>The monthly report</li><li>Case study: Legal Fee Audit</li><li>What you are selling: packages and prices</li><li>Find your first client</li><li>The sales call and a one-page proposal</li><li>Start the job and keep the client</li></ul></div></details><details class="faq-item"><summary>Дополнительно: регулируемые ниши и обучение других <span class="mod-n">4</span></summary><div class="mod-body"><ul><li>Rules for regulated fields</li><li>Sign-off, fees, data and red flags</li><li>Workshop plan (half day)</li><li>Exercises and common mistakes</li></ul></div></details></div></section>
+  <section class="wrap pg-sec" id="program"><h2>Программа</h2><p>Семь основных разделов и один дополнительный — всего 63 урока. Уроки короткие и практичные: цель, шаги, примеры и самопроверка. Названия уроков — на английском.</p><div class="faq-list mods"><details class="faq-item"><summary><span class="cls-n">1</span>Зачем SEO, план и проверка вашего сайта <span class="mod-n">7</span></summary><div class="mod-body"><ul><li>Why good SEO matters</li><li>How to use this playbook</li><li>15 essential SEO terms</li><li>The plan at a glance: eight steps in four weeks</li><li>Set up Google Analytics</li><li>What to do with a page: quick rules</li><li>Practical: check how your site is doing today</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">2</span>Исходные замеры, вопросы клиентов и страницы <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>First call: questions to ask the client</li><li>Get access to the client's accounts</li><li>Record the starting position</li><li>Build the question map</li><li>Location pages, hubs and getting approval</li><li>What every page contains</li><li>How to write the text</li><li>Structured data (labels for machines)</li><li>Checklist before you publish a page</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">3</span>Сайт на Claude Code, читаемый для Google, технический запуск и локальный поиск <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>Make your Claude Code-built site readable by Google</li><li>Use Claude to audit and improve pages</li><li>Get a second opinion from other AI assistants</li><li>Clean addresses and the sitemap</li><li>Tell Google and Bing the site exists</li><li>Speed and clear signals</li><li>Trust and the launch test</li><li>How Google Maps decides who to show</li><li>Claim, verify and fill in the profile</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">4</span>Отзывы, каталоги и ссылки <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>Reviews: how to get them</li><li>The website and other listings</li><li>Measure, maintain and avoid suspension</li><li>Which improvement first?</li><li>What a good link looks like</li><li>List who already knows the business</li><li>Ask partners and customers for a link</li><li>Give people a reason to link to you</li><li>Count your links and stay safe</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">5</span>Видимость в ответах ИИ (AEO и GEO) <span class="mod-n">8</span></summary><div class="mod-body"><ul><li>SEO and GEO: what is the same, what is different</li><li>How AI assistants pick who to name</li><li>You cannot submit a site to an AI</li><li>Write answers an AI can quote</li><li>Let AI crawlers read your site</li><li>Keep facts current and consistent</li><li>Describe the business the same way everywhere</li><li>YouTube videos that answer questions</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">6</span>Проверка ответов ИИ, автоматизация и еженедельный ритм <span class="mod-n">9</span></summary><div class="mod-body"><ul><li>Write the questions to test in AI assistants</li><li>Measure AI visibility honestly</li><li>Where AI looks: forums, directories and reviews</li><li>The toolkit: what each script does</li><li>Run the weekly checks automatically</li><li>Set it up and stay safe</li><li>The weekly routine</li><li>Turn each finding into an action</li><li>Read Google Analytics: three takeaways</li></ul></div></details><details class="faq-item"><summary><span class="cls-n">7</span>Работа с клиентами, продажа SEO и кейс <span class="mod-n">8</span></summary><div class="mod-body"><ul><li>What to tell clients about AEO and GEO</li><li>How to talk to clients about SEO</li><li>The monthly report</li><li>Case study: Legal Fee Audit</li><li>What you are selling: packages and prices</li><li>Find your first client</li><li>The sales call and a one-page proposal</li><li>Start the job and keep the client</li></ul></div></details><details class="faq-item"><summary>Дополнительно: регулируемые ниши и обучение других <span class="mod-n">4</span></summary><div class="mod-body"><ul><li>Rules for regulated fields</li><li>Sign-off, fees, data and red flags</li><li>Workshop plan (half day)</li><li>Exercises and common mistakes</li></ul></div></details></div></section>
   <section class="wrap pg-sec csec"><h2>Что вы получите</h2><ul><li>63 коротких урока в едином формате: цель, шаги, примеры и самопроверка</li><li>Шаблоны и таблицы: исходные замеры, карта вопросов, проверка ИИ, ежемесячный отчёт, предложение клиенту</li><li>Готовые промпты для Claude Code для технических исправлений</li><li>Метод, который мы применили на собственном сайте getforce.org и в кейсе Legal Fee Audit</li></ul><div class="pg-links"><a href="/case-study/">Как мы исправили SEO собственного сайта →</a><a href="/scan/">Бесплатная проверка сайта →</a></div></section>
   <section class="wrap pg-sec csec"><h2>Преподаватель</h2><p>Курс ведёт Сейитбек Усманов, основатель GetForce. Здесь программа основана на реальной работе: мы сначала проверили метод на своём сайте и на проекте Legal Fee Audit.</p><div class="pg-links"><a href="https://getforce.org/instructor/seyitbek-usmanov">О преподавателе на getforce.org →</a></div></section>
   <section class="wrap pg-sec"><h2>Частые вопросы</h2><div class="faq-list"><details class="faq-item"><summary>Нужен ли опыт в SEO?</summary><p>Нет. Курс начинается с основных терминов и метода. Для практики нужен сайт, с которым можно работать: ваш собственный или клиента (с разрешения владельца).</p></details><details class="faq-item"><summary>Нужно ли пользоваться Claude Code?</summary><p>В технических уроках есть промпты для Claude Code. Если вы строите в другом инструменте, проверки те же, а промпты вы адаптируете.</p></details><details class="faq-item"><summary>Как устроен курс?</summary><p>8 живых занятий: 6 по субботам и воскресеньям и 2 занятия-повторения по средам (13 и 20 января), все в 8:00 по Нью-Йорку (19:00 по Бишкеку), 3 недели, с домашним заданием после каждого занятия и итоговой работой.</p></details><details class="faq-item"><summary>Сколько стоит курс и когда старт?</summary><p>Курс стоит $500. Первый поток стартует 9 января. Способ оплаты мы сообщаем в WhatsApp: напишите нам, и мы ответим.</p></details><details class="faq-item"><summary>Есть ли скидка?</summary><p>Да. Выпускникам других наших программ — скидка 50%.</p></details><details class="faq-item"><summary>Что входит в стоимость?</summary><p>8 живых занятий, все 63 урока и шаблоны.</p></details><details class="faq-item"><summary>Гарантируете ли вы позиции в Google или доход?</summary><p>Нет. Никто не может гарантировать позиции или упоминания в ответах ИИ. Курс учит методу, измерениям и честной работе.</p></details><details class="faq-item"><summary>Чем курс отличается от ваших услуг?</summary><p>В услугах мы делаем работу за вас: аудит, внедрение, абонемент. В курсе вы учитесь делать это сами.</p></details><details class="faq-item"><summary>Что такое AEO и GEO?</summary><p>AEO (оптимизация под ответы) — это попадание вашего бизнеса в цитаты AI Overviews в поиске Google. GEO (оптимизация под генеративные модели) — это упоминание вашего бизнеса в Gemini. Работа для обоих одна и та же, она также помогает в ChatGPT и других ассистентах. На курсе этому посвящены отдельные занятия.</p></details></div></section>
