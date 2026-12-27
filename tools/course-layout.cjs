@@ -1,8 +1,43 @@
-exports.hero = (enroll, program) => `<div class="intro">
+const translations = {
+  "ru": {
+    "format": "Практический курс на кыргызском языке",
+    "title": "SEO, AEO и GEO",
+    "subtitle": "для сайтов на Claude&nbsp;Code",
+    "description": "Научитесь продвигать сайт в Google и отслеживать, как его упоминают в ответах ИИ. На занятиях вы работаете со своим сайтом или проектом клиента.",
+    "start": "Старт 9 января",
+    "summary": "3 недели · 8 живых занятий · 63 урока",
+    "time": "19:00 Бишкек / 08:00 Нью-Йорк",
+    "discount": "Скидка 50% для выпускников других программ GetForce"
+  },
+  "ky": {
+    "format": "Кыргыз тилиндеги практикалык курс",
+    "title": "SEO, AEO жана GEO",
+    "subtitle": "Claude&nbsp;Code менен жасалган сайттар үчүн",
+    "description": "Сайтыңызды Google издөөсүндө алдыга жылдырууну жана ИИнин жоопторунда ал кандайча аталарын текшерүүнү үйрөнөсүз. Практикада өзүңүздүн же кардарыңыздын сайты менен иштейсиз.",
+    "start": "Курс 9-январда башталат",
+    "summary": "3 жума · 8 түз сабак · 63 кыска сабак",
+    "time": "19:00 Бишкек / 08:00 Нью-Йорк",
+    "discount": "GetForce’тун башка программаларынын бүтүрүүчүлөрүнө 50% арзандатуу"
+  },
+  "en": {
+    "format": "Hands-on course taught in Kyrgyz",
+    "title": "SEO, AEO and GEO",
+    "subtitle": "for sites built with Claude&nbsp;Code",
+    "description": "Learn how to improve your site’s visibility on Google and track mentions in AI answers. Work on your own site or a client’s project in class.",
+    "start": "Starts January 9",
+    "summary": "3 weeks · 8 live classes · 63 lessons",
+    "time": "19:00 Bishkek / 08:00 New York",
+    "discount": "50% off for graduates of other GetForce programs"
+  }
+};
+
+exports.hero = (lang, enroll, program) => {
+  const copy = translations[lang];
+  return `<div class="intro">
   <div>
-    <strong class="format">Практический курс на кыргызском языке</strong>
-    <h1>SEO, AEO и GEO<br><span>для сайтов на Claude&nbsp;Code</span></h1>
-    <p>Научитесь продвигать сайт в Google и отслеживать, как его упоминают в ответах ИИ. На занятиях вы работаете со своим сайтом или проектом клиента.</p>
+    <strong class="format">${copy.format}</strong>
+    <h1>${copy.title}<br><span>${copy.subtitle}</span></h1>
+    <p>${copy.description}</p>
     <div class="pg-cta">${enroll}${program}</div>
   </div>
   <aside class="ticket">
@@ -19,13 +54,14 @@ exports.hero = (enroll, program) => `<div class="intro">
       <circle cx="172" cy="89" r="7" fill="white"/>
     </svg>
     <div class="booking">
-      <h2>Старт 9 января</h2>
-      <p>3 недели · 8 живых занятий · 63 урока</p>
-      <p>19:00 Бишкек / 08:00 Нью-Йорк</p>
-      <div class="tuition"><b>$500</b><span>Скидка 50% для выпускников других программ GetForce</span></div>
+      <h2>${copy.start}</h2>
+      <p>${copy.summary}</p>
+      <p>${copy.time}</p>
+      <div class="tuition"><b>$500</b><span>${copy.discount}</span></div>
     </div>
   </aside>
 </div>`;
+};
 
 exports.css = `
 .intro{display:grid;grid-template-columns:1.32fr 1fr;gap:6%;align-items:center;padding:22px 0 44px}

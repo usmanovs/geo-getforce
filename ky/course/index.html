@@ -839,6 +839,50 @@ main{overflow-x:clip}
 .cta-band .chip{background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:99px}
 @media (max-width:900px){.pg-sec.csec ul{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);max-width:none}}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
+
+.intro{display:grid;grid-template-columns:1.32fr 1fr;gap:6%;align-items:center;padding:22px 0 44px}
+.format{color:var(--brand);font-size:15px}
+.intro h1{font:800 clamp(46px,5vw,72px)/1.06 var(--body);letter-spacing:-.05em;margin:18px 0 22px}
+.intro h1 span{color:var(--brand)}
+.intro p{font-size:18px;color:var(--muted);max-width:52ch}
+.intro .pg-cta{margin-top:30px;gap:22px}
+.btn.primary{background:var(--brand);color:var(--on-brand);box-shadow:none;border-radius:12px}
+.btn.primary:hover{background:var(--brand-hover)}
+.ticket{background:var(--surface);border-radius:24px;overflow:hidden;box-shadow:0 20px 55px -26px #122a7640;border:1px solid var(--line)}
+.ticket svg{display:block;width:100%;background:#234be0}
+.booking{padding:26px 7%}
+.booking h2{font-size:30px;margin-bottom:8px}
+.booking p,.tuition span{font-size:16px}
+.tuition{border-top:1px dashed var(--line);margin-top:20px;padding-top:18px;display:flex;gap:22px;align-items:center;line-height:1.4}
+.tuition b{font-size:36px;letter-spacing:-.04em}
+.pg-sec{padding-block:42px;border-top:1px solid var(--line)}
+.pg-sec.csec ul{gap:0 42px}
+.pg-sec.csec li{box-shadow:none;background:none;padding:16px 0 16px 36px;border-radius:0;border-bottom:1px solid var(--line)}
+.pg-sec.csec li:before{left:0;top:28px}
+.pg-sec .faq-list{max-width:none;margin-top:24px}
+.mods .faq-item{border-left:0}
+.mods .cls-n{background:var(--brand);color:var(--on-brand)}
+#program{scroll-margin-top:84px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+@media(max-width:900px){
+  .intro{grid-template-columns:1fr;gap:32px;padding:8px 0 18px}
+  .intro h1{font-size:clamp(34px,9vw,56px)}
+  .intro p{font-size:16px}
+  .intro .pg-cta{gap:14px;margin-top:20px}
+  .ticket svg{max-height:155px;object-fit:cover}
+  .booking{padding:20px}
+  .tuition span{font-size:14px}
+  .pg-sec{padding-block:30px}
+}
+@media(max-width:540px){
+  header.site .admin-link{display:none}
+  header.site .header-right{gap:5px}
+  header.site .wrap{gap:6px;padding-inline:12px}
+  .intro h1{font-size:clamp(30px,9vw,44px)}
+  .intro .pg-cta>*{width:100%;text-align:center;justify-content:center}
+  .pg-crumb{display:none}
+  .booking p{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -866,26 +910,41 @@ main{overflow-x:clip}
       <a class="admin-link" href="/admin/" aria-label="Admin" title="Admin">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
       </a>
-      <a class="btn primary" href="https://wa.me/996700264555?text=Hi!%20I'd%20like%20an%20SEO%2FGEO%20audit%20for%20my%20business.">Аудит алуу</a>
+      <a class="btn primary" href="https://wa.me/996700264555?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D1%82%D1%81%D1%8B%D0%B7%D0%B1%D1%8B!%20SEO%2C%20AEO%20%D0%B6%D0%B0%D0%BD%D0%B0%20GEO%20%D0%BA%D1%83%D1%80%D1%81%D1%83%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D0%B3%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D1%82%20(%24500).%20%D0%91%D0%B0%D1%88%D1%82%D0%B0%D0%BB%D1%8B%D1%88%D1%8B%209-%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%2C%20%D1%82%D1%83%D1%83%D1%80%D0%B0%D0%B1%D1%8B%3F">Жазылуу</a>
     </div>
   </div>
 </header>
 <main>
   <section class="wrap" style="padding-block:40px 24px">
     <nav class="pg-crumb" aria-label="Breadcrumb"><a href="/ky/">Башкы бет</a> / SEO, AEO жана GEO курсу</nav>
-    <div class="pg-hero course-hero">
-      <div>
-        <span class="eyebrow">Курс</span>
-        <h1>SEO, AEO жана GEO курсу: сизди Google’дан жана ИИ жоопторунан кантип табышат</h1>
-        <p class="lead">Claude Code менен сайт жасап, аны Google’дан жана ИИ жоопторунан табышсын дегендер же бул кызматты саткысы келгендер үчүн практикалык курс. Кыргыз тилинде 3 жумада 8 түз сабак (6сы дем алыш күндөрү, 2си шаршемби күнкү кайталоо сабагы), 63 кыска сабак жана ар бир түз сабактан кийин үй тапшырма. Өз сайтыңыздын же кардардын сайтынын үстүндө иштейсиз. Курстун баасы — $500, башка программаларыбыздын бүтүрүүчүлөрүнө 50% арзандатуу. Биринчи агым 9-январда башталат. Жазылуу жана төлөм — WhatsApp аркылуу.</p>
-        <div class="stats"><div class="stat"><b>8</b><span>түз сабак</span></div><div class="stat"><b>63</b><span>кыска сабак</span></div><div class="stat"><b>$500</b><span>бүтүрүүчүлөргө 50% арзандатуу</span></div><div class="stat"><b>9-янв</b><span>агымдын башталышы</span></div></div>
-        <div class="pg-cta">
-          <a class="btn primary" href="https://wa.me/996700264555?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D1%82%D1%81%D1%8B%D0%B7%D0%B1%D1%8B!%20SEO%2C%20AEO%20%D0%B6%D0%B0%D0%BD%D0%B0%20GEO%20%D0%BA%D1%83%D1%80%D1%81%D1%83%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D0%B3%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D1%82%20(%24500).%20%D0%91%D0%B0%D1%88%D1%82%D0%B0%D0%BB%D1%8B%D1%88%D1%8B%209-%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%2C%20%D1%82%D1%83%D1%83%D1%80%D0%B0%D0%B1%D1%8B%3F">WhatsApp аркылуу жазылуу</a>
-          <a class="link-arrow" href="#program">Программаны көрүү ↓</a>
-        </div>
-      </div>
-      <aside class="glance"><h2>Кыскача</h2><dl><dt>Кимдер үчүн</dt><dd>Claude Code менен иштегендер: сайт ээлери, фрилансерлер жана чакан агенттиктер</dd><dt>Формат</dt><dd>Кыргыз тилинде 8 түз сабак · 6 сабак ишемби жана жекшемби + 2 кайталоо шаршемби күнү, 8:00 Нью-Йорк / 19:00 Бишкек · 3 жума</dd><dt>Башталышы</dt><dd>9-январь</dd><dt>Программа</dt><dd>63 кыска сабак · ар бир түз сабактан кийин үй тапшырма · жыйынтыктоочу иш</dd><dt>Темалар</dt><dd>SEO, AEO (Google’дагы AI Overviews), GEO (Gemini), жергиликтүү издөө, шилтемелер, отчёттор, SEO сатуу</dd><dt>Материалдар</dt><dd>Сабактар жана шаблондор англис тилинде</dd><dt>Окутуучу</dt><dd>Сейитбек Усманов</dd><dt>Баасы</dt><dd class="price">$500<small>башка программаларыбыздын бүтүрүүчүлөрүнө 50% арзандатуу</small></dd><dt>Эмнени убада кылбайбыз</dt><dd>Кепилденген позицияларды же кирешени</dd></dl></aside>
+    <div class="intro">
+  <div>
+    <strong class="format">Кыргыз тилиндеги практикалык курс</strong>
+    <h1>SEO, AEO жана GEO<br><span>Claude&nbsp;Code менен жасалган сайттар үчүн</span></h1>
+    <p>Сайтыңызды Google издөөсүндө алдыга жылдырууну жана ИИнин жоопторунда ал кандайча аталарын текшерүүнү үйрөнөсүз. Практикада өзүңүздүн же кардарыңыздын сайты менен иштейсиз.</p>
+    <div class="pg-cta"><a class="btn primary" href="https://wa.me/996700264555?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D1%82%D1%81%D1%8B%D0%B7%D0%B1%D1%8B!%20SEO%2C%20AEO%20%D0%B6%D0%B0%D0%BD%D0%B0%20GEO%20%D0%BA%D1%83%D1%80%D1%81%D1%83%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D0%B3%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D1%82%20(%24500).%20%D0%91%D0%B0%D1%88%D1%82%D0%B0%D0%BB%D1%8B%D1%88%D1%8B%209-%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C%2C%20%D1%82%D1%83%D1%83%D1%80%D0%B0%D0%B1%D1%8B%3F">WhatsApp аркылуу жазылуу</a><a class="link-arrow" href="#program">Программаны көрүү ↓</a></div>
+  </div>
+  <aside class="ticket">
+    <svg viewBox="0 0 440 145" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#ffffff" stroke-opacity=".17" fill="none"/></pattern>
+        <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#83bbff"/><stop offset="1" stop-color="#234be0"/></linearGradient>
+      </defs>
+      <rect width="440" height="145" fill="url(#grid)"/>
+      <circle cx="325" cy="80" r="52" fill="#ffcd54"/>
+      <path d="M0 103Q60 50 175 93T440 65V145H0" fill="url(#hill)"/>
+      <path d="M0 134C160 169 230 20 440 91V145H0" fill="#1632aa"/>
+      <path d="M-5 115C148 28 197 155 401 24m-33 0h33v33" stroke="white" stroke-width="4" fill="none"/>
+      <circle cx="172" cy="89" r="7" fill="white"/>
+    </svg>
+    <div class="booking">
+      <h2>Курс 9-январда башталат</h2>
+      <p>3 жума · 8 түз сабак · 63 кыска сабак</p>
+      <p>19:00 Бишкек / 08:00 Нью-Йорк</p>
+      <div class="tuition"><b>$500</b><span>GetForce’тун башка программаларынын бүтүрүүчүлөрүнө 50% арзандатуу</span></div>
     </div>
+  </aside>
+</div>
   </section>
   
   <section class="wrap pg-sec csec"><h2>Эмнени үйрөнөсүз</h2><ul><li>Google Analytics жана Search Console аркылуу сайттын издөөдөгү азыркы абалын текшерип, баштапкы өлчөөлөрдү жазып алууну</li><li>Claude Code’до жасалган сайтты Google жана ИИ-краулерлер окуй тургандай кылууну</li><li>Кардарлардын суроолорунун картасын түзүп, «жооп биринчи» форматында бет жазууну</li><li>Google Search Console, Bing, Яндекс Вебмастер жана Google Analytics’ти жөндөөнү</li><li>Google Карталар жана жергиликтүү издөө менен иштөөнү</li><li>Башка сайттардан чынчыл эскерүүлөрдү жана шилтемелерди алууну</li><li>Google’дагы AI Overviews (AEO) жана Gemini (GEO) компанияңызды атаарын текшерип, муну жакшыртууну</li><li>Кардарга жөнөкөй тилде отчёт даярдоону</li><li>Фрилансер катары SEO сатууну: кызмат пакеттери, биринчи кардар жана бир барактык сунуш</li></ul></section>
