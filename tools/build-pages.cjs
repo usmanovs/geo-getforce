@@ -218,12 +218,14 @@ function render(lang, page) {
   const stats = isCourse ? (lang === 'ru' ? [['8', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['9 янв', 'старт потока']] : lang === 'ky' ? [['8', 'түз сабак'], ['63', 'кыска сабак'], ['$500', 'бүтүрүүчүлөргө 50% арзандатуу'], ['9-янв', 'агымдын башталышы']] : [['8', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['9 Jan', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
   const sectionList = t.groups ? t.groups.map((g) => ({ h2: g.h2, p: g.p, cards: g.items })) : t.sections;
   const sections = sectionList.map((s) => {
+    if (layout && s.links?.some(([,url]) => url.includes('/instructor/seyitbek-usmanov'))) return layout.instructor(lang, esc(s.h2));
     let body = '';
     if (s.p) body += `<p>${esc(s.p)}</p>`;
     if (s.modulesIntro) body += `<p>${esc(s.modulesIntro)}</p>`;
     if (s.modules) body += `<div class="faq-list mods">${s.modules.map(([h, ls]) => `<details class="faq-item"><summary>${(() => { const m = isCourse && (h.match(/^(?:Class|Класс) (\d+)\.\s*(.*)$/) || h.match(/^(\d+)-сабак\.\s*(.*)$/)); return m ? `<span class="cls-n">${m[1]}</span>${esc(m[2])}` : esc(h); })()} <span class="mod-n">${ls.length}</span></summary><div class="mod-body"><ul>${ls.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div></details>`).join('')}</div>`;
     if (s.code) body += `<pre class="code"><code>${esc(s.code)}</code></pre>`;
     if (s.note) body += `<p class="note">${esc(s.note)}</p>`;
+    if (s.schedule) body += `<div class="timetable">${s.schedule.map(([title, detail]) => `<div><strong>${esc(title)}</strong><span>${esc(detail)}</span></div>`).join('')}</div>`;
     if (s.ul) body += `<ul>${s.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
     if (s.steps) body += `<div class="steps">${s.steps.map(([h, p]) => `<div class="step"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
     if (s.proof) body += `<div class="pg-links"><a href="${u.prefix}/#proof">${esc(u.proof)} →</a></div>`;

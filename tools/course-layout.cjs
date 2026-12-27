@@ -108,3 +108,45 @@ exports.css = `
   .booking p{font-size:14px}
 }
 `;
+
+exports.css += `
+.timetable{display:grid;grid-template-columns:1fr 1.45fr 1.45fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:24px 0 12px}
+.timetable>div{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:24px 18px;line-height:1.4}
+.timetable>div:first-child{background:var(--brand);color:var(--on-brand)}
+.timetable>div:last-child{background:var(--brand-soft);color:var(--brand)}
+.timetable>div:nth-child(3){border-left:1px solid var(--line)}
+.timetable strong{font-size:18px}
+.timetable span{font-size:15px}
+@media(max-width:980px){.timetable{grid-template-columns:1fr 1fr}.timetable>div:nth-child(3){border:0}}
+@media(max-width:600px){
+ .timetable{grid-template-columns:1fr}
+ .timetable>div{padding:14px 16px;gap:3px}
+ .timetable>div:nth-child(3){border-top:1px solid var(--line)}
+ .timetable>div:last-child{flex-direction:row;justify-content:space-between;flex-wrap:wrap;align-items:center}
+ .timetable>div:last-child>*{font-size:15px;font-weight:700}
+}
+`;
+
+const profiles = {
+  ru: ['Сейитбек Усманов', 'Основатель GetForce', 'Раньше работал в Salesforce. Сейчас учит создавать и запускать сайты с помощью Claude Code. Вместе с командой проверил методы продвижения из курса на двух проектах — GetForce и Legal Fee Audit.', 'Профиль преподавателя'],
+  ky: ['Сейитбек Усманов', 'GetForce’тун негиздөөчүсү', 'Мурда Salesforce компаниясында иштеген. Азыр Claude Code менен сайт түзүүнү жана аны ишке киргизүүнү үйрөтөт. Курста өтүлүүчү ыкмаларды командасы менен бирге GetForce жана Legal Fee Audit сайттарында сынап көргөн.', 'Окутуучу тууралуу кененирээк'],
+  en: ['Seyitbek Usmanov', 'Founder of GetForce', 'Seyitbek worked at Salesforce and now teaches people to build and launch websites with Claude Code. He and his team tested the search techniques in this course on two sites, GetForce and Legal Fee Audit.', 'Instructor profile']
+};
+exports.instructor = (lang, heading) => {
+  const [name, role, bio, link] = profiles[lang];
+  return `<section class="wrap pg-sec teacher">
+    <img src="/course/seyitbek.jpg" alt="${name}" width="400" height="400" loading="lazy">
+    <div><h2>${heading}</h2><h3>${name}</h3>
+    <strong>${role} · MBA, UVA Darden ’15</strong>
+    <p>${bio}</p>
+    <div class="pg-links"><a href="https://getforce.org/instructor/seyitbek-usmanov">${link} →</a></div></div>
+  </section>`;
+};
+exports.css += `
+.teacher{display:grid;grid-template-columns:minmax(200px,30%) 1fr;align-items:center;gap:5%}
+.teacher img{display:block;width:100%;height:auto;border-radius:20px}
+.teacher h2{font:700 16px/1.4 var(--body);color:var(--brand);margin-bottom:8px;letter-spacing:0}
+.teacher h3{font:800 clamp(28px,3vw,42px)/1.15 var(--body);letter-spacing:-.035em;margin-bottom:10px}
+.teacher p{margin-top:14px}
+@media(max-width:720px){.teacher{grid-template-columns:1fr;gap:18px}.teacher img{width:152px}.teacher p{font-size:16px}}
+`;
