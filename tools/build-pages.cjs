@@ -294,7 +294,7 @@ ${isChecklist ? themeInit.replace("t='light'", "t='dark'") : themeInit}
 <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 ${layout ? headerHtml(lang, slug).replace(/<a class="btn primary"[^>]*>[^<]*<\/a>/, ctaPrimary.replace(t.cta.label, {ru: 'Записаться', ky: 'Жазылуу', en: 'Sign up'}[lang])) : headerHtml(lang, slug)}
 <main>
-  <section class="wrap" style="padding-block:40px 24px">
+  ${isChecklist ? checklist.render(t, u.prefix, esc, wa(t.cta.wa)) : `<section class="wrap" style="padding-block:40px 24px">
     <nav class="pg-crumb" aria-label="Breadcrumb"><a href="${u.prefix}/">${esc(u.home)}</a> / ${hubCrumb ? `<a href="${u.prefix}/${hubSlug}/">${esc(hubCrumb)}</a> / ` : ''}${esc(t.crumb)}</nav>
     ${layout ? layout.hero(lang, ctaPrimary, ctaSecondary + `<a class="link-arrow" href="${u.prefix}/checklist/">${esc(checklist.page.langs[lang].crumb)} →</a>`) : `<div class="pg-hero${glance ? '' : ' single'}${isCourse ? ' course-hero' : ''}">
       <div>
@@ -303,21 +303,22 @@ ${layout ? headerHtml(lang, slug).replace(/<a class="btn primary"[^>]*>[^<]*<\/a
         <p class="lead">${esc(t.lead)}</p>
         ${stats ? `<div class="stats">${stats}</div>` : ''}
         <div class="pg-cta">
-          ${isChecklist ? `<a class="link-arrow" href="${u.prefix}/course/#program">← ${esc(t.back)}</a>` : ctaPrimary + '\n          ' + ctaSecondary}
+          ${ctaPrimary}
+          ${ctaSecondary}
         </div>
       </div>
       ${glance ? `<aside class="glance"><h2>${esc(u.glance)}</h2><dl>${glance}</dl></aside>` : ''}
     </div>`}
   </section>
   ${scanBlock}
-  ${isChecklist ? checklist.render(t, u.prefix, esc) : sections}
+  ${sections}
   ${faq ? `<section class="wrap pg-sec"><h2>${esc(u.faq)}</h2><div class="faq-list">${faq}</div></section>` : ''}
   ${related ? `<section class="wrap pg-sec"><h2>${esc(u.related)}</h2><div class="related">${related}</div></section>` : ''}
   <section class="final wrap">
     <h2>${esc(t.final ? t.final.h : u.finalH)}</h2>
     <p>${esc(t.final ? t.final.p : u.finalP)}</p>
     <a class="btn primary" href="${wa(t.cta ? t.cta.wa : u.miniText)}">${esc(t.final ? t.final.btn : u.finalBtn)}</a>
-  </section>
+  </section>`}
 </main>
 <footer>
   <div class="wrap footer-grid">

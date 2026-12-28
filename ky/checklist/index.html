@@ -838,16 +838,35 @@ main{overflow-x:clip}
 @media (max-width:900px){.pg-sec.csec ul{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);max-width:none}}
 @media (max-width:900px){.pg-hero{grid-template-columns:1fr;gap:28px}.steps,.related{grid-template-columns:1fr}}
 
-.prep{max-width:800px;display:grid;gap:20px;padding-bottom:40px}
-.prep article,.prep-status{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,28px)}
-.prep h2{font-size:1.3rem;margin:0 0 12px}
-.prep h2 span,.prep a{color:var(--brand);font-weight:700;margin-right:10px}
-.prep label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;padding:14px 0}
-.prep input{flex:none;width:22px;height:22px;margin:2px 0;accent-color:var(--brand)}
-.prep label:has(:checked){color:var(--muted);text-decoration:line-through}
-.prep div+div{border-top:1px solid var(--line)}
-.prep a{display:inline-block;margin:0 0 14px 36px}
-.prep progress{width:100%;display:block;margin-top:12px;accent-color:var(--brand)}
+.prep{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;max-width:896px;margin:0 auto;padding:36px 16px 60px;display:grid;gap:24px;line-height:1.55}
+.prep>div:first-child{text-align:center}
+.prep img{border-radius:50%;margin:0 auto 16px}
+.prep h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;text-transform:uppercase;margin:0 auto 10px}
+.prep p{color:var(--muted);margin:6px 0 12px}
+.prep .subtitle{font-size:20px}
+.prep article,.prep aside{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.prep h2{font-size:clamp(18px,3vw,20px);letter-spacing:normal;margin:0}
+.prep article h2{padding:16px 20px;background:var(--surface-2)}
+.prep aside{padding:16px 20px;background:var(--brand-soft)}
+.prep .warning{background:#f59e0b18;border-color:#f59e0b66}
+.prep .help{background:#ef444414;border-color:#ef444455}
+.prep ol{padding:12px clamp(12px,4vw,24px);margin:0;list-style:none;counter-reset:step}
+.prep li{margin:6px 0;counter-increment:step}
+.prep label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:9px 6px;border-radius:8px}
+.prep label:hover{background:var(--surface-2)}
+.prep label:before{content:counter(step) ".";color:var(--muted);font-size:14px;width:18px;flex:none}
+.prep input{appearance:none;flex:none;width:21px;height:21px;margin:2px 0;border:2px solid var(--muted);border-radius:50%;cursor:pointer}
+.prep input:checked{background:#16a34a;border-color:#16a34a}
+.prep input:checked:after{content:"✓";display:block;color:white;text-align:center;font:bold 15px/17px sans-serif}
+.prep input:checked+span{color:var(--muted);text-decoration:line-through}
+.prep li a,.prep .link-arrow{color:var(--brand);font-weight:700;font-size:14px}
+.prep .resources{margin:0 0 14px 64px}
+.prep video{display:block;width:min(100%,440px);border-radius:10px;margin-top:12px;background:black;max-height:340px}
+.prep-status strong{display:flex;justify-content:space-between;font-size:14px}
+.prep progress{display:block;width:100%;height:12px;margin-top:8px;border:0;border-radius:12px;overflow:hidden;appearance:none;background:var(--surface-2);accent-color:var(--brand)}
+.prep progress::-webkit-progress-bar{background:var(--surface-2)}
+.prep progress::-webkit-progress-value{background:var(--brand)}
+.prep progress::-moz-progress-bar{background:var(--brand)}
 </style>
 </head>
 <body>
@@ -880,32 +899,58 @@ main{overflow-x:clip}
   </div>
 </header>
 <main>
-  <section class="wrap" style="padding-block:40px 24px">
-    <nav class="pg-crumb" aria-label="Breadcrumb"><a href="/ky/">Башкы бет</a> / Сабакка чейинки тизме</nav>
-    <div class="pg-hero single">
-      <div>
-        <span class="eyebrow">SEO · AEO · GEO</span>
-        <h1>SEO курсуна даярдык</h1>
-        <p class="lead">SEO, AEO жана GEO боюнча биринчи сабакка чейин сайтты даярдап, ага кирүү укугуңузду текшерип, көнүгүү үчүн бир барак тандаңыз. Аткарган иштерди белгилеңиз.</p>
-
-        <div class="pg-cta">
-          <a class="link-arrow" href="/ky/course/#program">← Курстун программасы</a>
-        </div>
-      </div>
-
+  <section class="prep">
+    <div><img src="/favicon-192.png" alt="GetForce" width="64" height="64">
+      <h1>✅ Студенттин текшерүү тизмеси</h1><p class="subtitle">SEO, AEO жана GEO боюнча биринчи сабакка чейин</p>
+      <a class="link-arrow" href="/ky/course/#program">← Курстун программасы</a>
     </div>
-  </section>
+    <aside class="warning"><strong>⚠️ Биринчи сабакка чейин бардык кадамдарды аткарыңыз.</strong><br>Сабакта дароо ишке киришүү үчүн бардык аккаунттарыңызга кирип көрүңүз.</aside>
+    <div class="prep-status"><strong role="status" data-progress="Аткарылды" data-done="Биринчи сабакка даярсыз!"><span>Аткарылды</span><span></span></strong>
+    <progress aria-label="Аткарылды" value="0"></progress></div>
+    <article><h2>🔹 Discord</h2><ol><li><label><input type="checkbox" value="account"><span>Discord аккаунтуңузга кириңиз же акысыз аккаунт түзүңүз.</span></label>
+      <div class="resources">
 
-  <section class="wrap prep">
-    <aside class="prep-status"><strong role="status" data-progress="Аткарылды" data-done="Биринчи сабакка даярсыз!"></strong>
-    <progress aria-label="Аткарылды" value="0"></progress></aside>
-    <article><h2><span>01</span>Сабакка катышуу</h2>
-      <div><label><input type="checkbox" value="discord">Курстун Discord серверине кошулуңуз.</label><a href="https://discord.gg/e84ZxTmww" target="_blank" rel="noopener">Discord ↗</a></div><div><label><input type="checkbox" value="meeting">Уюштуруучулар жиберген сабактын убактысын жана жолугушуунун шилтемесин сактаңыз.</label></div><div><label><input type="checkbox" value="audio">Компьютерден интернетти, үндү жана микрофонду текшериңиз.</label></div>
-    </article><article><h2><span>02</span>Көнүгүү үчүн сайт</h2>
-      <div><label><input type="checkbox" value="site">Өз сайтыңызды тандаңыз же кардардын сайты менен иштөөгө ээсинен уруксат алыңыз.</label></div><div><label><input type="checkbox" value="edit">Долбоорду ачып, барактарды өзгөртө аларыңызды текшериңиз.</label></div><div><label><input type="checkbox" value="claude">Долбоордун папкасынан Claude Code иштей турганын текшериңиз.</label><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code ↗</a></div>
-    </article><article><h2><span>03</span>Издөө жана талдоо</h2>
-      <div><label><input type="checkbox" value="search">Google аккаунтуңузга кирип, Search Console аркылуу сайтка кирүү укугуңузду текшериңиз. Керек болсо ээсинен уруксат сураңыз.</label><a href="https://search.google.com/search-console/" target="_blank" rel="noopener">Google Search Console ↗</a></div><div><label><input type="checkbox" value="queries">Бир барактын дарегин сактап, кардарлар аны табыш үчүн колдоно турган үч издөө суроосун жазыңыз.</label></div><div><label><input type="checkbox" value="scan">Баракты текшерип, өзгөртүүлөрдөн кийин салыштыруу үчүн отчётту сактаңыз.</label><a href="/ky/scan/" target="_blank" rel="noopener">Баракты текшерүү ↗</a></div>
-    </article>
+        <a href="https://discord.com/login" target="_blank" rel="noopener">👉 Discord ↗</a>
+        <video controls playsinline preload="none" aria-label="discord" poster="/checklist/discord-tutorial-poster.jpg" src="https://getforce.org/__l5e/assets-v1/a4c4ac46-b499-4f41-80ed-d73fdd8c0487/discord-tutorial.mp4"></video>
+      </div></li><li><label><input type="checkbox" value="discord"><span>Курстун Discord серверине кошулуңуз.</span></label>
+      <div class="resources">
+
+        <a href="https://discord.gg/e84ZxTmww" target="_blank" rel="noopener">👉 Discord серверине кошулуу ↗</a>
+
+      </div></li><li><label><input type="checkbox" value="messages"><span>GetForce серверин ачып, курстун билдирүүлөрү көрүнүп турганын текшериңиз.</span></label>
+      </li></ol></article><article><h2>🔹 Google (Gmail)</h2><ol><li><label><input type="checkbox" value="google"><span>Сайт менен иштөө үчүн колдоно турган Google аккаунтуңузга кириңиз.</span></label>
+      <div class="resources">
+
+        <a href="https://accounts.google.com/" target="_blank" rel="noopener">👉 Google ↗</a>
+
+      </div></li></ol></article><article><h2>🔹 Сабакка катышуу</h2><ol><li><label><input type="checkbox" value="meeting"><span>Уюштуруучулар жиберген сабактын убактысын жана жолугушуунун шилтемесин сактаңыз.</span></label>
+      </li><li><label><input type="checkbox" value="audio"><span>Компьютерден интернетти, үндү жана микрофонду текшериңиз.</span></label>
+      <div class="resources">
+        <p>Сабак Zoom аркылуу өтсө, тиркемени орнотуп, сыноо жолугушуусунда үндү текшериңиз.</p><a href="https://zoom.us/download" target="_blank" rel="noopener">Zoom ↗</a> ·
+        <a href="https://zoom.us/test" target="_blank" rel="noopener">👉 Сыноо жолугушуусу ↗</a>
+        <video controls playsinline preload="none" aria-label="zoom" poster="/checklist/zoom-tutorial-poster.jpg" src="https://getforce.org/__l5e/assets-v1/52910513-0484-4e2a-9b5d-5dde666dec33/zoom-tutorial.mp4"></video>
+      </div></li></ol></article><article><h2>🔹 Көнүгүү үчүн сайт</h2><ol><li><label><input type="checkbox" value="site"><span>Өз сайтыңызды тандаңыз же кардардын сайты менен иштөөгө ээсинен уруксат алыңыз.</span></label>
+      </li><li><label><input type="checkbox" value="edit"><span>Долбоорду ачып, барактарды өзгөртө аларыңызды текшериңиз.</span></label>
+      </li><li><label><input type="checkbox" value="claude"><span>Долбоордун папкасынан Claude Code иштей турганын текшериңиз.</span></label>
+      <div class="resources">
+
+        <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">👉 Claude Code ↗</a>
+
+      </div></li></ol></article><article><h2>🔹 Издөө жана талдоо</h2><ol><li><label><input type="checkbox" value="search"><span>Google аккаунтуңузга кирип, Search Console аркылуу сайтка кирүү укугуңузду текшериңиз. Керек болсо ээсинен уруксат сураңыз.</span></label>
+      <div class="resources">
+
+        <a href="https://search.google.com/search-console/" target="_blank" rel="noopener">👉 Google Search Console ↗</a>
+
+      </div></li><li><label><input type="checkbox" value="queries"><span>Бир барактын дарегин сактап, кардарлар аны табыш үчүн колдоно турган үч издөө суроосун жазыңыз.</span></label>
+      </li><li><label><input type="checkbox" value="scan"><span>Баракты текшерип, өзгөртүүлөрдөн кийин салыштыруу үчүн отчётту сактаңыз.</span></label>
+      <div class="resources">
+
+        <a href="/ky/scan/" target="_blank" rel="noopener">👉 Баракты текшерүү ↗</a>
+
+      </div></li></ol></article><article><h2>🔹 Акыркы текшерүү</h2><ol><li><label><input type="checkbox" value="ready"><span>Сабактын шилтемесин, долбоорду жана отчётту ачып, баары даяр экенин текшериңиз.</span></label>
+      </li></ol></article>
+    <aside class="help"><h2>❗ Бир нерсе иштебей жатабы?</h2><p>Сабакка чейин бизге жазыңыз. Кайсы кадамда көйгөй чыкканын айтып, жеке маалыматтар көрүнбөгөн скриншотту тиркеңиз.</p><a class="btn primary" href="https://wa.me/996700264555?text=SEO%20%D0%BA%D1%83%D1%80%D1%81%D1%83%D0%BD%D0%B0%20%D0%B4%D0%B0%D1%8F%D1%80%D0%B4%D1%8B%D0%BA%20%E2%80%94%20%D0%A1%D0%B0%D0%B1%D0%B0%D0%BA%D0%BA%D0%B0%20%D1%87%D0%B5%D0%B9%D0%B8%D0%BD%D0%BA%D0%B8%20%D1%82%D0%B8%D0%B7%D0%BC%D0%B5">WhatsApp аркылуу жазуу</a></aside>
+    <aside>🎯 Максат — биринчи сабакты барагыңызды жана издөө суроолорун талдоодон баштоо.</aside>
   </section>
   <script>(function(){
     const boxes = [...document.querySelectorAll('.prep input')];
@@ -914,7 +959,8 @@ main{overflow-x:clip}
     bar.max = boxes.length;
     function update(){
       bar.value = boxes.filter(box => box.checked).length;
-      status.textContent = (bar.value === bar.max ? status.dataset.done : status.dataset.progress) + ' ' + bar.value + ' / ' + bar.max;
+      status.firstElementChild.textContent = bar.value === bar.max ? status.dataset.done : status.dataset.progress;
+      status.lastElementChild.textContent = bar.value + ' / ' + bar.max;
     }
     boxes.forEach(box => {
       const key = 'seo-prep:' + box.value;
@@ -926,13 +972,6 @@ main{overflow-x:clip}
     });
     update();
   })();</script>
-
-
-  <section class="final wrap">
-    <h2>Сурооңуз барбы?</h2>
-    <p>Сайтыңыз жок болсо же ага кире албасаңыз, сабакка чейин бизге жазыңыз.</p>
-    <a class="btn primary" href="https://wa.me/996700264555?text=SEO%20%D0%BA%D1%83%D1%80%D1%81%D1%83%D0%BD%D0%B0%20%D0%B4%D0%B0%D1%8F%D1%80%D0%B4%D1%8B%D0%BA%20%E2%80%94%20%D0%A1%D0%B0%D0%B1%D0%B0%D0%BA%D0%BA%D0%B0%20%D1%87%D0%B5%D0%B9%D0%B8%D0%BD%D0%BA%D0%B8%20%D1%82%D0%B8%D0%B7%D0%BC%D0%B5">WhatsApp аркылуу жазуу</a>
-  </section>
 </main>
 <footer>
   <div class="wrap footer-grid">
