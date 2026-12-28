@@ -286,7 +286,7 @@ ${fav}
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 ${ld}
-${themeInit}
+${isChecklist ? themeInit.replace("t='light'", "t='dark'") : themeInit}
 <script defer src="/_vercel/insights/script.js"></script>
 <style>${css}${EXTRA_CSS}${layout ? layout.css : isChecklist ? checklist.css : ''}</style>
 </head>
