@@ -72,6 +72,8 @@ PAGES.push({ slug: X.scan.slug, kind: 'scan', price: X.scan.price, related: X.sc
 for (const [slug, g] of Object.entries(X.guides)) PAGES.push({ slug, kind: 'guide', price: null, related: g.related, published: g.published, langs: { ru: g.ru, ky: g.ky, en: g.en } });
 for (const tl of X.tools) PAGES.push({ slug: tl.slug, kind: 'tool', price: tl.price, related: tl.related, checks: tl.checks, langs: { ru: tl.ru, en: tl.en } });
 PAGES.push({ slug: X.toolsHub.slug, kind: 'hub', price: null, related: [], langs: { ru: X.toolsHub.ru, en: X.toolsHub.en } });
+const checklist = require('./checklist.cjs');
+PAGES.push(checklist.page);
 PAGES.push({ slug: X.course.slug, kind: 'course', price: null, related: X.course.related, langs: { ru: X.course.ru, ky: X.course.ky, en: X.course.en } });
 PAGES.push({ slug: X.hub.slug, kind: 'hub', price: null, related: [], langs: { ru: X.hub.ru, ky: X.hub.ky, en: X.hub.en } });
 PAGES.push({ slug: X.caseStudy.slug, kind: 'case', price: null, related: X.caseStudy.related, langs: { ru: X.caseStudy.ru, en: X.caseStudy.en } });
@@ -213,6 +215,7 @@ function render(lang, page) {
   const def = avail.includes('ru') ? 'ru' : avail[0];
   const alternates = avail.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l, slug)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${pageUrl(def, slug)}">`;
   const layout = page.kind === 'course' ? require('./course-layout.cjs') : null;
+  const isChecklist = page.kind === 'checklist';
   const isCourse = page.kind === 'course';
   const glance = t.glance ? t.glance.map(([k, v]) => { if (isCourse && /^(Price|Цена|Баасы)$/.test(k)) { const [a, b] = v.split(' · '); return `<dt>${esc(k)}</dt><dd class="price">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd>`; } return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`; }).join('') : '';
   const stats = isCourse ? (lang === 'ru' ? [['8', 'живых занятий'], ['63', 'урока'], ['$500', 'скидка 50% выпускникам'], ['9 янв', 'старт потока']] : lang === 'ky' ? [['8', 'түз сабак'], ['63', 'кыска сабак'], ['$500', 'бүтүрүүчүлөргө 50% арзандатуу'], ['9-янв', 'агымдын башталышы']] : [['8', 'live classes'], ['63', 'lessons'], ['$500', '50% off for alumni'], ['9 Jan', 'first cohort']]).map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('') : '';
@@ -285,7 +288,7 @@ ${fav}
 ${ld}
 ${themeInit}
 <script defer src="/_vercel/insights/script.js"></script>
-<style>${css}${EXTRA_CSS}${layout ? layout.css : ''}</style>
+<style>${css}${EXTRA_CSS}${layout ? layout.css : isChecklist ? checklist.css : ''}</style>
 </head>
 <body>
 <div class="read-progress" id="read-progress" aria-hidden="true"></div>
@@ -293,22 +296,21 @@ ${layout ? headerHtml(lang, slug).replace(/<a class="btn primary"[^>]*>[^<]*<\/a
 <main>
   <section class="wrap" style="padding-block:40px 24px">
     <nav class="pg-crumb" aria-label="Breadcrumb"><a href="${u.prefix}/">${esc(u.home)}</a> / ${hubCrumb ? `<a href="${u.prefix}/${hubSlug}/">${esc(hubCrumb)}</a> / ` : ''}${esc(t.crumb)}</nav>
-    ${layout ? layout.hero(lang, ctaPrimary, ctaSecondary) : `<div class="pg-hero${glance ? '' : ' single'}${isCourse ? ' course-hero' : ''}">
+    ${layout ? layout.hero(lang, ctaPrimary, ctaSecondary + `<a class="link-arrow" href="${u.prefix}/checklist/">${esc(checklist.page.langs[lang].crumb)} →</a>`) : `<div class="pg-hero${glance ? '' : ' single'}${isCourse ? ' course-hero' : ''}">
       <div>
         <span class="eyebrow">${esc(t.eyebrow)}</span>
         <h1>${esc(t.h1)}</h1>
         <p class="lead">${esc(t.lead)}</p>
         ${stats ? `<div class="stats">${stats}</div>` : ''}
         <div class="pg-cta">
-          ${ctaPrimary}
-          ${ctaSecondary}
+          ${isChecklist ? `<a class="link-arrow" href="${u.prefix}/course/#program">← ${esc(t.back)}</a>` : ctaPrimary + '\n          ' + ctaSecondary}
         </div>
       </div>
       ${glance ? `<aside class="glance"><h2>${esc(u.glance)}</h2><dl>${glance}</dl></aside>` : ''}
     </div>`}
   </section>
   ${scanBlock}
-  ${sections}
+  ${isChecklist ? checklist.render(t, u.prefix, esc) : sections}
   ${faq ? `<section class="wrap pg-sec"><h2>${esc(u.faq)}</h2><div class="faq-list">${faq}</div></section>` : ''}
   ${related ? `<section class="wrap pg-sec"><h2>${esc(u.related)}</h2><div class="related">${related}</div></section>` : ''}
   <section class="final wrap">
@@ -342,7 +344,8 @@ for (const page of PAGES) for (const lang of LANGS) {
   if (!page.langs[lang]) continue;
   const dir = path.join(root, C.ui[lang].prefix.replace(/^\//, ''), page.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), render(lang, page));
+  const html = render(lang, page);
+  fs.writeFileSync(path.join(dir, 'index.html'), page.kind === 'checklist' ? html.replace(/ +$/gm, '') : html);
 }
 
 // 404 page (served by Vercel with a real 404 status)

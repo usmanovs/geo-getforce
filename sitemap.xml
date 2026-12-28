@@ -319,6 +319,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.geo.getforce.org/tools/"/>
   </url>
   <url>
+    <loc>https://www.geo.getforce.org/checklist/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.geo.getforce.org/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://www.geo.getforce.org/ky/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.geo.getforce.org/en/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.geo.getforce.org/checklist/"/>
+  </url>
+  <url>
+    <loc>https://www.geo.getforce.org/ky/checklist/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.geo.getforce.org/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://www.geo.getforce.org/ky/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.geo.getforce.org/en/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.geo.getforce.org/checklist/"/>
+  </url>
+  <url>
+    <loc>https://www.geo.getforce.org/en/checklist/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.geo.getforce.org/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://www.geo.getforce.org/ky/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.geo.getforce.org/en/checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.geo.getforce.org/checklist/"/>
+  </url>
+  <url>
     <loc>https://www.geo.getforce.org/course/</loc>
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.geo.getforce.org/course/"/>

@@ -228,6 +228,21 @@
       "permanent": true
     },
     {
+      "source": "/checklist",
+      "destination": "/checklist/",
+      "permanent": true
+    },
+    {
+      "source": "/ky/checklist",
+      "destination": "/ky/checklist/",
+      "permanent": true
+    },
+    {
+      "source": "/en/checklist",
+      "destination": "/en/checklist/",
+      "permanent": true
+    },
+    {
       "source": "/course",
       "destination": "/course/",
       "permanent": true
