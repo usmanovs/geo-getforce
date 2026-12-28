@@ -5,7 +5,7 @@ const copy = {
     progress: 'Выполнено', done: 'Вы готовы к первому занятию!', back: 'К программе курса',
     final: { h: 'Есть вопросы?', p: 'Если у вас пока нет сайта или доступа к нему, напишите нам до занятия.', btn: 'Написать в WhatsApp' },
     groups: [
-      ['Участие в занятии', 'Сохраните время занятия и ссылку на встречу из сообщения организаторов.', 'Проверьте интернет, звук и микрофон на компьютере.'],
+      ['Участие в занятии', 'Присоединитесь к Discord-серверу курса.', 'Сохраните время занятия и ссылку на встречу из сообщения организаторов.', 'Проверьте интернет, звук и микрофон на компьютере.'],
       ['Сайт для практики', 'Выберите свой сайт или получите разрешение владельца работать с сайтом клиента.', 'Откройте проект и убедитесь, что можете редактировать страницы.', 'Проверьте, что Claude Code запускается в папке проекта.'],
       ['Поиск и анализ', 'Войдите в Google и проверьте доступ к сайту в Search Console. Если доступа нет, запросите его у владельца.', 'Сохраните адрес одной страницы и запишите три запроса, по которым клиенты могут её искать.', 'Проверьте страницу и сохраните отчёт для сравнения после правок.']
     ], scan: 'Проверить страницу'
@@ -16,7 +16,7 @@ const copy = {
     progress: 'Аткарылды', done: 'Биринчи сабакка даярсыз!', back: 'Курстун программасы',
     final: { h: 'Сурооңуз барбы?', p: 'Сайтыңыз жок болсо же ага кире албасаңыз, сабакка чейин бизге жазыңыз.', btn: 'WhatsApp аркылуу жазуу' },
     groups: [
-      ['Сабакка катышуу', 'Уюштуруучулар жиберген сабактын убактысын жана жолугушуунун шилтемесин сактаңыз.', 'Компьютерден интернетти, үндү жана микрофонду текшериңиз.'],
+      ['Сабакка катышуу', 'Курстун Discord серверине кошулуңуз.', 'Уюштуруучулар жиберген сабактын убактысын жана жолугушуунун шилтемесин сактаңыз.', 'Компьютерден интернетти, үндү жана микрофонду текшериңиз.'],
       ['Көнүгүү үчүн сайт', 'Өз сайтыңызды тандаңыз же кардардын сайты менен иштөөгө ээсинен уруксат алыңыз.', 'Долбоорду ачып, барактарды өзгөртө аларыңызды текшериңиз.', 'Долбоордун папкасынан Claude Code иштей турганын текшериңиз.'],
       ['Издөө жана талдоо', 'Google аккаунтуңузга кирип, Search Console аркылуу сайтка кирүү укугуңузду текшериңиз. Керек болсо ээсинен уруксат сураңыз.', 'Бир барактын дарегин сактап, кардарлар аны табыш үчүн колдоно турган үч издөө суроосун жазыңыз.', 'Баракты текшерип, өзгөртүүлөрдөн кийин салыштыруу үчүн отчётту сактаңыз.']
     ], scan: 'Баракты текшерүү'
@@ -27,7 +27,7 @@ const copy = {
     progress: 'Completed', done: 'You’re ready for class!', back: 'Course programme',
     final: { h: 'Need help?', p: 'If you don’t have a website or can’t access it yet, contact us before class.', btn: 'Message us on WhatsApp' },
     groups: [
-      ['Joining the class', 'Save the class time and meeting link from the organisers’ message.', 'Test your internet connection, speakers and microphone on your computer.'],
+      ['Joining the class', 'Join the course Discord server.', 'Save the class time and meeting link from the organisers’ message.', 'Test your internet connection, speakers and microphone on your computer.'],
       ['Your practice site', 'Choose your own site or get permission from the owner to work on a client site.', 'Open the project and confirm you can edit its pages.', 'Check that Claude Code starts in the project folder.'],
       ['Search and analysis', 'Sign in to Google and check your site access in Search Console. Ask the owner for access if needed.', 'Save one page URL and write down three searches customers might use to find it.', 'Scan the page and save the report to compare results after your edits.']
     ], scan: 'Scan your page'
@@ -56,8 +56,9 @@ exports.css = `
 `;
 
 exports.render = (t, prefix, esc) => {
-  const ids = [['meeting','audio'], ['site','edit','claude'], ['search','queries','scan']];
+  const ids = [['discord','meeting','audio'], ['site','edit','claude'], ['search','queries','scan']];
   const links = {
+    discord: ['Discord', 'https://discord.gg/e84ZxTmww'],
     claude: ['Claude Code', 'https://code.claude.com/docs/en/quickstart'],
     search: ['Google Search Console', 'https://search.google.com/search-console/'],
     scan: [t.scan, prefix + '/scan/']
